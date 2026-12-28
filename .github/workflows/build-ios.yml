@@ -19,7 +19,12 @@ jobs:
 
       - name: Restore original HTML from compressed source
         run: |
-          gunzip -c Web/tu_vi_app.html.gz > Web/tu_vi_app.html
+          python3 - <<'PY'
+          import bz2
+          from pathlib import Path
+          source = Path("Web/tu_vi_app.html.bz2").read_bytes()
+          Path("Web/tu_vi_app.html").write_bytes(bz2.decompress(source))
+          PY
           test $(wc -c < Web/tu_vi_app.html) -gt 200000
           grep -q 'Tử Vi Đẩu Số' Web/tu_vi_app.html
 
