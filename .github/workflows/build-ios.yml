@@ -36,33 +36,29 @@ jobs:
           print(f"Restored original HTML ({len(html)} bytes)")
           PY
 
-      - name: Prepare offline Tailwind CSS for iOS
+      - name: Embed the exact preview Tailwind CSS into HTML
         run: |
           python3 - <<'PY'
           import bz2
           from pathlib import Path
 
-          css_archive = Path("build_source/tailwind-generated.css.bz2")
-          css = bz2.decompress(css_archive.read_bytes())
-          if len(css) < 20_000:
-              raise SystemExit(f"Tailwind CSS unexpectedly small: {len(css)} bytes")
-          Path("Web/tailwind-generated.css").write_bytes(css)
-
+          css = bz2.decompress(Path("build_source/tailwind-generated.css.bz2").read_bytes()).decode("utf-8")
           html_path = Path("Web/tu_vi_app.html")
           html = html_path.read_text(encoding="utf-8")
           cdn = '<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>'
           if cdn not in html:
-              raise SystemExit("Expected Tailwind CDN script was not found in source HTML")
+              raise SystemExit("Expected Tailwind CDN script was not found")
           html = html.replace(cdn, "", 1)
           marker = "</style>\n</head>"
           if marker not in html:
               raise SystemExit("Could not locate HTML head style boundary")
-          html = html.replace(marker, '</style>\n<link rel="stylesheet" href="tailwind-generated.css">\n</head>', 1)
+          html = html.replace(marker, '</style>\n<style id="preview-tailwind">\n' + css + '\n</style>\n</head>', 1)
           html_path.write_text(html, encoding="utf-8")
-          print(f"Prepared local CSS ({len(css)} bytes) and mobile-ready HTML")
+          if 'id="preview-tailwind"' not in html or len(css) < 20_000:
+              raise SystemExit("Preview CSS embedding validation failed")
+          print(f"Embedded {len(css)} CSS bytes inline; HTML is now {html_path.stat().st_size} bytes")
           PY
-          test -s Web/tailwind-generated.css
-          grep -q 'tailwind-generated.css' Web/tu_vi_app.html
+          grep -q 'id="preview-tailwind"' Web/tu_vi_app.html
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -82,12 +78,17 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
+      - name: Verify preview CSS is inside app bundle
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/TuViDauSo.app"
+          test -s "$APP_PATH/tu_vi_app.html"
+          grep -q 'id="preview-tailwind"' "$APP_PATH/tu_vi_app.html"
+          grep -q 'max-w-6xl' "$APP_PATH/tu_vi_app.html"
+          echo "Verified: exact preview Tailwind CSS is embedded in bundled HTML"
+
       - name: Package unsigned IPA
         run: |
           APP_PATH="build/Build/Products/Release-iphoneos/TuViDauSo.app"
-          test -d "$APP_PATH"
-          test -s "$APP_PATH/tu_vi_app.html"
-          test -s "$APP_PATH/tailwind-generated.css"
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/TuViDauSo.app
           /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload TuViDauSo-unsigned.ipa
