@@ -55,9 +55,39 @@ private struct TuViWebView: UIViewRepresentable {
             case "printPDF":
                 presentPrintSheet()
             case "exportJSON":
-                shareJSON(content: body["content"] as? String ?? "{}", filename: body["filename"] as? String ?? "ho-so-tu-vi.json")
+                shareJSON(
+                    content: body["content"] as? String ?? "{}",
+                    filename: body["filename"] as? String ?? "ho-so-tu-vi.json"
+                )
+            case "setAppIcon":
+                let raw = (body["iconName"] as? String)?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+                let iconName: String? = (raw.isEmpty || raw == "default") ? nil : raw
+                changeAppIcon(to: iconName)
+            case "shareBase64":
+                if let b64 = body["base64"] as? String,
+                   let data = Data(base64Encoded: b64) {
+                    let filename = body["filename"] as? String ?? "AppIcon-1024.png"
+                    shareBinaryData(data: data, filename: filename)
+                }
             default:
                 break
+            }
+        }
+
+        private func changeAppIcon(to iconName: String?) {
+            guard UIApplication.shared.supportsAlternateIcons else {
+                presentAlert(title: "Không hỗ trợ đổi Icon", message: "Thiết bị iOS hiện tại không hỗ trợ đổi biểu tượng ứng dụng.")
+                return
+            }
+            if UIApplication.shared.alternateIconName == iconName {
+                return
+            }
+            UIApplication.shared.setAlternateIconName(iconName) { [weak self] error in
+                if let error {
+                    Task { @MainActor in
+                        self?.presentAlert(title: "Chưa thể đổi Icon", message: error.localizedDescription)
+                    }
+                }
             }
         }
 
@@ -73,11 +103,15 @@ private struct TuViWebView: UIViewRepresentable {
         }
 
         private func shareJSON(content: String, filename: String) {
+            shareBinaryData(data: Data(content.utf8), filename: filename.isEmpty ? "ho-so-tu-vi.json" : filename)
+        }
+
+        private func shareBinaryData(data: Data, filename: String) {
             guard let webView else { return }
             let cleanName = (filename as NSString).lastPathComponent
-            let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(cleanName.isEmpty ? "ho-so-tu-vi.json" : cleanName)
+            let fileURL = FileManager.default.temporaryDirectory.appendingPathComponent(cleanName.isEmpty ? "export.dat" : cleanName)
             do {
-                try Data(content.utf8).write(to: fileURL, options: .atomic)
+                try data.write(to: fileURL, options: .atomic)
                 let activity = UIActivityViewController(activityItems: [fileURL], applicationActivities: nil)
                 if let popover = activity.popoverPresentationController {
                     popover.sourceView = webView
@@ -86,7 +120,7 @@ private struct TuViWebView: UIViewRepresentable {
                 }
                 topViewController(from: webView)?.present(activity, animated: true)
             } catch {
-                presentAlert(title: "Không thể sao lưu", message: error.localizedDescription)
+                presentAlert(title: "Không thể xuất tệp", message: error.localizedDescription)
             }
         }
 

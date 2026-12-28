@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tử Vi Đẩu Số & Tướng Pháp Toàn Thư — Nền Tảng Lập & Luận Giải Chuyên Sâu</title>
+<title>Tử Vi Đẩu Số & Tướng Pháp Toàn Thư — Luận Giải Chuyên Sâu & Dễ Hiểu</title>
 <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
 <style>
   .hero-card {
@@ -17,6 +17,16 @@
   }
   .ornament-badge {
     background: color-mix(in srgb, var(--primary) 14%, var(--background));
+  }
+  .brand-logo-box {
+    overflow: hidden;
+    padding: 0;
+  }
+  .logo-img-fit {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
   }
   .card-box {
     background: var(--card);
@@ -101,6 +111,243 @@
     border: 1px solid var(--border);
     background: var(--card);
   }
+
+  /* Giải thích thuật ngữ dễ hiểu */
+  .term-help {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    font-size: 11px;
+    line-height: 1.3;
+    font-weight: 600;
+    padding: 1px 7px;
+    border-radius: 9999px;
+    border: 1px dashed color-mix(in srgb, var(--primary) 50%, var(--border));
+    background: color-mix(in srgb, var(--primary) 10%, var(--card));
+    color: var(--primary);
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease;
+  }
+  .term-help:hover {
+    border-color: var(--primary);
+    background: color-mix(in srgb, var(--primary) 18%, var(--card));
+  }
+  .term-inline {
+    border-bottom: 1px dashed color-mix(in srgb, var(--primary) 55%, var(--muted-foreground));
+  }
+  .term-inline:hover {
+    color: var(--primary);
+    border-bottom-color: var(--primary);
+  }
+
+  /* Modals & Icon Grid */
+  .modal-wide {
+    width: 100%;
+    max-width: 680px;
+  }
+  .modal-scroll {
+    max-height: 88vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .glossary-list-scroll {
+    max-height: 54vh;
+    overflow-y: auto;
+    padding-right: 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .icon-grid-6 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+  }
+  @media (min-width: 640px) {
+    .icon-grid-6 {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+  }
+  .icon-choice {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 8px 4px;
+    background: var(--card);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s ease, transform 0.12s ease;
+  }
+  .icon-choice:hover {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .icon-choice-active {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1.5px var(--primary);
+    background: color-mix(in srgb, var(--primary) 11%, var(--card));
+  }
+  .icon-thumb {
+    width: 48px;
+    height: 48px;
+    border-radius: 11px;
+    overflow: hidden;
+  }
+
+  /* Splash Screen & Mini Preview */
+  .splash-theme-gold {
+    background: radial-gradient(circle at 50% 30%, #3d2210 0%, #170d06 62%, #0b0603 100%);
+    color: #fef3c7;
+  }
+  .splash-theme-night {
+    background: radial-gradient(circle at 50% 30%, #24205c 0%, #0f172a 64%, #030712 100%);
+    color: #eef2ff;
+  }
+  .splash-theme-crimson {
+    background: radial-gradient(circle at 50% 30%, #7a1616 0%, #2d0808 64%, #140303 100%);
+    color: #fff1f2;
+  }
+  .splash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 120;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    overflow: hidden;
+    cursor: pointer;
+    transition: opacity 0.42s ease, transform 0.42s ease;
+  }
+  .splash-overlay.splash-hide {
+    opacity: 0;
+    transform: scale(1.03);
+    pointer-events: none;
+  }
+  .splash-bg-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  .splash-scrim {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(10, 8, 6, 0.45) 0%, rgba(10, 8, 6, 0.78) 100%);
+    z-index: 1;
+  }
+  .splash-glow {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    border-radius: 9999px;
+    border: 1px dashed rgba(251, 191, 36, 0.22);
+    pointer-events: none;
+    animation: spinSlow 24s linear infinite;
+  }
+  .splash-content {
+    position: relative;
+    z-index: 2;
+    max-width: 440px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+  }
+  .splash-logo-ring {
+    width: 96px;
+    height: 96px;
+    border-radius: 24px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), 0 0 0 1.5px rgba(255, 255, 255, 0.22);
+    background: rgba(255, 255, 255, 0.08);
+  }
+  .splash-kicker {
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    opacity: 0.78;
+    font-weight: 700;
+  }
+  .splash-title {
+    font-size: 21px;
+    line-height: 1.28;
+    font-weight: 800;
+    margin: 0;
+  }
+  .splash-slogan {
+    font-size: 13px;
+    line-height: 1.45;
+    opacity: 0.88;
+    margin: 0;
+  }
+  .splash-bar {
+    width: 150px;
+    height: 4px;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.2);
+    overflow: hidden;
+  }
+  .splash-bar-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, #f59e0b, #fef08a);
+    transform-origin: left center;
+    animation: splashFill 1.55s ease-out forwards;
+  }
+  .splash-skip {
+    font-size: 11px;
+    opacity: 0.65;
+  }
+  .splash-mini-preview {
+    position: relative;
+    height: 124px;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+  .splash-mini-inner {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+  .splash-mini-logo {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    margin-bottom: 2px;
+  }
+  @keyframes splashFill {
+    from { transform: scaleX(0.08); }
+    to   { transform: scaleX(1); }
+  }
+  @keyframes spinSlow {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* Utility fallbacks for offline bundle parity */
+  .w-14 { width: 3.5rem; }
+  .h-14 { height: 3.5rem; }
+  .items-start { align-items: flex-start; }
+  .overflow-hidden { overflow: hidden; }
+  .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -114,6 +361,7 @@
 </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased">
+  <div id="splashRoot" class="no-print"></div>
   <div id="app" class="max-w-6xl mx-auto px-3 sm:px-5 py-4 space-y-4"></div>
 
 <script>
@@ -182,6 +430,7 @@ const getNewMoonDay = (k) => {
   return INT(newMoonMeeus(k2) + 0.5 + TZ / 24);
 };
 const getSunLongitude = (dayNumber) => INT(sunLongitude(dayNumber - 0.5 - TZ / 24) / PI * 6);
+const getSolarTerm24 = (dayNumber) => INT(sunLongitude(dayNumber - 0.5 - TZ / 24) / PI * 12);
 
 function getLunarMonth11(yy) {
   const off = jdFromDate(31, 12, yy) - 2415021;
@@ -248,6 +497,9 @@ function lunarMonthsOfYear(ly) {
   return list;
 }
 
+/* =====================================================================
+   HẰNG SỐ & TRƯỜNG PHÁI
+   ===================================================================== */
 const CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
 const CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
 const CON_GIAP = ["Chuột", "Trâu", "Hổ", "Mèo", "Rồng", "Rắn", "Ngựa", "Dê", "Khỉ", "Gà", "Chó", "Heo"];
@@ -263,6 +515,7 @@ const hanhOf = (napAm) => napAm.split(" ").pop();
 const SINH = { Kim: "Thủy", Thủy: "Mộc", Mộc: "Hỏa", Hỏa: "Thổ", Thổ: "Kim" };
 const KHAC = { Kim: "Mộc", Mộc: "Thổ", Thổ: "Thủy", Thủy: "Hỏa", Hỏa: "Kim" };
 
+/* Mệnh chủ (theo Địa chi cung Mệnh: Tý..Hợi) & Thân chủ (theo Địa chi năm sinh: Tý..Hợi) */
 const MENH_CHU = ["Tham Lang", "Cự Môn", "Lộc Tồn", "Văn Khúc", "Liêm Trinh", "Vũ Khúc", "Phá Quân", "Vũ Khúc", "Liêm Trinh", "Văn Khúc", "Lộc Tồn", "Cự Môn"];
 const THAN_CHU = ["Linh Tinh", "Thiên Tướng", "Thiên Lương", "Thiên Đồng", "Văn Xương", "Thiên Cơ", "Hỏa Tinh", "Thiên Tướng", "Thiên Lương", "Thiên Đồng", "Văn Xương", "Thiên Cơ"];
 
@@ -284,7 +537,9 @@ const SANG = {
 };
 const HANH_SAO = { "Tử Vi": "Thổ", "Thiên Cơ": "Mộc", "Thái Dương": "Hỏa", "Vũ Khúc": "Kim", "Thiên Đồng": "Thủy", "Liêm Trinh": "Hỏa", "Thiên Phủ": "Thổ", "Thái Âm": "Thủy", "Tham Lang": "Thủy", "Cự Môn": "Thủy", "Thiên Tướng": "Thủy", "Thiên Lương": "Mộc", "Thất Sát": "Kim", "Phá Quân": "Thủy" };
 
+/* Bảng Tứ Hóa theo Trường phái */
 function getTuHoaTable(tuHoaMode) {
+  // namPhai: Thái Thứ Lang (Việt Nam) | bacPhai: Toàn Thư / Trung Châu (Canh: Nhật Vũ Đồng Âm; Nhâm: Lương Tử Phủ Vũ)
   if (tuHoaMode === "bacPhai") {
     return [
       ["Liêm Trinh", "Phá Quân", "Vũ Khúc", "Thái Dương"], ["Thiên Cơ", "Thiên Lương", "Tử Vi", "Thái Âm"],
@@ -303,13 +558,17 @@ function getTuHoaTable(tuHoaMode) {
   ];
 }
 
+/* =====================================================================
+   CÂN XƯƠNG TÍNH SỐ — VIÊN THIÊN CƯƠNG (60 Giáp Tý + Tháng + Ngày + Giờ)
+   ===================================================================== */
+// Lượng chỉ theo 60 hoa giáp năm sinh (đơn vị: chỉ, 10 chỉ = 1 lượng)
 const CAN_XUONG_NAM = [
-  12, 9, 6, 7, 12, 5, 9, 8, 7, 8,
-  15, 9, 8, 8, 8, 19, 6, 8, 6, 5,
-  12, 10, 13, 5, 12, 6, 15, 6, 5, 12,
-  15, 6, 16, 8, 8, 19, 7, 7, 9, 7,
-  8, 7, 9, 16, 10, 9, 14, 6, 7, 7,
-  5, 15, 6, 12, 8, 7, 13, 6, 10, 7
+  12, 9, 6, 7, 12, 5, 9, 8, 7, 8,     // Giáp Tý..Quý Dậu
+  15, 9, 8, 8, 8, 19, 6, 8, 6, 5,     // Giáp Tuất..Quý Mùi
+  12, 10, 13, 5, 12, 6, 15, 6, 5, 12, // Giáp Thân..Quý Tỵ
+  15, 6, 16, 8, 8, 19, 7, 7, 9, 7,    // Giáp Ngọ..Quý Mão
+  8, 7, 9, 16, 10, 9, 14, 6, 7, 7,    // Giáp Thìn..Quý Sửu
+  5, 15, 6, 12, 8, 7, 13, 6, 10, 7    // Giáp Dần..Quý Hợi
 ];
 const CAN_XUONG_THANG = [6, 7, 18, 9, 5, 16, 9, 15, 18, 8, 9, 5];
 const CAN_XUONG_NGAY = [5, 10, 8, 15, 16, 15, 8, 16, 8, 16, 9, 17, 8, 17, 10, 8, 9, 18, 5, 15, 10, 9, 8, 9, 15, 18, 7, 8, 16, 6];
@@ -330,16 +589,20 @@ function tinhCanXuong(sxNam, lunarM, lunarD, gio) {
   return { total: chiTotal, luong, chi, label: `${luong} lượng ${chi} chỉ`, phanDoan };
 }
 
+/* =====================================================================
+   LẬP LÁ SỐ (HỖ TRỢ ĐA TRƯỜNG PHÁI)
+   ===================================================================== */
 const DEFAULT_CFG = {
-  tyMode: "split",
-  leapMode: "current",
-  tuHoaMode: "namPhai"
+  tyMode: "split",       // split: Tý sớm (gio=12 -> 23h-24h cùng ngày) vs nextDay (23h sang ngày sau)
+  leapMode: "current",   // current | split15 | next
+  tuHoaMode: "namPhai"   // namPhai | bacPhai
 };
 
 function canChiNam(y) { return { can: mod(y + 6, 10), chi: mod(y + 8, 12) }; }
 
 function lapLaSo(inp, cfg = DEFAULT_CFG) {
   cfg = Object.assign({}, DEFAULT_CFG, cfg || {});
+  // Hỗ trợ gio = 12 nghĩa là "Tý sớm (23h-24h)"
   let rawGio = +inp.gio;
   let gio = rawGio === 12 ? 0 : mod(rawGio, 12);
   let solar, lunar;
@@ -355,6 +618,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
     lunar = solar2lunar(solar.d, solar.m, solar.y);
   }
 
+  // Xử lý tháng nhuận theo trường phái (chỉ dùng cho an cung Mệnh/Thân/Phụ tinh tháng)
   let effMonth = lunar.m;
   if (lunar.leap) {
     if (cfg.leapMode === "next" || (cfg.leapMode === "split15" && lunar.d > 15)) {
@@ -371,7 +635,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   const canGio = mod((canNgay % 5) * 2 + gio, 10);
   const duongNam = canNam % 2 === 0;
   const thuan = (duongNam && nam) || (!duongNam && !nam);
-  const amDuongThuanLy = (lunar.y % 2 === 0) === nam;
+  const amDuongThuanLy = (lunar.y % 2 === 0) === nam; // Dương Nam, Âm Nữ thuận lý
 
   const sx = sexa(canNam, chiNam);
   const napAm = NAP_AM[INT(sx / 2)];
@@ -385,6 +649,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   const hanhCuc = hanhOf(napAmMenhCung);
   const cucN = { Thủy: 2, Mộc: 3, Kim: 4, Thổ: 5, Hỏa: 6 }[hanhCuc];
 
+  // Lai Nhân Cung (cung có Can trùng Can năm sinh, ưu tiên không phải Tý/Sửu lặp nếu chọn cung dương/âm đúng chi)
   const cungs = [];
   for (let c = 0; c < 12; c++) {
     cungs.push({
@@ -393,6 +658,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
       sao: [], tuan: false, triet: false, isThan: c === than, isLaiNhan: false
     });
   }
+  // Trong 12 cung, có thể có 2 cung trùng Can (ví dụ Dần & Tý, Mão & Sửu). Theo Bắc phái, Lai Nhân Cung không lấy Tý/Sửu lặp nếu Dần/Mão đã mang Can đó, trừ khi Can rơi vào Tý/Sửu duy nhất.
   let laiNhanChi = -1;
   for (let offset = 0; offset < 10; offset++) {
     const c = mod(2 + offset);
@@ -402,6 +668,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
 
   const add = (c, n, k, extra = {}) => cungs[mod(c)].sao.push(Object.assign({ n, k }, extra));
 
+  // An 14 Chính Tinh
   let x = 0; while ((lunar.d + x) % cucN !== 0) x++;
   const q = (lunar.d + x) / cucN;
   let tv = mod(2 + (q - 1));
@@ -410,6 +677,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   const phu = mod(4 - tv);
   [["Thiên Phủ", 0], ["Thái Âm", 1], ["Tham Lang", 2], ["Cự Môn", 3], ["Thiên Tướng", 4], ["Thiên Lương", 5], ["Thất Sát", 6], ["Phá Quân", 10]].forEach(([n, o]) => add(phu + o, n, "C"));
 
+  // Phụ tinh theo tháng / ngày / giờ
   const m1 = effMonth - 1, d1 = lunar.d - 1;
   const taPhu = mod(4 + m1), huuBat = mod(10 - m1);
   add(taPhu, "Tả Phụ", "P"); add(huuBat, "Hữu Bật", "P");
@@ -422,6 +690,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   add(xuong + (lunar.d - 2), "Ân Quang", "P"); add(khuc - (lunar.d - 2), "Thiên Quý", "P");
   add(khuc + 2, "Thai Phụ", "P"); add(khuc - 2, "Phong Cáo", "P");
 
+  // Phụ tinh theo Can năm
   const LOC = [2, 3, 5, 6, 5, 6, 8, 9, 11, 0][canNam];
   add(LOC, "Lộc Tồn", "P"); add(LOC + 1, "Kình Dương", "P"); add(LOC - 1, "Đà La", "P");
   add(LOC + 8, "Quốc Ấn", "P"); add(LOC + 5, "Đường Phù", "P");
@@ -431,8 +700,10 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   add([9, 8, 0, 11, 3, 2, 6, 5, 6, 5][canNam], "Thiên Phúc", "P");
   add([9, 10, 7, 4, 5, 6, 8, 3, 11, 2][canNam], "Lưu Hà", "P");
   add([5, 6, 0, 5, 6, 8, 2, 6, 9, 10][canNam], "Thiên Trù", "P");
+  // Văn Tinh (Chính ngữ Đường Phù / Lưu Niên Văn Tinh)
   add([5, 6, 8, 9, 8, 9, 11, 0, 2, 3][canNam], "Lưu Niên Văn Tinh", "P");
 
+  // Phụ tinh theo Chi năm
   const nhom = [[2, 6, 10], [8, 0, 4], [5, 9, 1], [11, 3, 7]];
   const g = nhom.findIndex(a => a.includes(chiNam));
   add([8, 2, 11, 5][g], "Thiên Mã", "P");
@@ -456,6 +727,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   add(menh + 5, "Thiên Thương", "P"); add(menh + 7, "Thiên Sứ", "P");
   add(4, "Thiên La", "P"); add(10, "Địa Võng", "P");
 
+  // 3 Vòng lớn
   ["Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù", "Tử Phù", "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Phù"]
     .forEach((n, i) => add(chiNam + i, n, "V"));
   add(chiNam - m1 + gio, "Đẩu Quân", "V");
@@ -465,6 +737,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   ["Tràng Sinh", "Mộc Dục", "Quan Đới", "Lâm Quan", "Đế Vượng", "Suy", "Bệnh", "Tử", "Mộ", "Tuyệt", "Thai", "Dưỡng"]
     .forEach((n, i) => { cungs[mod(thuan ? ts0 + i : ts0 - i)].trangSinh = n; });
 
+  // Tứ Hóa theo Trường phái
   const TH = getTuHoaTable(cfg.tuHoaMode);
   const HOA = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"];
   const tuHoa = {};
@@ -473,12 +746,14 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   });
   cungs.forEach(cg => cg.sao.filter(s => s.hoa).forEach(s => cg.sao.push({ n: s.hoa, k: "H", of: s.n })));
 
+  // Tuần / Triệt
   const trietPairs = [[8, 9], [6, 7], [4, 5], [2, 3], [0, 1]][canNam % 5];
   const tg = mod(chiNam - (sx % 10), 12);
   const tuanPair = [mod(tg + 10), mod(tg + 11)];
   trietPairs.forEach(c => cungs[c].triet = true);
   tuanPair.forEach(c => cungs[c].tuan = true);
 
+  // Độ sáng
   cungs.forEach(cg => cg.sao.forEach(s => {
     if (s.k === "C") s.b = SANG[s.n][cg.chi];
     else if (s.n === "Kình Dương" || s.n === "Đà La") s.b = [1, 4, 7, 10].includes(cg.chi) ? "Đ" : "H";
@@ -488,11 +763,13 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
     else if (s.n === "Thiên Mã") s.b = [2, 5, 8, 11].includes(cg.chi) ? "Đ" : "B";
   }));
 
+  // Đại hạn
   cungs.forEach(cg => {
     const step = thuan ? mod(cg.chi - menh) : mod(menh - cg.chi);
     cg.dhStart = cucN + step * 10; cg.dhEnd = cg.dhStart + 9;
   });
 
+  // Phi Tinh Tứ Hóa cho từng cung (Khâm Thiên Bắc Phái)
   cungs.forEach(cg => {
     cg.phiTinh = phiTinhFromCan(cungs, cg.can, cfg.tuHoaMode);
   });
@@ -508,6 +785,7 @@ function lapLaSo(inp, cfg = DEFAULT_CFG) {
   };
 }
 
+/* Phi Tinh Tứ Hóa từ 1 Thiên Can bất kỳ trên lá số */
 function phiTinhFromCan(cungs, canIdx, tuHoaMode = "namPhai") {
   const TH = getTuHoaTable(tuHoaMode)[canIdx];
   const HOA = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa", "Hóa Kỵ"];
@@ -518,6 +796,9 @@ function phiTinhFromCan(cungs, canIdx, tuHoaMode = "namPhai") {
   });
 }
 
+/* =====================================================================
+   VẬN HẠN: Tiểu hạn, Nguyệt hạn, Lưu niên & Phi Tinh Lưu Nguyệt
+   ===================================================================== */
 function tieuHan(ls, lunarYear) {
   const tuoi = lunarYear - ls.lunar.y + 1;
   const g = [[2, 6, 10], [8, 0, 4], [5, 9, 1], [11, 3, 7]].findIndex(a => a.includes(ls.chiNam));
@@ -550,6 +831,9 @@ function luuNien(ls, y) {
   return { y, can, chi, luu, hoaCung, loc: LOC, ma };
 }
 
+/* =====================================================================
+   LỊCH NGÀY TỐT CÁ NHÂN HÓA (NGỌC HẠP THÔNG THƯ + 12 TRỰC + HOÀNG ĐẠO)
+   ===================================================================== */
 const TRUC_12 = [
   { n: "Kiến", loai: "trung", hop: ["xuat_hanh", "ky_ket"], ky: ["khoi_cong"], y: "Ngày mở đầu khí mới: tốt cho xuất hành, nhậm chức, đàm phán; kỵ động thổ đào đất." },
   { n: "Trừ", loai: "cat", hop: ["kham_chua", "don_dep", "xuat_hanh"], ky: ["cuoi_hoi"], y: "Ngày tẩy trừ cái cũ: tốt cho dọn dẹp, giải hạn, chữa bệnh, khởi sự nhẹ." },
@@ -564,13 +848,14 @@ const TRUC_12 = [
   { n: "Khai", loai: "cat", hop: ["khai_truong", "nhap_trach", "cuoi_hoi", "khoi_cong", "xuat_hanh", "ky_ket"], ky: [], y: "Ngày Khai mở hanh thông: đại cát cho khai trương, động thổ, nhập trạch, cưới hỏi, xuất hành." },
   { n: "Bế", loai: "hung", hop: [], ky: ["khai_truong", "cuoi_hoi", "nhap_trach", "xuat_hanh", "khoi_cong"], y: "Ngày bế khí đóng lại: hợp nghỉ ngơi, tổng kết nội bộ; tránh mở mang việc mới." }
 ];
+// Chi Hoàng Đạo theo tháng Âm lịch (tháng 1..12)
 const HOANG_DAO_CHI = [
-  [0, 1, 4, 5, 7, 10],
-  [2, 3, 6, 7, 9, 0],
-  [4, 5, 8, 9, 11, 2],
-  [6, 7, 10, 11, 1, 4],
-  [8, 9, 0, 1, 3, 6],
-  [10, 11, 2, 3, 5, 8]
+  [0, 1, 4, 5, 7, 10], // T1 & T7: Tý Sửu Thìn Tỵ Mùi Tuất
+  [2, 3, 6, 7, 9, 0],  // T2 & T8: Dần Mão Ngọ Mùi Dậu Tý
+  [4, 5, 8, 9, 11, 2], // T3 & T9: Thìn Tỵ Thân Dậu Hợi Dần
+  [6, 7, 10, 11, 1, 4],// T4 & T10: Ngọ Mùi Tuất Hợi Sửu Thìn
+  [8, 9, 0, 1, 3, 6],  // T5 & T11: Thân Dậu Tý Sửu Mão Ngọ
+  [10, 11, 2, 3, 5, 8] // T6 & T12: Tuất Hợi Dần Mão Tỵ Thân
 ];
 const TAM_HOP_MAP = { 0:[4,8], 4:[0,8], 8:[0,4], 1:[5,9], 5:[1,9], 9:[1,5], 2:[6,10], 6:[2,10], 10:[2,6], 3:[7,11], 7:[3,11], 11:[3,7] };
 const LUC_HOP_MAP = { 0:1, 1:0, 2:11, 11:2, 3:10, 10:3, 4:9, 9:4, 5:8, 8:5, 6:7, 7:6 };
@@ -589,9 +874,11 @@ function xemNgayTot(ls, solarMonth, solarYear) {
     const chiThang = mod(lu.m + 1, 12);
     const truc = TRUC_12[mod(chiD - chiThang, 12)];
 
+    // Ngày Tam Nương (3,7,13,18,22,27) & Nguyệt Kỵ (5,14,23)
     const tamNuong = [3, 7, 13, 18, 22, 27].includes(lu.d);
     const nguyetKy = [5, 14, 23].includes(lu.d);
 
+    // Cá nhân hóa với tuổi đương số (ls)
     const xungTuoi = mod(chiD - ls.chiNam) === 6;
     const tamHopTuoi = TAM_HOP_MAP[ls.chiNam].includes(chiD);
     const lucHopTuoi = LUC_HOP_MAP[ls.chiNam] === chiD;
@@ -618,6 +905,7 @@ function xemNgayTot(ls, solarMonth, solarYear) {
     if (tamNuong) tags.push("Tam Nương");
     if (nguyetKy) tags.push("Nguyệt Kỵ");
 
+    // Giờ Hoàng Đạo trong ngày
     const gioHD = HOANG_DAO_CHI[chiD % 6].map(c => CHI[c]);
 
     res.push({
@@ -630,10 +918,13 @@ function xemNgayTot(ls, solarMonth, solarYear) {
   return res;
 }
 
+
 /* =====================================================================
    CLASSICS v3: Tổ Hợp Chính Tinh, Cách Cục & Phú Cổ, Vòng Thái Tuế,
                 Chế Hóa Ngũ Hành & Tướng Pháp Ma Y / Định Giờ Sinh
    ===================================================================== */
+
+/* 1. TỔ HỢP ĐỒNG CUNG & ĐỘC TỌA ĐẶC BIỆT (Toàn Thư + Trung Châu Phái) */
 const COMBO_PAIR = {
   "Thiên Phủ+Tử Vi": {
     ten: "Tử Phủ Đồng Cung (Dần / Thân)",
@@ -656,7 +947,7 @@ const COMBO_PAIR = {
     luan: "Đế tinh hội sao Đào hoa lớn nhất: con người tài hoa, giao thiệp rộng, có sức hút mạnh và nhạy bén cơ hội thị trường. Nếu hội Văn Xương, Văn Khúc, Lộc, Tả Hữu thì giỏi ngoại giao – nghệ thuật – thương mại; nếu gặp thêm Đào Hồng Riêu Kỵ thì cần tiết chế cảm xúc, trung niên dễ hướng về triết học và tâm linh."
   },
   "Phá Quân+Tử Vi": {
-    ten: "Tử Phá Sửu Mùi (Khai Phá Lập Tân)",
+    ten: "Tử Phá Sửu Mùi (Đế Ngộ Hung Đồ / Khai Phá Lập Tân)",
     sach: "Trung Châu Phái",
     luan: "Cách cục của người tiên phong phá cũ lập mới: cuộc đời thường trải qua ít nhất một bước ngoặt đổi nghề hoặc tự tách ra làm riêng. Không hợp công việc dập khuôn đơn điệu; hội Lộc Quyền Tả Hữu thì tay trắng dựng cơ đồ lớn."
   },
@@ -678,7 +969,7 @@ const COMBO_PAIR = {
   "Thái Âm+Thái Dương": {
     ten: "Nhật Nguyệt Đồng Lâm (Sửu / Mùi)",
     sach: "Tử Vi Đẩu Số Toàn Thư",
-    luan: "Âm Dương đồng cung tại Sửu Mùi: tính cách đa diện, bên ngoài ôn hòa nhưng bên trong nhiều suy tư, thích ứng nhanh với nhiều môi trường. Gặp Khoa Quyền Lộc, Xương Khúc hoặc Tuần/Triệt đảo sáng thì danh tiếng vang xa."
+    luan: "Âm Dương đồng cung tại Sửu Mùi: tính cách đa diện, bên ngoài ôn hòa nhưng bên trong nhiều suy tư, thích ứng nhanh với nhiều môi trường. Gặp Khoa Quyền Lộc, Xương Khúc hoặc Tuần/Triệt đảo sáng thì danh tiếng vang xa (“Nhật Nguyệt đồng cung, hậu quý tiền bần”)."
   },
   "Cự Môn+Thái Dương": {
     ten: "Cự Nhật Đồng Cung (Dần / Thân)",
@@ -698,7 +989,7 @@ const COMBO_PAIR = {
   "Tham Lang+Vũ Khúc": {
     ten: "Vũ Tham Sửu Mùi (Vũ Tham Bất Phát Thiếu Niên Nhân)",
     sach: "Đẩu Số Cốt Tủy Phú",
-    luan: "Sách cổ chép: “Vũ Tham đồng hành, vãn cảnh biên di thần phục” — tuổi trẻ (trước 30) thường trải qua thử thách, đổi thay để mài giũa; từ ngoài 30–35 tuổi trở đi tài lộc và quyền lực bứt tốc mạnh mẽ. Nếu hội Hỏa Tinh / Linh Tinh đắc địa thì dễ có cơ hội phát đột phá."
+    luan: "Sách cổ chép: “Vũ Tham đồng hành, vãn cảnh biên di thần phục” — tuổi trẻ (trước 30) thường trải qua thử thách, đổi thay để mài giũa; từ ngoài 30–35 tuổi trở đi tài lộc và quyền lực bứt tốc mạnh mẽ. Nếu hội Hỏa Tinh / Linh Tinh đắc địa thì dễ có cơ hội phát đột phá (Hỏa Tham / Linh Tham)."
   },
   "Thiên Tướng+Vũ Khúc": {
     ten: "Vũ Tướng Dần Thân (Ấn Tài Tương Hội)",
@@ -736,7 +1027,7 @@ const COMBO_PAIR = {
     luan: "Thiên Tướng hóa Thủy chế bớt lửa nóng của Liêm Trinh: người trọng danh dự, có nguyên tắc rõ ràng, giỏi kiểm soát quy trình và pháp chế. Cần lưu ý nếu gặp Kình Dương đồng cung sẽ thành “Hình Tù giáp Ấn”, phải luôn thượng tôn pháp luật."
   },
   "Liêm Trinh+Thất Sát": {
-    ten: "Liêm Sát Sửu Mùi (Tích Phú Chi Nhân)",
+    ten: "Liêm Sát Sửu Mùi (Hùng Tú Triều Nguyên / Tích Phú)",
     sach: "Trung Châu Phái",
     luan: "Ở Sửu Mùi (đặc biệt tại Mùi khi không bị tứ sát phá) sách gọi là cách “Tích phú chi nhân” — làm việc cực kỳ chăm chỉ, chịu áp lực giỏi, tích lũy tài sản bền bỉ qua thực lực chuyên môn."
   },
@@ -753,7 +1044,7 @@ const COMBO_PAIR = {
   "Liêm Trinh+Tham Lang": {
     ten: "Liêm Tham Tỵ Hợi (Đào Hoa Tuyệt Kỹ)",
     sach: "Trung Châu Phái",
-    luan: "Hai sao đào hoa và mẫn tiệp bậc nhất hội tụ tại Tỵ Hợi: cực kỳ thông minh ứng biến, duyên giao tế cuốn hút, có khiếu thẩm mỹ – nghệ thuật – thương thuyết. Nếu gặp Văn Khúc, Hóa Kỵ, Không Kiếp thì cuộc đời nhiều thăng trầm tình cảm, nên lấy chuyên môn kỹ nghệ làm gốc neo."
+    luan: "Hai sao đào hoa và mẫn tiệp bậc nhất hội tụ tại Tỵ Hợi: cực kỳ thông minh ứng biến, duyên giao tế cuốn hút, có khiếu thẩm mỹ – nghệ thuật – thương thuyết. Nếu gặp Văn Khúc, Hóa Kỵ, Không Kiếp thì cuộc đời nhiều thăng trầm tình cảm, nên lấy chuyên môn kỹ nghệ hoặc tu tập làm gốc neo."
   }
 };
 
@@ -775,6 +1066,7 @@ function getComboInsight(cg) {
   return null;
 }
 
+/* 2. QUÉT 32+ CÁCH CỤC KINH ĐIỂN & PHÚ CỔ */
 function quetCachCuc(ls) {
   const res = [];
   const mc = ls.cungs[ls.menh];
@@ -786,6 +1078,7 @@ function quetCachCuc(ls) {
   const giapPair = (a, b) => (hasAt(giap[0], a) && hasAt(giap[1], b)) || (hasAt(giap[0], b) && hasAt(giap[1], a));
   const satCountTp = tp.reduce((acc, c) => acc + ls.cungs[c].sao.filter(s => ["Kình Dương", "Đà La", "Hỏa Tinh", "Linh Tinh", "Địa Không", "Địa Kiếp"].includes(s.n)).length, 0);
 
+  // 1. Nhóm chủ đạo Tam Phương Tứ Chính
   const allChinhTp = new Set();
   tp.forEach(c => ls.cungs[c].sao.forEach(s => { if (s.k === "C") allChinhTp.add(s.n); }));
   if (["Tử Vi", "Thiên Phủ", "Vũ Khúc", "Thiên Tướng"].filter(x => allChinhTp.has(x)).length >= 3) {
@@ -810,6 +1103,7 @@ function quetCachCuc(ls) {
     });
   }
 
+  // 2. Tam Kỳ Gia Hội / Khoa Quyền Lộc
   const kql = ["Hóa Lộc", "Hóa Quyền", "Hóa Khoa"].filter(h => hasIn(tp, h));
   if (kql.length === 3) {
     res.push({
@@ -825,15 +1119,17 @@ function quetCachCuc(ls) {
     });
   }
 
+  // 3. Song Lộc Triều Viên / Lộc Hợp Uyên Ương
   if (hasIn(tp, "Lộc Tồn") && hasIn(tp, "Hóa Lộc")) {
     res.push({
       ten: (hasAt(ls.menh, "Lộc Tồn") && hasAt(ls.menh, "Hóa Lộc")) ? "Lộc Hợp Uyên Ương" : "Song Lộc Triều Viên",
       loai: "cat", sach: "Đẩu Số Cốt Tủy Phú",
-      phu: "“Song Lộc trùng phùng chung thân phú quý.”",
+      phu: "“Hợp Lộc củng Lộc, định vi cự擘 chi thần; Song Lộc trùng phùng chung thân phú quý.”",
       yNghia: "Lộc Tồn (lộc tích lũy bền bỉ) và Hóa Lộc (dòng tiền cơ hội) cùng hội về tam phương Mệnh: nguồn tài chính dồi dào, khéo xoay xở và biết tích sản."
     });
   }
 
+  // 4. Lộc Mã Giao Trì
   if ((hasIn(tp, "Lộc Tồn") || hasIn(tp, "Hóa Lộc")) && hasIn(tp, "Thiên Mã")) {
     res.push({
       ten: "Lộc Mã Giao Trì", loai: "cat", sach: "Thái Vi Phú",
@@ -842,6 +1138,7 @@ function quetCachCuc(ls) {
     });
   }
 
+  // 5. Lục Cát tinh thành cặp (Phụ Bật, Xương Khúc, Khôi Việt)
   if ((hasIn(tp, "Tả Phụ") && hasIn(tp, "Hữu Bật")) || giapPair("Tả Phụ", "Hữu Bật")) {
     res.push({
       ten: giapPair("Tả Phụ", "Hữu Bật") ? "Tả Hữu Giáp Mệnh" : "Phụ Bật Tương Phùng",
@@ -866,6 +1163,7 @@ function quetCachCuc(ls) {
     });
   }
 
+  // 6. Phủ Tướng Triều Viên
   const quanChi = mod(ls.menh + 4), taiChi = mod(ls.menh + 8);
   if ((hasAt(ls.menh, "Thiên Tướng") && hasIn([quanChi, taiChi], "Thiên Phủ")) ||
       (hasAt(ls.menh, "Thiên Phủ") && hasIn([quanChi, taiChi], "Thiên Tướng")) ||
@@ -878,6 +1176,7 @@ function quetCachCuc(ls) {
     });
   }
 
+  // 7. Nhật Nguyệt Tịnh Minh / Phản Bối
   const duongC = ls.cungs.find(c => c.sao.some(s => s.n === "Thái Dương"));
   const amC = ls.cungs.find(c => c.sao.some(s => s.n === "Thái Âm"));
   if (duongC && amC) {
@@ -893,11 +1192,12 @@ function quetCachCuc(ls) {
       res.push({
         ten: "Nhật Nguyệt Phản Bối", loai: "hung", sach: "Tử Vi Đẩu Số Toàn Thư",
         phu: "“Nhật Nguyệt phản bối, lao tâm phí lực, ly hương lập nghiệp phương giai.”",
-        yNghia: "Thái Dương và Thái Âm đều ở cung ngược sáng: tuổi trẻ thường phải tự lập sớm, hợp đi xa quê hoặc làm nghề chuyên môn sâu, làm việc quốc tế lại hóa hay."
+        yNghia: "Thái Dương và Thái Âm đều ở cung đêm/ngày ngược sáng: tuổi trẻ thường phải tự lập sớm, ít nhờ cậy sẵn có, hợp đi xa quê hoặc làm nghề chuyên môn sâu, làm việc trái múi giờ/quốc tế lại hóa hay."
       });
     }
   }
 
+  // 8. Vũ Tham + Hỏa/Linh trên toàn bàn (Mệnh hoặc Thân!)
   const vuThamCung = ls.cungs.find(c => c.sao.some(s => s.n === "Vũ Khúc") && c.sao.some(s => s.n === "Tham Lang"));
   if (vuThamCung && (vuThamCung.chi === ls.menh || vuThamCung.chi === ls.than)) {
     const hasHL = vuThamCung.sao.some(s => s.n === "Hỏa Tinh" || s.n === "Linh Tinh");
@@ -909,18 +1209,20 @@ function quetCachCuc(ls) {
     });
   }
 
+  // 9. Mệnh Vô Chính Diệu & Đắc Tam Không
   if (chinhMenh.length === 0) {
     const khongCount = [mc.tuan, mc.triet, hasAt(ls.menh, "Địa Không"), hasAt(ls.menh, "Thiên Không")].filter(Boolean).length;
     res.push({
       ten: khongCount >= 2 ? "Mệnh Vô Chính Diệu Đắc Nhị/Tam Không" : "Mệnh Vô Chính Diệu",
       loai: khongCount >= 2 ? "dac_biet" : "hung", sach: "Tử Vi Đẩu Số Tân Biên",
-      phu: "“Mệnh vô chính diệu đắc Tam Không phú quý khả kỳ.”",
+      phu: "“Phi yểu tắc bần Mệnh vô chính diệu; Mệnh vô chính diệu đắc Tam Không phú quý khả kỳ.”",
       yNghia: khongCount >= 2
-        ? "Cung Mệnh vô chính diệu nhưng đắc Không vong: đầu óc cực kỳ linh hoạt, ứng biến giỏi trong thời cuộc biến động, có thể phát đạt bất ngờ nếu biết giữ đạo trung dung và tích phúc."
-        : "Cung Mệnh không có chính tinh tọa thủ: tính cách mềm dẻo, dễ thích nghi với môi trường xung quanh, tuổi trẻ nên nương theo tổ chức lớn hoặc người dẫn dắt giỏi."
+        ? "Cung Mệnh vô chính diệu nhưng đắc Không vong (Tuần/Triệt/Thiên Không/Địa Không): đầu óc cực kỳ linh hoạt, ứng biến giỏi trong thời cuộc biến động, có thể phát đạt bất ngờ nếu biết giữ đạo trung dung và tích phúc."
+        : "Cung Mệnh không có chính tinh tọa thủ: tính cách mềm dẻo, dễ thích nghi với môi trường xung quanh, tuổi trẻ nên nương theo tổ chức lớn hoặc người dẫn dắt giỏi, lấy chính tinh cung Thiên Di làm hướng phấn đấu."
     });
   }
 
+  // 10. Tài Ấm Giáp Ấn / Hình Kỵ Giáp Ấn (cho Thiên Tướng)
   if (hasAt(ls.menh, "Thiên Tướng")) {
     const hasLuonGiap = (hasAt(giap[0], "Thiên Lương") || hasAt(giap[1], "Thiên Lương"));
     const hasLocGiap = hasIn(giap, "Hóa Lộc") || hasIn(giap, "Lộc Tồn");
@@ -934,17 +1236,18 @@ function quetCachCuc(ls) {
     } else if (hasKyHinhGiap) {
       res.push({
         ten: "Hình Kỵ Giáp Ấn", loai: "hung", sach: "Trung Châu Phái",
-        phu: "“Hình Kỵ giáp Ấn, cẩn trọng văn thư pháp luật.”",
-        yNghia: "Thiên Tướng ở Mệnh bị Kình Dương / Hóa Kỵ / Thiên Hình kẹp hoặc xung: phải hết sức minh bạch về hợp đồng, chữ ký, bảo lãnh."
+        phu: "“Hình Kỵ giáp Ấn, hình thương tai họa, cẩn trọng văn thư pháp luật.”",
+        yNghia: "Thiên Tướng ở Mệnh bị Kình Dương / Hóa Kỵ / Thiên Hình kẹp hoặc xung: phải hết sức minh bạch về hợp đồng, chữ ký, bảo lãnh và tránh đứng mũi chịu sào thay người khác."
       });
     }
   }
 
+  // 11. Cát / Hung khác: Mã Đầu Đới Kiếm, Lộc Phùng Xung Phá, Hóa Kỵ Xung Mệnh
   if (ls.menh === 6 && hasAt(6, "Kình Dương")) {
     res.push({
       ten: "Mã Đầu Đới Kiếm", loai: "dac_biet", sach: "Thái Vi Phú",
       phu: "“Mã đầu đới kiếm, trấn vệ biên cương” (nếu chính tinh miếu vượng).",
-      yNghia: "Kình Dương cư Ngọ tại Mệnh: tính khí quyết liệt, dám xông pha nơi sóng gió; hợp nghề kỷ luật cao, kỹ thuật, quân sự – pháp chế."
+      yNghia: "Kình Dương cư Ngọ tại Mệnh: tính khí quyết liệt, dám xông pha nơi sóng gió; hợp nghề kỷ luật cao, kỹ thuật, quân sự – pháp chế, cần rèn chữ nhẫn để tránh va chạm."
     });
   }
   if (hasAt(mod(ls.menh + 6), "Hóa Kỵ")) {
@@ -965,8 +1268,9 @@ function quetCachCuc(ls) {
   return res;
 }
 
+/* 3. LUẬN VÒNG THÁI TUẾ — TỬ VI NGHIỆM LÝ (CỤ THIÊN LƯƠNG) */
 function luanVongThaiTue(ls) {
-  const d = mod(ls.menh - ls.chiNam, 12);
+  const d = mod(ls.menh - ls.chiNam, 12); // vị trí của cung Mệnh trong vòng Thái Tuế (0 = Thái Tuế .. 11 = Trực Phù)
   const tenSao = ["Thái Tuế", "Thiếu Dương", "Tang Môn", "Thiếu Âm", "Quan Phù", "Tử Phù", "Tuế Phá", "Long Đức", "Bạch Hổ", "Phúc Đức", "Điếu Khách", "Trực Phù"][d];
   const tuLinh = ["Hoa Cái", "Bạch Hổ", "Long Trì", "Phượng Các"].filter(n =>
     [ls.menh, mod(ls.menh + 4), mod(ls.menh + 8), mod(ls.menh + 6)].some(c => ls.cungs[c].sao.some(s => s.n === n))
@@ -975,15 +1279,15 @@ function luanVongThaiTue(ls) {
   let nhom = "", trietLy = "", chiTiet = "";
   if ([0, 4, 8].includes(d)) {
     nhom = "Tam hợp Thái Tuế – Quan Phù – Bạch Hổ (Chính cách Đắc Thời)";
-    chiTiet = `Mệnh của bạn tọa tại vị trí sao ${tenSao}, nằm trong tam hợp Chính cách Thái Tuế${tuLinh.length >= 3 ? ` và hội được ${tuLinh.length}/4 sao Tứ Linh (${tuLinh.join(", ")})` : ""}. Theo cụ Thiên Lương trong Tử Vi Nghiệm Lý, người đứng ở tam hợp Thái Tuế có lý tưởng rõ ràng, trọng danh chính ngôn thuận, làm việc có nguyên tắc và dễ có tiếng nói trong tập thể.`;
+    chiTiet = `Mệnh của bạn tọa tại vị trí sao ${tenSao}, nằm trong tam hợp Chính cách Thái Tuế${tuLinh.length >= 3 ? ` và hội được ${tuLinh.length}/4 sao Tứ Linh (${tuLinh.join(", ")})` : ""}. Theo cụ Thiên Lương trong *Tử Vi Nghiệm Lý*, người đứng ở tam hợp Thái Tuế có lý tưởng rõ ràng, trọng danh chính ngôn thuận, làm việc có nguyên tắc và dễ có tiếng nói trong tập thể.`;
     trietLy = "Vì bản tính cương trực và tự tôn cao, bạn dễ vô tình gây áp lực cho người xung quanh. Biết thêm sự mềm mỏng bao dung của Long Đức – Phúc Đức thì thành tựu vừa cao vừa bền.";
   } else if ([1, 5, 9].includes(d)) {
     nhom = "Tam hợp Thiếu Dương – Tử Phù – Phúc Đức (Thế Minh Triết & Thiên Không)";
-    chiTiet = `Mệnh của bạn tọa tại sao ${tenSao}, nằm trong tam hợp Thiếu Dương – Tử Phù – Phúc Đức (luôn hội chiếu Thiên Không). Sách Tử Vi Nghiệm Lý đánh giá đây là nhóm người thông minh sắc sảo nhất trong 4 nhóm, nhìn thấu thời cuộc nhanh và giàu lòng trắc ẩn (Phúc Đức).`;
-    trietLy = "Bí quyết cả đời của tam hợp có Thiên Không là hai chữ “Tri Túc” (biết đủ): tiến khi cần tiến nhưng đạt đỉnh phải biết lùi một bước, chia sẻ lợi ích và làm phúc thì luôn bình an.";
+    chiTiet = `Mệnh của bạn tọa tại sao ${tenSao}, nằm trong tam hợp Thiếu Dương – Tử Phù – Phúc Đức (luôn hội chiếu Thiên Không). Sách *Tử Vi Nghiệm Lý* đánh giá đây là nhóm người thông minh sắc sảo nhất trong 4 nhóm, nhìn thấu thời cuộc nhanh và giàu lòng trắc ẩn (Phúc Đức).`;
+    trietLy = "Bí quyết cả đời của tam hợp có Thiên Không là hai chữ “Tri Túc” (biết đủ): tiến khi cần tiến nhưng đạt đỉnh phải biết lùi một bước, chia sẻ lợi ích và làm phúc thì không bao giờ sợ cảnh 'trèo cao ngã đau' của Thiên Không.";
   } else if ([2, 6, 10].includes(d)) {
     nhom = "Tam hợp Tang Môn – Tuế Phá – Điếu Khách (Thế Nghị Lực & Cải Cách)";
-    chiTiet = `Mệnh của bạn tọa tại sao ${tenSao}, nằm trong tam hợp Tang – Tuế – Điếu (đối kháng với Thái Tuế). Theo Tử Vi Nghiệm Lý, người ở thế này thường có tư duy phản biện mạnh, không bằng lòng với hiện thực sẵn có, nội tâm hay lo xa và cuộc đời phải tự mình bươn chải vượt qua nhiều khúc cua.`;
+    chiTiet = `Mệnh của bạn tọa tại sao ${tenSao}, nằm trong tam hợp Tang – Tuế – Điếu (đối kháng với Thái Tuế). Theo *Tử Vi Nghiệm Lý*, người ở thế này thường có tư duy phản biện mạnh, không bằng lòng với hiện thực sẵn có, nội tâm hay lo xa và cuộc đời phải tự mình bươn chải vượt qua nhiều khúc cua.`;
     trietLy = "Chính sự trăn trở của Tang – Tuế – Điếu tạo nên những nhà chuyên môn sâu sắc và kiên cường. Hãy biến nỗi lo thành kế hoạch hành động cụ thể, tránh than phiền khẩu khí thì hậu vận rất vững.";
   } else {
     nhom = "Tam hợp Thiếu Âm – Long Đức – Trực Phù (Thế Nhu Hòa Tích Phúc)";
@@ -993,25 +1297,28 @@ function luanVongThaiTue(ls) {
   return { saoMenh: tenSao, nhom, chiTiet, trietLy, tuLinh };
 }
 
+/* 4. CHẾ HÓA NGŨ HÀNH 3 TẦNG: BẢN MỆNH – CUNG MỆNH – CHÍNH TINH (Tân Biên) */
 function luanCheHoaNguHanh(ls) {
   const hM = ls.hanhMenh;
   const hC = HANH_CUNG[ls.menh];
   const chinh = ls.cungs[ls.menh].sao.filter(s => s.k === "C");
   const lines = [];
 
+  // Tầng 1: Cung Mệnh vs Bản Mệnh
   if (hC === hM) lines.push(`Ngũ hành cung Mệnh (${CHI[ls.menh]} thuộc ${hC}) đồng hành với Bản Mệnh ${ls.napAm} (${hM}): “Đắc địa lợi” — gốc rễ vững vàng, sức bật nội lực tốt.`);
   else if (SINH[hC] === hM) lines.push(`Ngũ hành cung Mệnh (${CHI[ls.menh]} thuộc ${hC}) tương sinh cho Bản Mệnh ${ls.napAm} (${hM}): môi trường sống và nền tảng gia đình/xã hội có xu hướng bồi đắp, che chở cho bạn.`);
   else if (SINH[hM] === hC) lines.push(`Bản Mệnh (${hM}) sinh xuất cho cung Mệnh (${CHI[ls.menh]} thuộc ${hC}): bạn là người sống cống hiến, hay lo toan gánh vác cho tập thể và người thân.`);
   else if (KHAC[hM] === hC) lines.push(`Bản Mệnh (${hM}) khắc được cung Mệnh (${CHI[ls.menh]} thuộc ${hC}): tự mình làm chủ hoàn cảnh, dù vất vả nhưng chinh phục được mục tiêu.`);
   else lines.push(`Cung Mệnh (${CHI[ls.menh]} thuộc ${hC}) khắc Bản Mệnh (${hM}): thời trẻ dễ gặp môi trường khắt khe để rèn luyện bản lĩnh, càng đi xa hoặc tự lập càng bớt khắc.`);
 
+  // Tầng 2: Chính Tinh vs Bản Mệnh
   if (chinh.length) {
     chinh.forEach(s => {
       const hS = HANH_SAO[s.n];
       if (hS === hM || SINH[hS] === hM) {
-        lines.push(`Chính tinh ${s.n} (hành ${hS}) ${hS === hM ? "đồng khí" : "tương sinh"} với Bản Mệnh (${hM}): theo Tử Vi Đẩu Số Tân Biên, sao dù sáng hay tối vẫn thuận tính với bạn, hưởng được mặt tích cực tự nhiên.`);
+        lines.push(`Chính tinh ${s.n} (hành ${hS}) ${hS === hM ? "đồng khí" : "tương sinh"} với Bản Mệnh (${hM}): theo *Tử Vi Đẩu Số Tân Biên*, sao dù sáng hay tối vẫn thuận tính với bạn, bạn hưởng được mặt tích cực của ${s.n} một cách tự nhiên.`);
       } else if (SINH[hM] === hS) {
-        lines.push(`Bản Mệnh (${hM}) sinh cho chính tinh ${s.n} (hành ${hS}): phải bỏ tâm sức nuôi dưỡng lý tưởng của sao này, làm thật ăn thật mới thành công.`);
+        lines.push(`Bản Mệnh (${hM}) sinh cho chính tinh ${s.n} (hành ${hS}): bạn phải bỏ tâm sức nuôi dưỡng lý tưởng của sao này, làm thật ăn thật mới thành công.`);
       } else {
         lines.push(`Chính tinh ${s.n} (hành ${hS}) và Bản Mệnh (${hM}) có sự tương khắc: thành tựu đến từ kỷ luật tự rèn mình, tránh hành xử cực đoan lúc áp lực.`);
       }
@@ -1019,9 +1326,11 @@ function luanCheHoaNguHanh(ls) {
   } else {
     lines.push("Cung Mệnh vô chính diệu nên Bản Mệnh là trụ cột chính: cần giữ sức khỏe và định tâm để không bị ngoại cảnh xoay chuyển.");
   }
+
   return lines;
 }
 
+/* 5. TƯỚNG PHÁP ĐỐI CHIẾU (MA Y THẦN TƯỚNG) & ĐỊNH GIỜ SINH */
 const TUONG_PHAP = {
   "Tử Vi": { dienMao: "Khuôn mặt đầy đặn vuông tròn, trán rộng, ánh mắt điềm tĩnh có uy, dáng đi khoan thai đĩnh đạc.", khiChat: "Tự trọng cao, nói năng chừng mực, không thích bị sai khiến, có tố chất bao quát.", coThe: "Lưu ý tỳ vị (dạ dày, tiêu hóa) và huyết áp khi trung niên." },
   "Thiên Cơ": { dienMao: "Gương mặt thanh tú hơi dài, ánh mắt linh hoạt hay quan sát, cử chỉ nhanh nhẹn, tay chân khéo léo.", khiChat: "Suy nghĩ liên tục, thích tìm hiểu nguyên lý mọi việc, đôi khi lo xa dẫn tới khó ngủ.", coThe: "Lưu ý hệ thần kinh, giấc ngủ, gan mật và vai gáy." },
@@ -1048,12 +1357,13 @@ function luanTuongPhap(ls) {
   if (mc.sao.some(s => ["Văn Xương", "Văn Khúc"].includes(s.n))) extra.push("Có Văn Xương / Văn Khúc ở Mệnh: ánh mắt và cử chỉ toát lên vẻ nho nhã, ăn nói lưu loát, thường có nốt ruồi duyên hoặc nét thanh tú nơi mày mắt.");
   if (mc.sao.some(s => ["Hồng Loan", "Đào Hoa"].includes(s.n))) extra.push("Có Hồng Loan / Đào Hoa thủ Mệnh: thần sắc tươi tắn, nụ cười thu hút, dễ tạo thiện cảm ngay lần đầu gặp gỡ.");
   if (mc.sao.some(s => ["Kình Dương", "Thiên Hình"].includes(s.n))) extra.push("Có Kình Dương / Thiên Hình: trên cơ thể hoặc vùng mặt/tay dễ có vết sẹo nhỏ, tính cách thẳng và cứng.");
-  if (mc.sao.some(s => ["Phục Binh", "Đà La"].includes(s.n))) extra.push("Có Phục Binh / Đà La: kín tiếng, suy nghĩ cẩn trọng trước khi bộc lộ.");
+  if (mc.sao.some(s => ["Phục Binh", "Đà La"].includes(s.n))) extra.push("Có Phục Binh / Đà La: kín tiếng, suy nghĩ cẩn trọng trước khi bộc lộ, đôi khi lưng hoặc vai hơi khom nhẹ khi suy tư.");
   return { items, extra };
 }
 
+/* So sánh 3 giờ sinh liền kề (Định giờ sinh cho người không chắc giờ) */
 function soSanhBaGioSinh(prof, cfg) {
-  const gCur = mod(+prof.gio === 12 ? 0 : +prof.gio, 12);
+  const gCur = mod(+prof.gio, 12);
   const candidates = [
     { tag: "Giờ liền trước", gio: mod(gCur - 1, 12), note: "Nếu đồng hồ chạy nhanh hoặc sinh sát đầu khung giờ" },
     { tag: "Giờ đang chọn", gio: gCur, note: "Lá số hiện tại của đương số", current: true },
@@ -1081,9 +1391,10 @@ function soSanhBaGioSinh(prof, cfg) {
   });
 }
 
+
 /* =====================================================================
    ANALYSIS v3: Luận Giải Chuyên Sâu, Phi Tinh Lưu Nguyệt,
-                Sách Luận Giải VIP (24 Mục), Tương Hợp & Hỏi Đáp Thông Minh
+                Sách Luận Giải VIP (24 Mục) & Tương Hợp 2 Lá Số
    ===================================================================== */
 const CHINH = {
   "Tử Vi": { hanh: "Thổ", menh: "có phong thái lãnh đạo, tự trọng, ý chí mạnh, giàu trách nhiệm và thích được tôn trọng", quan: "hợp vị trí quản lý, điều hành, công việc có quyền hạn và uy tín", tai: "tiền đến từ địa vị và uy tín, biết giữ của", tinh: "coi trọng người đồng hành chín chắn, tự trọng; hay chiều chuộng người thân", gen: "uy quyền, quý nhân, danh vọng", ham: "dễ kiêu ngạo, cô độc hoặc ôm nhiều áp lực" },
@@ -1220,6 +1531,7 @@ function cungOwn(ls, c, luu) {
     sum -= 0.35;
     ls.cungs[opp(c)].sao.forEach(s => { if (s.k === "C") sum += starWeight(s) * 0.45; });
   }
+  // Tuần / Triệt theo sách Tân Biên: sao sáng gặp Tuần/Triệt giảm cát, nhưng cung hung/hãm gặp Tuần/Triệt lại được chế giảm hung!
   if (cg.tuan) sum = sum > 0 ? sum * 0.62 : sum * 0.65;
   if (cg.triet) sum = sum > 0 ? sum * 0.58 : sum * 0.62;
   if (luu && luu.luu[c]) luu.luu[c].forEach(x => { sum += (LUU[x.n]?.w || 0) * 1.15; });
@@ -1249,6 +1561,7 @@ function cungNotable(ls, c, luu, n = 4) {
   return items.slice(0, n);
 }
 
+/* Luận giải 1 cung chuyên sâu: Tổ hợp sách cổ + Phụ tinh + Tuần/Triệt + Phi Tinh Tứ Hóa */
 function luanCung(ls, c) {
   const cg = ls.cungs[c];
   const info = CUNG_INFO[cg.ten];
@@ -1277,10 +1590,11 @@ function luanCung(ls, c) {
   const notes = cungNotable(ls, c, null, 5);
   if (notes.length) lines.push("Bàng tinh hội hợp đáng chú ý: " + notes.map(x => `${x.n} (${x.t})`).join("; ") + ".");
 
+  // Tuần / Triệt theo miếu hãm
   const allHam = chinh.length > 0 && chinh.every(s => s.b === "H");
   if (cg.triet) {
     lines.push(allHam
-      ? "Triệt lộ Không vong đóng tại cung có chính tinh hãm địa: theo Tử Vi Đẩu Số Tân Biên, Triệt giúp kìm hãm và tháo gỡ phần lớn tính hung/bất ổn của sao hãm (phản vi kỳ cách), tuy trước 30 tuổi vẫn có một lần thay đổi làm lại."
+      ? "Triệt lộ Không vong đóng tại cung có chính tinh hãm địa: theo *Tử Vi Đẩu Số Tân Biên*, Triệt giúp kìm hãm và tháo gỡ phần lớn tính hung/bất ổn của sao hãm (phản vi kỳ cách), tuy trước 30 tuổi vẫn có một lần gãy đổ làm lại."
       : "Cung gặp Triệt lộ: tạo bước cản mạnh ở tiền vận (trước ~30 tuổi), việc ở cung này thường phải trắc trở, thay đổi rồi mới vào quỹ đạo ổn định về sau.");
   }
   if (cg.tuan) {
@@ -1289,6 +1603,7 @@ function luanCung(ls, c) {
       : "Cung gặp Tuần trung: ảnh hưởng âm ỉ suốt đời như lớp sương mù giảm bớt độ cực đoan (cả quá tốt lẫn quá xấu), đòi hỏi sự kiên trì bền bỉ.");
   }
 
+  // Phi Tinh Tứ Hóa từ Can của cung này (Khâm Thiên Bắc Phái)
   if (cg.phiTinh && cg.phiTinh.length === 4) {
     const pLoc = cg.phiTinh[0], pKy = cg.phiTinh[3];
     const tuHoa = pLoc.cung === c ? " (Tự Hóa Lộc — dễ tự sinh cơ hội nhưng cũng dễ tiêu tán nhanh)" : "";
@@ -1303,6 +1618,7 @@ function luanCung(ls, c) {
 
 function cungLabel(ls, c) { return `${ls.cungs[c].ten} (${CHI[c]})`; }
 
+/* Tuổi hợp / Tuổi xung kỵ theo Địa chi năm sinh */
 function tinhTuoiHopKy(ls) {
   const th = TAM_HOP_MAP[ls.chiNam].map(c => `${CHI[c]} (${CON_GIAP[c]})`);
   const lhChi = LUC_HOP_MAP[ls.chiNam];
@@ -1316,6 +1632,7 @@ function tinhTuoiHopKy(ls) {
   };
 }
 
+/* Tổng quan toàn diện */
 function tongQuan(ls) {
   const menh = ls.menh, than = ls.than;
   const chinhMenh = ls.cungs[menh].sao.filter(s => s.k === "C");
@@ -1336,6 +1653,7 @@ function tongQuan(ls) {
   const comboThan = getComboInsight(cgThan);
   const thanTxt = `Thân cư ${cgThan.ten} (${CHI[than]}): từ sau tuổi 30, trọng tâm hành động và sướng khổ hậu vận gắn chặt với ${CUNG_INFO[cgThan.ten].topic}.` + (comboThan ? ` Cung Thân đắc cách [${comboThan.ten}]: ${comboThan.luan}` : "");
 
+  // Lai Nhân Cung
   const cgLN = ls.laiNhanChi >= 0 ? ls.cungs[ls.laiNhanChi] : ls.cungs[menh];
   const laiNhanTxt = `Lai Nhân Cung tọa tại cung ${cgLN.ten} (${CAN[cgLN.can]} ${CHI[cgLN.chi]} — trùng Thiên Can ${CAN[ls.canNam]} của năm sinh): theo Khâm Thiên Bắc Phái, đây là “gốc nhân duyên tiền định” chi phối toàn bộ Tứ Hóa bản mệnh. Mọi thành bại lớn nhất đời đều khởi nguồn từ ${CUNG_INFO[cgLN.ten].topic}; vun đắp tốt cung ${cgLN.ten} chính là chìa khóa kích hoạt phúc lộc cả lá số.`;
 
@@ -1361,6 +1679,7 @@ function tongQuan(ls) {
   };
 }
 
+/* Vận hạn năm & 12 tháng Âm lịch (có Phi Tinh Lưu Nguyệt!) */
 function vanNam(ls, y) {
   const th = tieuHan(ls, y);
   const ln = luuNien(ls, y);
@@ -1379,6 +1698,7 @@ function vanNam(ls, y) {
   lines.push(`Tại cung Tiểu hạn có ${chTH || "Vô chính diệu"}${cungNotable(ls, th.cung, ln, 3).length ? ", hội cùng " + cungNotable(ls, th.cung, ln, 3).map(x => x.n).join(", ") : ""}. ${THANG[cgTH.ten][level(toScore(rawTH * 0.8))]}`);
   if (cgTH.tuan || cgTH.triet) lines.push(`Cung tiểu hạn gặp ${[cgTH.tuan ? "Tuần" : "", cgTH.triet ? "Triệt" : ""].filter(Boolean).join(" và ")}: kế hoạch trong năm dễ có một nhịp điều chỉnh, đổi phương án giữa chừng rồi mới hanh thông.`);
 
+  // Phi Tinh Đại Hạn phối Lưu Niên
   const dhPhi = phiTinhFromCan(ls.cungs, dh.can, ls.cfg?.tuHoaMode);
   lines.push(`🧭 Đại vận ${dh.dhStart}–${dh.dhEnd} tuổi (cung ${dh.ten}, can ${CAN[dh.can]}) phi Hóa Lộc về ${dhPhi[0].cungTen} và Hóa Kỵ về ${dhPhi[3].cungTen}: đặt nền bối cảnh 10 năm cho các quyết định trong năm ${y}.`);
 
@@ -1420,10 +1740,12 @@ function vanThang(ls, y, th, ln) {
     const cung = nguyetHanCung(ls, th.cung, mo.m);
     const cg = ls.cungs[cung];
     const canThang = mod(cMonth1 + (mo.m - 1), 10), chiThang = mod(mo.m + 1, 12);
+    // Lưu Nguyệt Phi Tinh (Khâm Thiên Bắc Phái): Can của tháng phi Lộc Quyền Khoa Kỵ!
     const nguyetPhi = phiTinhFromCan(ls.cungs, canThang, ls.cfg?.tuHoaMode);
     const mLoc = nguyetPhi[0], mQuyen = nguyetPhi[1], mKhoa = nguyetPhi[2], mKy = nguyetPhi[3];
 
     let raw = cungTotal(ls, cung, ln);
+    // Hiệu chỉnh điểm theo Lưu Nguyệt Tứ Hóa tác động lên cung Nguyệt hạn & tam phương
     const tpM = tamPhuong(cung);
     if (mLoc.cung === cung) raw += 0.9; else if (tpM.includes(mLoc.cung)) raw += 0.35;
     if (mQuyen.cung === cung) raw += 0.55; else if (tpM.includes(mQuyen.cung)) raw += 0.2;
@@ -1472,10 +1794,14 @@ function vanDaiHan(ls) {
   });
 }
 
+/* =====================================================================
+   TƯƠNG HỢP 2 LÁ SỐ (HÔN NHÂN / ĐỐI TÁC LÀM ĂN — 5 CHIỀU CỔ HỌC)
+   ===================================================================== */
 function luanTuongHop(lsA, lsB, mode = "hon_nhan") {
   const details = [];
   let total = 0;
 
+  // 1. Ngũ hành Nạp Âm (25đ)
   const hA = lsA.hanhMenh, hB = lsB.hanhMenh;
   let d1 = 16, t1 = "";
   if (SINH[hA] === hB || SINH[hB] === hA) {
@@ -1490,6 +1816,7 @@ function luanTuongHop(lsA, lsB, mode = "hon_nhan") {
   }
   total += d1; details.push({ muc: "1. Ngũ hành Bản mệnh Nạp âm", diem: `${d1}/25`, txt: t1 });
 
+  // 2. Thiên Can năm sinh (15đ)
   const cA = lsA.canNam, cB = lsB.canNam;
   let d2 = 10, t2 = "";
   if (Math.abs(cA - cB) === 5) {
@@ -1501,6 +1828,7 @@ function luanTuongHop(lsA, lsB, mode = "hon_nhan") {
   }
   total += d2; details.push({ muc: "2. Thiên Can Năm sinh", diem: `${d2}/15`, txt: t2 });
 
+  // 3. Địa Chi tuổi (20đ)
   const zA = lsA.chiNam, zB = lsB.chiNam;
   let d3 = 13, t3 = "";
   if (LUC_HOP_MAP[zA] === zB) { d3 = 20; t3 = `Tuổi ${CHI[zA]} và ${CHI[zB]} đạt Nhị Hợp (Lục hợp): gắn kết khăng khít, dễ san sẻ buồn vui và bổ khuyết tính cách.`; }
@@ -1510,6 +1838,7 @@ function luanTuongHop(lsA, lsB, mode = "hon_nhan") {
   else { d3 = 15; t3 = `Địa chi ${CHI[zA]} và ${CHI[zB]} bình hòa, êm đềm ít xung đột cực đoan.`; }
   total += d3; details.push({ muc: "3. Địa Chi Tam hợp / Lục hợp", diem: `${d3}/20`, txt: t3 });
 
+  // 4. Khí chất Chính tinh Mệnh & Cung đối ứng (20đ)
   const nhomOf = (ls) => {
     const ch = ls.cungs[ls.menh].sao.find(s => s.k === "C") || ls.cungs[opp(ls.menh)].sao.find(s => s.k === "C");
     if (!ch) return "Linh hoạt";
@@ -1530,6 +1859,7 @@ function luanTuongHop(lsA, lsB, mode = "hon_nhan") {
   }
   total += d4; details.push({ muc: `4. Khí chất Chính tinh (${mode === "hon_nhan" ? "Hôn nhân" : "Hợp tác"})`, diem: `${d4}/20`, txt: t4 });
 
+  // 5. Phi Tinh Tứ Hóa Tương Hỗ Bắc Phái (20đ)
   const phiAtoB = phiTinhFromCan(lsB.cungs, lsA.canNam, lsB.cfg?.tuHoaMode);
   const phiBtoA = phiTinhFromCan(lsA.cungs, lsB.canNam, lsA.cfg?.tuHoaMode);
   const keyCungs = mode === "hon_nhan" ? ["Mệnh", "Phu Thê", "Phúc Đức", "Tài Bạch", "Điền Trạch"] : ["Mệnh", "Quan Lộc", "Tài Bạch", "Huynh Đệ", "Nô Bộc"];
@@ -1546,6 +1876,9 @@ function luanTuongHop(lsA, lsB, mode = "hon_nhan") {
   return { total, xepLoai, details };
 }
 
+/* =====================================================================
+   SÁCH LUẬN GIẢI TOÀN THƯ VIP (THEO MỤC LỤC 5 CHƯƠNG – 24 MỤC)
+   ===================================================================== */
 function taoSachLuanGiai(ls, y1 = 2026, y2 = 2027) {
   const tq = tongQuan(ls);
   const v1 = vanNam(ls, y1), v2 = vanNam(ls, y2);
@@ -1565,6 +1898,7 @@ function taoSachLuanGiai(ls, y1 = 2026, y2 = 2027) {
     ["Thiên Di", "3.12. Cung Thiên Di — Xuất ngoại, Di chuyển & Xã hội"]
   ];
 
+  // Lời khuyên cải mệnh theo Ngũ hành Bản mệnh
   const hSinh = Object.keys(SINH).find(k => SINH[k] === ls.hanhMenh);
   const goiYHanh = {
     Kim: "Màu hợp: trắng, bạc, vàng kim, nâu đất (Thổ sinh Kim). Hướng rèn luyện: phát huy tính kỷ luật, song cần thêm sự mềm mỏng lắng nghe để dưỡng nhân hòa.",
@@ -1664,9 +1998,15 @@ function taoSachLuanGiai(ls, y1 = 2026, y2 = 2027) {
 }
 function scBadgeTxt(sc) { return `${sc}/5 · ${levelTxt(sc)}`; }
 
+/* =====================================================================
+   TRỢ LÝ GIẢI ĐÁP LÁ SỐ THÔNG MINH (QUÉT 10 NĂM & TRẢ LỜI CHUYÊN SÂU)
+   ===================================================================== */
 function quet10NamToi(ls, fromYear = 2026) {
   const arr = [];
-  for (let y = fromYear; y < fromYear + 10; y++) arr.push(vanNam(ls, y));
+  for (let y = fromYear; y < fromYear + 10; y++) {
+    const v = vanNam(ls, y);
+    arr.push(v);
+  }
   return arr;
 }
 
@@ -1678,6 +2018,7 @@ function hoiDapLaSo(ls, rawQ, curYear = 2026) {
   const carefulYears = [...tenY].sort((a, b) => a.score - b.score).slice(0, 2);
   const findCung = (name) => ls.cungs.find(c => c.ten === name);
 
+  // 1. Mua nhà / Điền trạch / Bất động sản
   if (/nhà|đất|điền|bất động sản|an cư|sửa nhà/.test(q)) {
     const cg = findCung("Điền Trạch");
     const l = luanCung(ls, cg.chi);
@@ -1693,12 +2034,13 @@ function hoiDapLaSo(ls, rawQ, curYear = 2026) {
       diem: `${l.score}/5 (${levelTxt(l.score)})`,
       traLoi: [
         ...l.lines.slice(0, 3),
-        `📅 Giai đoạn 10 năm (2026–2035), các năm thuận khí nhất để tích sản / giao dịch nhà đất: ${namDien.length ? namDien.map(v => `${v.y} (${CAN[v.can]} ${CHI[v.chi]} — ${v.score}/5)`).join(", ") : bestYears.map(v => `${v.y} (${v.score}/5)`).join(", ")}.`,
+        `📅 Giai đoạn 10 năm (2026–2035), các năm thuận khí nhất để tích sản / giao dịch nhà đất (kết hợp điểm vận năm và Lưu Lộc): ${namDien.length ? namDien.map(v => `${v.y} (${CAN[v.can]} ${CHI[v.chi]} — ${v.score}/5)`).join(", ") : bestYears.map(v => `${v.y} (${v.score}/5)`).join(", ")}.`,
         `🌙 Riêng trong năm ${curYear}, tháng Âm lịch sáng cho tài sản: ${moDien.length ? moDien.map(m => `Tháng ${m.m} âm (${m.cungTen}, ${m.score}/5)`).join(", ") : "nên ưu tiên tích lũy tiền mặt, tránh dùng đòn bẩy vay quá lớn"}.`
       ]
     };
   }
 
+  // 2. Tình duyên / Vợ chồng / Kết hôn / Đào hoa
   if (/tình|duyên|cưới|vợ|chồng|hôn nhân|người yêu|đào hoa|chia tay/.test(q)) {
     const cg = findCung("Phu Thê");
     const l = luanCung(ls, cg.chi);
@@ -1719,6 +2061,7 @@ function hoiDapLaSo(ls, rawQ, curYear = 2026) {
     };
   }
 
+  // 3. Sự nghiệp / Nghề gì hợp / Làm riêng hay làm thuê
   if (/nghề|việc|sự nghiệp|quan lộc|kinh doanh|làm riêng|khởi nghiệp|thăng chức|công danh/.test(q)) {
     const cg = findCung("Quan Lộc");
     const l = luanCung(ls, cg.chi);
@@ -1739,6 +2082,7 @@ function hoiDapLaSo(ls, rawQ, curYear = 2026) {
     };
   }
 
+  // 4. Tiền bạc / Giàu / Tài chính / Đầu tư
   if (/tiền|tài|giàu|lộc|đầu tư|nợ|lương|thu nhập/.test(q)) {
     const cg = findCung("Tài Bạch");
     const l = luanCung(ls, cg.chi);
@@ -1755,6 +2099,7 @@ function hoiDapLaSo(ls, rawQ, curYear = 2026) {
     };
   }
 
+  // 5. Sức khỏe / Tật ách
   if (/sức khỏe|bệnh|tật|ốm|tai nạn|khám/.test(q)) {
     const cg = findCung("Tật Ách");
     const l = luanCung(ls, cg.chi);
@@ -1768,6 +2113,7 @@ function hoiDapLaSo(ls, rawQ, curYear = 2026) {
     };
   }
 
+  // 6. Mặc định: Tổng kết 2026 – 2027 & Đỉnh cao 10 năm tới
   const v26 = vanNam(ls, 2026), v27 = vanNam(ls, 2027);
   return {
     chuDe: `🔮 Tổng Kết Chiến Lược Vận Mệnh & Đỉnh Cao 2026–2035 cho ${ls.ten}`,
@@ -1782,14 +2128,640 @@ function hoiDapLaSo(ls, rawQ, curYear = 2026) {
   };
 }
 
+
 /* =====================================================================
-   UI v3 — NỀN TẢNG TRA CỨU & LUẬN GIẢI TỬ VI ĐẨU SỐ TOÀN THƯ
+   GLOSSARY v4 — TỪ ĐIỂN & GIẢI THÍCH THUẬT NGỮ TỬ VI DỄ HIỂU CHO NGƯỜI MỚI
+   ===================================================================== */
+
+const THUAT_NGU_NHOM = [
+  ["all", "Tất cả"],
+  ["cot_loi", "Cốt lõi lá số"],
+  ["do_sang", "Độ sáng & Tuần Triệt"],
+  ["tu_hoa", "Tứ Hóa & Phi Tinh"],
+  ["muoi_hai_cung", "12 Cung chức năng"],
+  ["chinh_tinh", "14 Chính tinh"],
+  ["van_han", "Vận hạn & Lịch ngày tốt"]
+];
+
+const THUAT_NGU = [
+  // --- 1. CỐT LÕI LÁ SỐ ---
+  {
+    id: "ban_menh",
+    ten: "Bản mệnh (Ngũ hành Nạp âm)",
+    nhom: "cot_loi",
+    tomTat: "Chất liệu năng lượng gốc theo năm sinh của bạn (ví dụ: Giản Hạ Thủy, Hải Trung Kim...).",
+    chiTiet: "Mỗi cặp Can Chi năm sinh mang một hình tượng Ngũ hành cụ thể (gọi là Nạp âm). Bản mệnh cho biết khí chất bẩm sinh, sức bền nội lực và mức độ tương hợp với Ngũ hành của Cục, của cung Mệnh và của người khác.",
+    viDu: "Ví dụ: Giản Hạ Thủy là dòng nước ngầm dưới khe — bề ngoài điềm tĩnh, kín đáo nhưng bên trong sâu sắc, bền bỉ."
+  },
+  {
+    id: "cuc",
+    ten: "Cục (Thủy nhị, Mộc tam, Kim tứ, Thổ ngũ, Hỏa lục)",
+    nhom: "cot_loi",
+    tomTat: "Môi trường sống, bối cảnh xã hội và con số tuổi bắt đầu bước vào Đại hạn 10 năm đầu tiên.",
+    chiTiet: "Nếu Bản mệnh là 'chiếc xe' (bản thân bạn), thì Cục là 'con đường' (môi trường cuộc đời). Cục sinh Bản mệnh là môi trường nâng đỡ mình (rất thuận); Mệnh sinh Cục là mình phải bỏ sức cống hiến cho đời; Mệnh Cục bình hòa là tự nhiên êm ả; Cục khắc Mệnh là ra đời sớm gặp thử thách để rèn bản lĩnh.",
+    viDu: "Ví dụ: Mộc tam cục nghĩa là Cục thuộc hành Mộc và Đại hạn đầu tiên bắt đầu từ năm 3 tuổi (3–12 tuổi, 13–22 tuổi...)."
+  },
+  {
+    id: "am_duong_thuan_nghich",
+    ten: "Âm dương Thuận lý / Nghịch lý",
+    nhom: "cot_loi",
+    tomTat: "Sự đồng pha hay ngược pha giữa tuổi Âm/Dương của bạn với vị trí cung Mệnh.",
+    chiTiet: "Người tuổi Dương (Giáp, Bính, Mậu, Canh, Nhâm) an Mệnh ở cung Dương (Tý, Dần, Thìn, Ngọ, Thân, Tuất), hoặc tuổi Âm an Mệnh ở cung Âm gọi là Thuận lý: cuộc đời thường phát triển tuần tự, ít bước ngoặt gập ghềnh. Ngược lại gọi là Nghịch lý: thường phải tự vượt khó, đi ngược lối mòn nhưng khi thành công lại đột phá mạnh mẽ.",
+    viDu: "Sách xưa có câu: 'Thuận lý dễ đi đường bằng, Nghịch lý rèn chí anh hùng lập thân'."
+  },
+  {
+    id: "than_cu",
+    ten: "Thân cư (Cung an Thân)",
+    nhom: "cot_loi",
+    tomTat: "Trọng tâm cuộc đời, suy nghĩ và hậu vận của bạn từ sau 30–35 tuổi nghiêng về đâu.",
+    chiTiet: "Cung Mệnh là tính cách và nền tảng tiên thiên (từ nhỏ đến 30 tuổi), còn cung Thân cho biết từ trung niên trở đi bạn đặt tâm huyết vào điều gì nhất và chịu ảnh hưởng lớn nhất từ lĩnh vực nào. Thân chỉ đóng tại 1 trong 6 cung: Mệnh, Phúc Đức, Quan Lộc, Thiên Di, Tài Bạch hoặc Phu Thê.",
+    viDu: "Thân cư Tài Bạch: sau 30 tuổi mọi quyết định lớn đều xoay quanh tài chính kinh doanh. Thân cư Quan Lộc: trọng danh dự, sự nghiệp. Thân cư Phu Thê: gia đình và bạn đời ảnh hưởng rất lớn đến hậu vận."
+  },
+  {
+    id: "lai_nhan_cung",
+    ten: "Lai Nhân Cung",
+    nhom: "cot_loi",
+    tomTat: "'Gốc nhân duyên' của lá số — cung có Thiên Can trùng với Thiên Can năm sinh của bạn.",
+    chiTiet: "Trong Khâm Thiên Môn (Bắc phái), Lai Nhân Cung là nơi khởi phát năng lượng nguyên thủy của cả đời người. Lai Nhân Cung đóng ở cung nào thì lĩnh vực đó là 'mảnh đất gieo nhân': cả đời bạn gắn bó sâu nặng và nhận quả ngọt (hoặc bài học lớn) thông qua cung ấy.",
+    viDu: "Ví dụ sinh năm Bính Tý (Can Bính), cung nào trên bàn lá số có chữ Bính (như Bính Thân) thì cung đó là Lai Nhân Cung."
+  },
+  {
+    id: "menh_than_chu",
+    ten: "Nhị Chủ (Mệnh chủ & Thân chủ)",
+    nhom: "cot_loi",
+    tomTat: "Hai ngôi sao hộ mệnh ngầm nâng đỡ tinh thần (Mệnh chủ) và thể chất/hậu vận (Thân chủ).",
+    chiTiet: "Mệnh chủ tính theo Địa chi cung Mệnh, đại diện cho cốt tủy tinh thần sâu thẳm. Thân chủ tính theo Địa chi năm sinh, đại diện cho sức bền hành động ở hậu vận. Khi hai sao này rơi vào cung tốt, sáng sủa thì sức đề kháng trước sóng gió rất cao.",
+    viDu: "Ví dụ tuổi Tý có Thân chủ là sao Linh Tinh — phản xạ nhanh nhạy, trực giác bén ở trung và hậu vận."
+  },
+  {
+    id: "can_xuong",
+    ten: "Cân xương tính số (Lượng – Chỉ)",
+    nhom: "cot_loi",
+    tomTat: "Phép cộng trọng lượng Năm – Tháng – Ngày – Giờ sinh Âm lịch của Viên Thiên Cương đời Đường.",
+    chiTiet: "Mỗi năm, tháng, ngày, giờ Âm lịch được quy ra số 'lượng' và 'chỉ' (10 chỉ = 1 lượng), tổng từ 2 lượng 1 chỉ đến 7 lượng 2 chỉ. Đây là thước đo tham khảo nhanh về độ dày mỏng của phúc lộc tự nhiên và mức độ vất vả tự lập thời trẻ.",
+    viDu: "Từ 3 lượng 6 chỉ trở lên thường là số khá giả, có quý nhân; dưới 3 lượng 5 chỉ thường lập nghiệp từ hai bàn tay trắng, hậu vận mới nhàn."
+  },
+  {
+    id: "tam_phuong_tu_chinh",
+    ten: "Tam phương tứ chính (Tam hợp & Xung chiếu)",
+    nhom: "cot_loi",
+    tomTat: "Tổ hợp 4 cung liên kết chặt chẽ với nhau tạo thành bức tranh toàn cảnh của một cung.",
+    chiTiet: "Khi xem bất kỳ cung nào, không bao giờ chỉ nhìn riêng 1 ô đó mà phải nhìn 3 cung chiếu về nó: 2 cung Tam hợp (tạo thành hình tam giác đều trên lá số, hỗ trợ đồng hành) và 1 cung Xung chiếu (nằm đối diện xuyên tâm, tác động trực diện từ bên ngoài). Bốn cung này gọi chung là Tam phương tứ chính.",
+    viDu: "Khi xem cung Mệnh, Tam phương tứ chính luôn gồm: Mệnh + Tài Bạch + Quan Lộc (tam hợp) + Thiên Di (xung chiếu)."
+  },
+  {
+    id: "xung_chieu",
+    ten: "Cung Xung chiếu (Đối cung)",
+    nhom: "cot_loi",
+    tomTat: "Cung nằm đối diện thẳng góc 180 độ trên bàn lá số, chiếu ánh sáng trực tiếp sang.",
+    chiTiet: "Cung bản vị là nội tại bên trong, còn cung Xung chiếu là môi trường bên ngoài phản chiếu vào. Đặc biệt khi một cung Vô chính diệu (không có sao chính), nó sẽ mượn khoảng 70% sức mạnh chính tinh của cung Xung chiếu đối diện.",
+    viDu: "Mệnh luôn đối diện với Thiên Di; Quan Lộc luôn đối diện với Phu Thê; Tài Bạch luôn đối diện với Phúc Đức."
+  },
+  {
+    id: "giap_cung",
+    ten: "Giáp cung (Hai cung kẹp hai bên)",
+    nhom: "cot_loi",
+    tomTat: "Hai cung nằm sát liền kề bên trái và bên phải của một cung.",
+    chiTiet: "Giống như hàng xóm sát vách: nếu hai bên là sao tốt (Tả Phụ – Hữu Bật, Xương – Khúc, Khôi – Việt, Nhật – Nguyệt) gọi là Giáp cát tinh, nâng đỡ cung ở giữa rất mạnh. Nếu hai bên là sát tinh (Không – Kiếp, Kình – Đà) gọi là Giáp sát, gây sức ép kìm kẹp.",
+    viDu: "Lộc Tồn ở giữa luôn bị Kình Dương và Đà La kẹp hai bên ('Giáp Kình Đà') — tượng trưng giữ tiền lớn luôn đi kèm áp lực bảo vệ."
+  },
+  {
+    id: "vong_thai_tue",
+    ten: "Vòng Thái Tuế (4 thế đứng cuộc đời)",
+    nhom: "cot_loi",
+    tomTat: "Hệ thống 12 sao khởi từ địa chi năm sinh, phản ánh lập trường đạo đức và cách ứng xử với xã hội.",
+    chiTiet: "Theo cụ Thiên Lương (*Tử Vi Nghiệm Lý*), vị trí Mệnh nằm trong Vòng Thái Tuế chia thành 4 mẫu người: (1) Thái Tuế – Quan Phù – Bạch Hổ: chính trực, lý lẽ, quyết liệt; (2) Thiếu Dương – Tử Phù – Phúc Đức: thông minh, khôn khéo, lấy đức hóa giải; (3) Tang Môn – Tuế Phá – Điếu Khách: bất khuất, hay trăn trở đổi mới; (4) Thiếu Âm – Long Đức – Trực Phù: nhường nhịn, nhân hậu, tích phúc bền lâu.",
+    viDu: "Biết thế đứng Vòng Thái Tuế giúp bạn chọn đúng 'đạo xử thế' hợp với bản chất để tránh va chạm oan uổng."
+  },
+  {
+    id: "vong_trang_sinh",
+    ten: "Vòng Tràng Sinh (12 giai đoạn sinh trưởng)",
+    nhom: "cot_loi",
+    tomTat: "Chu kỳ 12 bước của vạn vật: Tràng Sinh → Mộc Dục → Quan Đới → Lâm Quan → Đế Vượng → Suy → Bệnh → Tử → Mộ → Tuyệt → Thai → Dưỡng.",
+    chiTiet: "Khởi theo Ngũ hành Cục, cho biết nền năng lượng của từng cung đang ở giai đoạn non trẻ đang lên (Tràng Sinh, Quan Đới, Lâm Quan, Đế Vượng), tích lũy kín đáo (Mộ, Thai, Dưỡng) hay cần nghỉ ngơi bảo toàn sức lực (Suy, Bệnh, Tử, Tuyệt).",
+    viDu: "Cung Tài Bạch gặp Đế Vượng hoặc Mộ thường dễ tụ tài, tích lũy tài sản lớn hơn gặp Tuyệt hay Mộc Dục."
+  },
+
+  // --- 2. ĐỘ SÁNG & TUẦN TRIỆT ---
+  {
+    id: "do_sang_sao",
+    ten: "Độ sáng của sao: (M) Miếu · (V) Vượng · (Đ) Đắc · (B) Bình · (H) Hãm",
+    nhom: "do_sang",
+    tomTat: "Thước đo 5 mức năng lượng mạnh yếu của ngôi sao khi đóng ở từng cung Địa chi.",
+    chiTiet: "• (M) Miếu địa: Sáng rực rỡ nhất (100% cát khí), phát huy trọn vẹn ưu điểm.\n• (V) Vượng địa: Rất mạnh mẽ, hanh thông (85–90%).\n• (Đ) Đắc địa: Đúng chỗ, đủ lực phát triển tốt (70–80%).\n• (B) Bình hòa: Trung tính, êm đềm, không quá mạnh cũng không xấu.\n• (H) Hãm địa: Sao bị tối/lạc chỗ — ưu điểm bị kìm hãm, dễ bộc lộ nét cực đoan hoặc trắc trở, cần sao tốt khác hoặc Tuần/Triệt cứu giải.",
+    viDu: "Sao Thái Dương (Mặt Trời) đóng ở cung Ngọ (11h–13h trưa) là Vượng/Miếu rực rỡ; đóng ở cung Tý (nửa đêm) là Hãm địa vì ban đêm không có nắng."
+  },
+  {
+    id: "vo_chinh_dieu",
+    ten: "Vô chính diệu (Cung không có Chính tinh)",
+    nhom: "do_sang",
+    tomTat: "Cung không có ngôi sao nào trong 14 Chính tinh trấn giữ — linh hoạt, mềm dẻo và mượn sao cung đối diện.",
+    chiTiet: "Vô chính diệu KHÔNG phải là xấu! Nó giống như căn phòng trống dễ tùy biến theo hoàn cảnh. Người Mệnh Vô chính diệu thường thông minh, thích nghi cực giỏi, khéo léo nhưng đôi khi thiếu quyết đoán nếu không có Tuần/Triệt, Tứ Không hoặc cát tinh làm trụ. Khi luận cung Vô chính diệu, ta mượn Chính tinh của cung Xung chiếu đối diện sang khoảng 70% lực.",
+    viDu: "Cổ phú: 'Vô chính diệu đắc Tam Không, phú quý khả kỳ' — gặp Tuần, Triệt, Thiên Không đúng cách lại làm nên nghiệp lớn."
+  },
+  {
+    id: "phu_tinh",
+    ten: "Phụ tinh (Cát tinh & Sát/Hung tinh)",
+    nhom: "do_sang",
+    tomTat: "Hơn 95 sao nhỏ đi kèm Chính tinh, chia làm Sao tốt (màu xanh) và Sao thử thách/sát tinh (màu đỏ).",
+    chiTiet: "Nếu Chính tinh là 'vị tướng chỉ huy' của cung, thì Phụ tinh là 'quân lính, vũ khí và địa hình'. Cát tinh (Tả Hữu, Xương Khúc, Khôi Việt, Lộc Tồn, Đào Hồng...) giúp công việc thuận buồm xuôi gió. Sát/Hung tinh (Kình Đà, Không Kiếp, Hỏa Linh, Hình Riêu, Hao Bại...) tạo ra áp lực, sóng gió nhưng nếu đắc địa lại tạo nên sự bứt phá táo bạo.",
+    viDu: "Trên bàn lá số của ứng dụng, Phụ tinh bên cột trái màu xanh là sao tốt (Cát tinh), bên cột phải màu đỏ là sao cần lưu ý (Hung/Sát tinh)."
+  },
+  {
+    id: "triet",
+    ten: "Triệt (Triệt lộ không vong)",
+    nhom: "do_sang",
+    tomTat: "'Thanh chắn lớn' cắt giảm, đảo chiều năng lượng của 2 cung mà nó án ngữ — mạnh nhất từ nhỏ đến 30 tuổi.",
+    chiTiet: "Triệt giống như trạm kiểm soát chặn dòng chảy: nếu đóng vào cung có sao quá sáng đẹp (Miếu/Vượng) thì làm giảm bớt độ thuận lợi ban đầu, bắt phải vất vả trước; nhưng nếu đóng vào cung có sao Hãm địa, Vô chính diệu hoặc nhiều Sát tinh hung hãn thì Triệt lại khóa bớt cái xấu, cứu nguy cực kỳ đắc lực! Từ ngoài 30–35 tuổi trở đi, lực cản của Triệt nhạt dần.",
+    viDu: "Câu phú nổi tiếng: 'Triệt đáo Kim cung, Tuần lâm Hỏa địa' — Triệt đóng ở cung Thân – Dậu phát huy tác dụng rèn giũa mạnh nhất."
+  },
+  {
+    id: "tuan",
+    ten: "Tuần (Tuần trung không vong)",
+    nhom: "do_sang",
+    tomTat: "'Lớp sương bao bọc' làm dịu và gom giữ khí của 2 cung — tác động êm hơn Triệt nhưng bền suốt hậu vận.",
+    chiTiet: "Khác với Triệt cắt đứt quyết liệt thời tiền vận, Tuần giống như bức tường bao quanh khu vườn: làm chậm sự bộc phát nhanh, hướng nội tâm vào chiều sâu nhưng giữ gìn sự ổn định lâu dài cho đến cuối đời. Cung Vô chính diệu hoặc sao Hãm gặp Tuần giúp tâm tính vững vàng, bớt chao đảo.",
+    viDu: "Tiền vận chịu ảnh hưởng của Triệt nhiều hơn (70%), hậu vận từ sau 30 tuổi chịu ảnh hưởng của Tuần nhiều hơn (70%)."
+  },
+
+  // --- 3. TỨ HÓA & PHI TINH ---
+  {
+    id: "phi_tinh_tu_hoa",
+    ten: "Phi Tinh Tứ Hóa (Tia bay Lộc · Quyền · Khoa · Kỵ)",
+    nhom: "tu_hoa",
+    tomTat: "Dòng năng lượng nhân – quả bay từ cung này sang cung khác qua 4 tia: Lộc (tiền/duyên), Quyền (sức mạnh), Khoa (danh/trí), Kỵ (nỗi lo/ràng buộc).",
+    chiTiet: "Mỗi cung trên lá số đều có một Thiên Can riêng. Thiên Can ấy kích hoạt 4 ngôi sao hóa thành Lộc, Quyền, Khoa, Kỵ rơi vào các cung khác — giống như 'bắn mũi tên nhân quả' cho biết cung A tác động thế nào tới cung B. Trên bàn lá số, mũi tên xanh liền nét là tia Phi Hóa Lộc (đem may mắn, tiền bạc tới); mũi tên đỏ đứt nét là tia Phi Hóa Kỵ (đem sự bận tâm, trắc trở hoặc mắc nợ nhân duyên tới).",
+    viDu: "Ví dụ cung Quan Lộc phi Hóa Lộc nhập Tài Bạch: càng chăm chỉ làm nghề chuyên môn thì tiền bạc càng tự chảy về túi."
+  },
+  {
+    id: "hoa_loc",
+    ten: "Hóa Lộc",
+    nhom: "tu_hoa",
+    tomTat: "Ngôi sao của tài lộc, cơ hội mới, nhân duyên vui vẻ và sự hanh thông trôi chảy.",
+    chiTiet: "Hóa Lộc thuộc hành Mộc/Thổ, tượng trưng mùa xuân nảy lộc: đi vào cung nào thì cung đó có duyên lành, dễ kiếm tiền, gặp người giúp đỡ nhẹ nhàng, hóa giải bớt căng thẳng.",
+    viDu: "Lưu Hóa Lộc năm rơi vào cung Điền Trạch hoặc Tài Bạch báo hiệu năm có dòng tiền tươi mới, thuận lợi tích sản."
+  },
+  {
+    id: "hoa_quyen",
+    ten: "Hóa Quyền",
+    nhom: "tu_hoa",
+    tomTat: "Ngôi sao của quyền lực, bản lĩnh quyết đoán, thăng tiến chức vụ và sức cạnh tranh.",
+    chiTiet: "Hóa Quyền mang năng lượng chủ động nắm quyền kiểm soát, mở rộng quy mô, dám gánh vác trách nhiệm lớn. Tuy nhiên đóng ở cung tình cảm (Phu Thê) đôi khi làm hai bên đều cá tính mạnh, cần nhường lời.",
+    viDu: "Quan Lộc có Hóa Quyền rất hợp làm quản lý, trưởng nhóm hoặc tự điều hành chuyên môn độc lập."
+  },
+  {
+    id: "hoa_khoa",
+    ten: "Hóa Khoa",
+    nhom: "tu_hoa",
+    tomTat: "'Đệ nhất giải thần' — ngôi sao của học vấn, bằng cấp, uy tín thanh danh và quý nhân cứu giải.",
+    chiTiet: "Hóa Khoa đem lại sự thông tuệ, bình tĩnh, làm việc có kế hoạch bài bản và danh tiếng tốt đẹp. Đặc biệt Hóa Khoa có khả năng giải nguy, làm mềm các tai ách hay thị phi một cách văn minh.",
+    viDu: "Năm đi thi, xét duyệt hồ sơ hoặc xây dựng thương hiệu cá nhân gặp Hóa Khoa chiếu là cực kỳ đắc lợi."
+  },
+  {
+    id: "hoa_ky",
+    ten: "Hóa Kỵ",
+    nhom: "tu_hoa",
+    tomTat: "Ngôi sao của sự vướng bận, thị phi, hao tổn hoặc 'món nợ tâm huyết' phải trả ở lĩnh vực đó.",
+    chiTiet: "Hóa Kỵ giống như mùa đông thu tàng và nút thắt: rơi vào cung nào bạn sẽ phải lo nghĩ, vất vả, dễ gặp hiểu lầm giấy tờ hoặc trục trặc ở cung đó. Nhưng nếu biết dùng đúng cách (làm nghề nghiên cứu sâu, kiểm toán, kỹ thuật, y dược, sửa lỗi), Hóa Kỵ lại tạo nên sự tập trung sắc bén không ai bằng!",
+    viDu: "Tháng hoặc năm có Lưu Hóa Kỵ chiếu cung Tài/Quan thì tuyệt đối đọc kỹ hợp đồng, tránh cho vay mượn cảm tính."
+  },
+  {
+    id: "tu_hoa",
+    ten: "Tự Hóa (Cung tự biến đổi năng lượng)",
+    nhom: "tu_hoa",
+    tomTat: "Hiện tượng Thiên Can của chính cung đó làm cho ngôi sao nằm ngay trong cung đó biến hóa.",
+    chiTiet: "Tự Hóa Lộc/Khoa/Quyền là tự mình phát sinh cơ hội, tự lực xoay xở linh hoạt nhưng dễ đến nhanh đi nhanh. Tự Hóa Kỵ là tự mình hay lo âu, tự thay đổi ý định hoặc dễ làm phức tạp vấn đề ở lĩnh vực đó, cần rèn tính kiên định.",
+    viDu: "Cung Tài Bạch Tự Hóa Kỵ: cầm tiền mặt nhiều trong tay dễ tự phát sinh khoản chi hoặc đổi kế hoạch đầu tư đột xuất, nên cất vào tài sản cố định."
+  },
+
+  // --- 4. 12 CUNG CHỨC NĂNG ---
+  {
+    id: "cung_menh",
+    ten: "Cung Mệnh",
+    nhom: "muoi_hai_cung",
+    tomTat: "Trụ cột trung tâm của lá số: tính cách, tư duy, diện mạo, năng lực gốc và vận mệnh tổng quát.",
+    chiTiet: "Cung Mệnh quyết định cách bạn nhìn nhận thế giới và phản ứng trước mọi biến cố. Mệnh vững thì dù gặp vận hạn khó khăn vẫn đủ bản lĩnh vượt qua.",
+    viDu: "Xem Mệnh luôn kết hợp cùng cung Thân, Tài Bạch, Quan Lộc và Thiên Di."
+  },
+  {
+    id: "cung_phu_mau",
+    ten: "Cung Phụ Mẫu",
+    nhom: "muoi_hai_cung",
+    tomTat: "Cha mẹ, nền tảng giáo dục gia đình, và cả mối quan hệ với cấp trên, cơ quan pháp luật/giấy tờ.",
+    chiTiet: "Ngoài tình cảm và phúc duyên với cha mẹ, trong đời sống hiện đại cung Phụ Mẫu còn phản ánh sếp trực tiếp, thầy cô, bằng cấp chứng chỉ và các thủ tục hành chính nhà nước.",
+    viDu: "Phụ Mẫu sáng đẹp thường dễ gặp sếp nâng đỡ, hồ sơ giấy tờ thuận lợi."
+  },
+  {
+    id: "cung_phuc_duc",
+    ten: "Cung Phúc Đức",
+    nhom: "muoi_hai_cung",
+    tomTat: "Đời sống tinh thần, sự bình an nội tâm, phúc ấm tổ tiên dòng họ và nguồn gốc nuôi dưỡng tiền tài.",
+    chiTiet: "Cung Phúc Đức nằm đối diện cung Tài Bạch: tinh thần có an vui, tích phúc dày thì đồng tiền kiếm được mới bền lâu. Đây là 'chiếc phao cứu sinh' mỗi khi gặp hạn lớn.",
+    viDu: "Cổ nhân dạy: 'Mệnh tốt không bằng Thân tốt, Thân tốt không bằng Phúc tốt'."
+  },
+  {
+    id: "cung_dien_trach",
+    ten: "Cung Điền Trạch",
+    nhom: "muoi_hai_cung",
+    tomTat: "Nhà cửa, đất đai, bất động sản, nơi làm việc và kho cất giữ tài sản tích lũy lâu dài.",
+    chiTiet: "Tài Bạch là dòng tiền lưu thông hằng tháng, còn Điền Trạch mới là 'két sắt' giữ của cải thật sự và không gian sinh hoạt gia đình êm ấm hay hay dịch chuyển.",
+    viDu: "Muốn xem năm nào mua nhà, sửa nhà, mở mặt bằng thuận lợi thì xem kỹ cung Điền Trạch."
+  },
+  {
+    id: "cung_quan_loc",
+    ten: "Cung Quan Lộc (Sự nghiệp)",
+    nhom: "muoi_hai_cung",
+    tomTat: "Con đường công danh, nghề nghiệp phù hợp, phong cách làm việc và khả năng thăng tiến.",
+    chiTiet: "Phản ánh bạn hợp làm chuyên môn sâu, quản lý, kinh doanh tự do hay nghệ thuật, đồng thời cho biết vận trình công việc thuận buồm hay hay đổi nghề.",
+    viDu: "Quan Lộc đối diện Phu Thê: sự nghiệp ổn định giúp hôn nhân vững, và hậu phương yên ấm nâng bước công danh."
+  },
+  {
+    id: "cung_no_boc",
+    ten: "Cung Nô Bộc (Giao hữu / Cộng sự)",
+    nhom: "muoi_hai_cung",
+    tomTat: "Bạn bè xã hội, đồng nghiệp, nhân viên cấp dưới, khách hàng và đối tác hợp tác.",
+    chiTiet: "Thời xưa gọi là Nô Bộc, thời nay chính là cung Giao Hữu: cho biết bạn ra đời dễ gặp bạn hiền trợ lực hay cần đề phòng hùn hạp, vay mượn tiền bạc với bạn bè.",
+    viDu: "Trước khi góp vốn làm ăn chung, nhất định phải kiểm tra cung Nô Bộc!"
+  },
+  {
+    id: "cung_thien_di",
+    ten: "Cung Thiên Di",
+    nhom: "muoi_hai_cung",
+    tomTat: "Môi trường xã hội bên ngoài, đi xa, xuất ngoại, giao tiếp công chúng và cơ hội khi bước ra khỏi nhà.",
+    chiTiet: "Đối diện trực tiếp với cung Mệnh: cho biết ấn tượng đầu tiên của người ngoài về bạn và việc bạn lập nghiệp xa quê thuận lợi hơn hay ở gần nhà tốt hơn.",
+    viDu: "Thiên Di sáng hơn Mệnh: càng đi xa, mở rộng giao thương bên ngoài càng dễ phát đạt."
+  },
+  {
+    id: "cung_tat_ach",
+    ten: "Cung Tật Ách",
+    nhom: "muoi_hai_cung",
+    tomTat: "Sức khỏe thể chất, cơ địa các tạng phủ cần chăm sóc và những rủi ro bất ngờ cần phòng tránh.",
+    chiTiet: "Sao ở cung Tật Ách mang hành gì thường báo hiệu cơ quan tương ứng trong Đông y nhạy cảm hơn (Kim: hô hấp/xương; Mộc: gan mật/thần kinh; Thủy: thận/tiết niệu; Hỏa: tim mạch/mắt; Thổ: dạ dày/tiêu hóa).",
+    viDu: "Tật Ách càng ít sao hoặc có sao giải thần (Lương, Đồng, Khoa, Giải Thần) thì ốm đau dễ gặp thầy gặp thuốc."
+  },
+  {
+    id: "cung_tai_bach",
+    ten: "Cung Tài Bạch",
+    nhom: "muoi_hai_cung",
+    tomTat: "Cách kiếm tiền, dòng tiền thu – chi, tư duy tài chính và nguồn thu nhập chính.",
+    chiTiet: "Cho biết bạn kiếm tiền bằng lương chuyên môn, kinh doanh buôn bán, đầu tư tài chính hay chất xám tư vấn, cũng như thói quen giữ tiền chặt chẽ hay hào phóng.",
+    viDu: "Tài Bạch có Vũ Khúc, Thiên Phủ, Thái Âm, Lộc Tồn là bộ sao tài tinh quản lý dòng tiền rất sắc sảo."
+  },
+  {
+    id: "cung_tu_tuc",
+    ten: "Cung Tử Tức",
+    nhom: "muoi_hai_cung",
+    tomTat: "Con cái, duyên sinh nở, học trò/đệ tử và cả các dự án 'đứa con tinh thần' bạn ấp ủ.",
+    chiTiet: "Nằm đối diện cung Điền Trạch — con cái và phúc khí gia trạch luôn gắn liền với nhau; ngoài ra trong Phi Tinh còn dùng xem sự hợp tác đầu tư sinh lời.",
+    viDu: "Cung Tử Tức hội Khôi Việt, Xương Khúc, Khoa Quyền báo hiệu con cái thông minh, hiếu học."
+  },
+  {
+    id: "cung_phu_the",
+    ten: "Cung Phu Thê",
+    nhom: "muoi_hai_cung",
+    tomTat: "Tình duyên, hôn nhân, mẫu người bạn đời và cách hai vợ chồng tương tác, bù trừ cho nhau.",
+    chiTiet: "Phản ánh nhân duyên đến sớm hay muộn, tính cách người phối ngẫu và những điểm cần thấu hiểu để giữ lửa gia đình bền lâu.",
+    viDu: "Phu Thê có nhiều sao mạnh đôi khi nên kết hôn muộn một chút (sau 27–28 tuổi) thì hôn nhân càng đằm thắm, bền vững."
+  },
+  {
+    id: "cung_huynh_de",
+    ten: "Cung Huynh Đệ",
+    nhom: "muoi_hai_cung",
+    tomTat: "Anh chị em ruột thịt, bạn thân chí cốt như người nhà và dòng tiền mặt dự trữ ngắn hạn.",
+    chiTiet: "Trong cổ học xem tình cảm, sự đùm bọc giữa anh chị em; trong Phi Tinh hiện đại, Huynh Đệ còn là 'kho ngân quỹ tiền mặt' hỗ trợ cho Điền Trạch và Sự nghiệp.",
+    viDu: "Huynh Đệ hòa thuận, nhiều cát tinh thì khi hữu sự luôn có người thân cận kề vai sát cánh."
+  },
+
+  // --- 5. 14 CHÍNH TINH ---
+  {
+    id: "sao_tu_vi",
+    ten: "Sao Tử Vi (Đế tinh — hành Thổ)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao Vua của bầu trời Đẩu Số: uy nghi, lãnh đạo, bao dung, trọng danh dự và tổ chức.",
+    chiTiet: "Tử Vi chủ về quyền uy, quản trị và tầm nhìn tổng thể. Khi hội đủ Tả Phụ, Hữu Bật, Khôi Việt, Khoa Quyền Lộc ('Quần thần khánh hội') thì khí chất lãnh đạo cực sáng; nếu đứng cô độc không có trợ tinh thì dễ ôm đồm, cô đơn trên đỉnh cao.",
+    viDu: "Rất hợp quản lý, điều hành, hoạch định chiến lược, hành chính hoặc làm chủ thương hiệu uy tín."
+  },
+  {
+    id: "sao_thien_co",
+    ten: "Sao Thiên Cơ (Thiện tinh / Mưu sĩ — hành Mộc)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao của trí tuệ mưu lược, linh hoạt, nhân hậu, giỏi phân tích công nghệ và kế hoạch.",
+    chiTiet: "Thiên Cơ như vị quân sư thông thái: đầu óc nhạy bén, học nhanh, giàu lòng trắc ẩn nhưng vì suy nghĩ quá nhiều nên đôi khi hay trăn trở hoặc thích đổi mới.",
+    viDu: "Rất hợp công nghệ thông tin, kỹ thuật, tư vấn chiến lược, nghiên cứu, thiết kế và giảng dạy."
+  },
+  {
+    id: "sao_thai_duong",
+    ten: "Sao Thái Dương (Quý tinh — hành Hỏa)",
+    nhom: "chinh_tinh",
+    tomTat: "Hình tượng Mặt Trời tỏa sáng: quang minh chính đại, hào sảng, trọng công danh và hướng ngoại.",
+    chiTiet: "Thái Dương chủ về danh tiếng, chức vị, truyền thông, ngoại giao và người cha/người chồng trong lá số. Sáng ở các cung ban ngày (Dần → Mùi), trầm ở các cung ban đêm (Thân → Sửu).",
+    viDu: "Rất hợp ngoại giao, truyền thông, luật, quản lý công, năng lượng, thương mại quốc tế."
+  },
+  {
+    id: "sao_vu_khuc",
+    ten: "Sao Vũ Khúc (Tài tinh — hành Kim)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao Kim tiền thực tế, cương nghị, quyết đoán, giỏi kinh doanh tài chính và hành động dứt khoát.",
+    chiTiet: "Vũ Khúc là chính tài tinh mạnh nhất về thực thi thương mại: nói ít làm nhiều, kỷ luật cao, không ngại khó. Cần chú ý mềm mại hơn trong lời nói tình cảm để tránh khô khan.",
+    viDu: "Rất hợp tài chính – ngân hàng, kinh doanh, kế toán kiểm toán, kỹ thuật cơ khí, bất động sản."
+  },
+  {
+    id: "sao_thien_dong",
+    ten: "Sao Thiên Đồng (Phúc tinh — hành Thủy)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao phúc hậu, trẻ trung, hòa đồng, giàu cảm xúc nghệ thuật và khả năng giải nguy tự nhiên.",
+    chiTiet: "Thiên Đồng chủ về phúc khí, sự đổi mới linh hoạt và hưởng thụ văn hóa tinh thần. Thuở trẻ càng chịu khó xông pha thay đổi môi trường thì trung niên càng thành tựu viên mãn ('Bạch thủ thành gia').",
+    viDu: "Rất hợp dịch vụ khách hàng, du lịch, ẩm thực, nghệ thuật, văn hóa, nhân sự, chăm sóc cộng đồng."
+  },
+  {
+    id: "sao_liem_trinh",
+    ten: "Sao Liêm Trinh (Quyền tinh & Đào hoa thứ — hành Hỏa)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao của nguyên tắc kỷ cương, liêm chính nhưng nội tâm nồng nhiệt, sắc sảo và giàu sức hút.",
+    chiTiet: "Liêm Trinh vừa mang tính luật lệ, hành chính, kiểm soát chặt chẽ, vừa có nét thẩm mỹ tinh tế. Khi sáng sủa làm việc cực kỳ chuẩn mực; khi gặp Hóa Kỵ/Hình cần đặc biệt cẩn trọng giấy tờ pháp lý.",
+    viDu: "Rất hợp pháp chế, hành chính, kiểm soát nội bộ, điện tử – viễn thông, thiết kế mỹ thuật."
+  },
+  {
+    id: "sao_thien_phu",
+    ten: "Sao Thiên Phủ (Kho tài lộc — hành Thổ)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao 'Ngân khố nhà trời': điềm đạm, chắc chắn, giỏi giữ của, bao dung và ổn định vững chãi.",
+    chiTiet: "Nếu Vũ Khúc giỏi kiếm tiền thì Thiên Phủ giỏi giữ tiền và quản trị nguồn lực an toàn. Ít khi mạo hiểm liều lĩnh, càng về trung – hậu vận tích sản càng dày.",
+    viDu: "Rất hợp quản trị tài sản, ngân hàng, kho vận, bất động sản, quản lý doanh nghiệp bền vững."
+  },
+  {
+    id: "sao_thai_am",
+    ten: "Sao Thái Âm (Phú tinh — hành Thủy)",
+    nhom: "chinh_tinh",
+    tomTat: "Hình tượng Mặt Trăng dịu dàng: tinh tế, sâu sắc, vượng điền sản nhà đất, tích lũy tài phú êm đềm.",
+    chiTiet: "Thái Âm chủ về tiền tài tích lũy, bất động sản, thẩm mỹ và hình ảnh người mẹ/người vợ. Sáng đẹp nhất ở các cung ban đêm (Dậu, Tuất, Hợi, Tý).",
+    viDu: "Rất hợp đầu tư bất động sản, tài chính, nghệ thuật, nội thất, chăm sóc sắc đẹp, giáo dục."
+  },
+  {
+    id: "sao_tham_lang",
+    ten: "Sao Tham Lang (Đào hoa & Khát vọng — hành Thủy đới Mộc)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao của khát vọng lớn, giao tiếp quyến rũ, nhạy bén xu hướng mới và tâm linh huyền học.",
+    chiTiet: "Tham Lang đa tài, giỏi đối ngoại, thích khám phá trải nghiệm mới. Khi đi cùng Hỏa Tinh hoặc Linh Tinh đắc địa ('Tham Hỏa tương phùng') thường tạo nên cú bứt phá tài lộc bất ngờ.",
+    viDu: "Rất hợp kinh doanh thương mại, giải trí, marketing, PR đối ngoại, ẩm thực và nghiên cứu huyền học."
+  },
+  {
+    id: "sao_cu_mon",
+    ten: "Sao Cự Môn (Ám tinh / Ngôn từ — hành Thủy)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao của tư duy phản biện sắc bén, hùng biện, nghiên cứu chuyên sâu và đi tìm sự thật.",
+    chiTiet: "Cự Môn như cánh cửa lớn: khi sáng (Miếu/Vượng hoặc gặp Thái Dương, Hóa Khoa, Hóa Lộc) thì ăn nói thuyết phục, lập luận xuất sắc; khi Hãm địa dễ vướng thị phi hiểu lầm lời nói nên cần 'uốn lưỡi bảy lần'.",
+    viDu: "Hợp tuyệt vời với luật sư, giảng viên, MC, tư vấn, ngoại ngữ, kiểm định và nghiên cứu chuyên sâu."
+  },
+  {
+    id: "sao_thien_tuong",
+    ten: "Sao Thiên Tướng (Ấn tinh — hành Thủy)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao 'Con dấu nhà Vua': trọng chữ tín, nghĩa hiệp, công tâm, lịch thiệp và thích giúp người.",
+    chiTiet: "Thiên Tướng là vị tể tướng giữ ấn tín: làm việc chuẩn mực, đáng tin cậy, là cầu nối hòa giải tuyệt vời trong tập thể.",
+    viDu: "Rất hợp quản trị nhân sự, đối ngoại, hành chính cấp cao, y dược, trợ lý điều hành và dịch vụ cao cấp."
+  },
+  {
+    id: "sao_thien_luong",
+    ten: "Sao Thiên Lương (Ấm tinh / Thọ tinh — hành Mộc)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao che chở của bậc thầy, lương y: hiền lương, nguyên tắc đạo đức, sống thọ và giải trừ tai ách.",
+    chiTiet: "Thiên Lương như bóng cây cổ thụ che mát: đi đến đâu cũng hóa giải hung nguy, trọng danh dự và tri thức hơn đồng tiền xổi, càng tích đức càng vượng phúc.",
+    viDu: "Rất hợp y dược, giáo dục, giám sát chất lượng, thanh tra, từ thiện xã hội và cố vấn."
+  },
+  {
+    id: "sao_that_sat",
+    ten: "Sao Thất Sát (Quyền sát / Tướng tiên phong — hành Kim đới Hỏa)",
+    nhom: "chinh_tinh",
+    tomTat: "Vị đại tướng nơi biên ải: độc lập, dũng mãnh, quyết liệt hành động và không sợ nghịch cảnh.",
+    chiTiet: "Thất Sát ghét sự trì trệ, dám nhận việc khó mà người khác chùn bước. Cuộc đời thường có những cú ngoặt lớn để tự khẳng định vị thế độc lập.",
+    viDu: "Rất hợp khởi nghiệp, điều hành dự án khó, lực lượng vũ trang, kỹ thuật công nghiệp, phẫu thuật, thể thao."
+  },
+  {
+    id: "sao_pha_quan",
+    ten: "Sao Phá Quân (Hao tinh / Khai phá — hành Thủy)",
+    nhom: "chinh_tinh",
+    tomTat: "Ngôi sao tiên phong đập cũ xây mới: táo bạo, sáng tạo đột phá, không chấp nhận lối mòn.",
+    chiTiet: "Phá Quân luôn đi trước mở đường ('tiên phá hậu thành' — phá bỏ cái lỗi thời trước rồi mới dựng thành quả mới). Gặp Lộc hoặc Miếu Vượng thì cải cách đại thành công.",
+    viDu: "Rất hợp R&D sáng tạo, tái cấu trúc doanh nghiệp, thương mại đột phá, vận tải logistics, kiến trúc."
+  },
+
+  // --- 6. VẬN HẠN & LỊCH NGÀY TỐT ---
+  {
+    id: "dai_han",
+    ten: "Đại hạn (Đại vận 10 năm)",
+    nhom: "van_han",
+    tomTat: "Chặng đường lớn kéo dài 10 năm liên tiếp của cuộc đời — quyết định 'khí hậu chung' tốt hay khó của cả thập kỷ.",
+    chiTiet: "Mỗi cung trên bàn lá số cai quản 10 năm Đại hạn (ghi con số tuổi ở góc trên bên phải mỗi cung, ví dụ 23, 33, 43...). Đại hạn tốt như mùa thuận gió: năm tốt thì thăng hoa lớn, năm xấu cũng nhẹ nhàng qua. Đại hạn khó thì cần tích lũy, giữ chắc nền tảng.",
+    viDu: "Nếu số góc cung ghi 33 (Mộc tam cục), cung đó cai quản Đại hạn từ 33 đến 42 tuổi Âm lịch (tuổi mụ)."
+  },
+  {
+    id: "tieu_han",
+    ten: "Tiểu hạn & Lưu niên (Vận 1 năm Âm lịch)",
+    nhom: "van_han",
+    tomTat: "Vận hạn chi tiết của riêng một năm Âm lịch (ví dụ năm Bính Ngọ 2026, Đinh Mùi 2027).",
+    chiTiet: "Nếu Đại hạn 10 năm là 'khí hậu vùng miền', thì Tiểu hạn & Lưu niên Thái Tuế là 'thời tiết từng năm'. Ứng dụng kết hợp cả cung Tiểu hạn (theo nhóm tuổi Tam hợp) lẫn cung Lưu niên Thái Tuế (theo Địa chi năm xem) và 4 sao Lưu Tứ Hóa để cho kết quả chính xác nhất.",
+    viDu: "Trên bàn lá số, nhãn màu xanh 'TH 2026' đánh dấu cung Tiểu hạn của năm đang xem."
+  },
+  {
+    id: "nguyet_han",
+    ten: "Nguyệt hạn & Lưu Nguyệt Phi Tinh (Vận từng tháng Âm lịch)",
+    nhom: "van_han",
+    tomTat: "Vận trình từng tháng từ Tháng Giêng (T1) đến Tháng Chạp (T12) Âm lịch, kèm cả tháng nhuận nếu có.",
+    chiTiet: "Mỗi tháng Âm lịch tương ứng với một cung trên bàn lá số (ký hiệu T.1, T.2... ở chân mỗi ô cung) đồng thời Thiên Can của tháng đó kích hoạt 4 tia Nguyệt Lộc – Quyền – Khoa – Kỵ, giúp bạn biết rõ tháng nào nên bung sức đầu tư, tháng nào nên phòng thủ giữ sức.",
+    viDu: "Tháng có điểm ≥ 4.0★ là tháng vượng khí nên triển khai việc lớn; tháng ≤ 2.8★ nên cẩn trọng tiền bạc, sức khỏe."
+  },
+  {
+    id: "tuoi_mu",
+    ten: "Tuổi mụ (Tuổi Âm lịch trong Tử Vi)",
+    nhom: "van_han",
+    tomTat: "Cách tính tuổi truyền thống phương Đông: vừa sinh ra đã tính là 1 tuổi, bước qua Tết Nguyên Đán thêm 1 tuổi.",
+    chiTiet: "Mọi mốc tuổi Đại hạn, Tiểu hạn trong sách Tử Vi cổ đều tính theo Tuổi mụ (`Năm Âm lịch đang xem - Năm sinh Âm lịch + 1`). Ứng dụng đã tự động tính sẵn tuổi mụ chuẩn xác cho bạn.",
+    viDu: "Sinh năm Bính Tý 1996, xem năm Bính Ngọ 2026 thì tuổi mụ là 2026 - 1996 + 1 = 31 tuổi."
+  },
+  {
+    id: "hoang_dao_hac_dao",
+    ten: "Ngày/Giờ Hoàng Đạo & Hắc Đạo",
+    nhom: "van_han",
+    tomTat: "Hoàng Đạo là khung ngày/giờ có thần lành trực chiếu thuận lợi; Hắc Đạo là khung ngày/giờ nên kiêng việc đại sự.",
+    chiTiet: "Trong lịch cổ phương Đông, mỗi ngày có 6 giờ Hoàng Đạo (Thanh Long, Minh Đường, Kim Quỹ, Thiên Đức, Ngọc Đường, Tư Mệnh) tốt để khởi sự, xuất hành, ký kết. Tuy nhiên xem ngày chuẩn phải kết hợp thêm: ngày đó có Xung tuổi của riêng bạn hay không!",
+    viDu: "Ngày Hoàng Đạo nhưng Lục xung với Địa chi tuổi (ví dụ tuổi Tý gặp ngày Ngọ) vẫn nên tránh làm việc trọng đại."
+  },
+  {
+    id: "thap_nhi_kien_tru",
+    ten: "Thập Nhị Kiến Trừ (12 Trực trong lịch ngày tốt)",
+    nhom: "van_han",
+    tomTat: "12 trạng thái khí vận của ngày: Kiến, Trừ, Mãn, Bình, Định, Chấp, Phá, Nguy, Thành, Thu, Khai, Bế.",
+    chiTiet: "Mỗi Trực hợp với một nhóm việc riêng: Trực Thành, Trực Khai, Trực Mãn, Trực Định rất hợp cưới hỏi, khai trương, ký kết, nhập trạch; Trực Trừ hợp chữa bệnh, dọn dẹp bỏ cũ; Trực Phá, Trực Nguy, Trực Bế nên tránh động thổ, mở hàng.",
+    viDu: "Công cụ Lịch Ngày Tốt trong ứng dụng tự động lọc đúng Trực hợp với mục đích công việc bạn chọn."
+  },
+  {
+    id: "tam_nuong_nguyet_ky",
+    ten: "Ngày Tam Nương & Nguyệt Kỵ",
+    nhom: "van_han",
+    tomTat: "Các ngày dân gian kiêng khởi sự lớn trong tháng Âm lịch (Mùng 3, 5, 7, 13, 14, 18, 22, 23, 27 âm).",
+    chiTiet: "• Nguyệt Kỵ: Mùng 5, 14, 23 Âm lịch ('Mùng năm, mười bốn, hai ba...').\n• Tam Nương: Mùng 3, 7, 13, 18, 22, 27 Âm lịch.\nSinh hoạt thường ngày hoàn toàn bình thường, chỉ lưu ý tránh chọn làm lễ động thổ, cưới hỏi, khai trương lớn để tâm lý an tâm trọn vẹn.",
+    viDu: "Hệ thống chấm điểm ngày tốt đã tự động trừ điểm và gắn nhãn cảnh báo nếu trùng Tam Nương hoặc Nguyệt Kỵ."
+  },
+  {
+    id: "tam_hop_luc_hop_xung",
+    ten: "Tam hợp · Lục hợp · Lục xung tuổi",
+    nhom: "van_han",
+    tomTat: "Quy luật hòa hợp hoặc đối xung giữa 12 con giáp khi xem tuổi hợp tác, hôn nhân và chọn ngày.",
+    chiTiet: "• Tam hợp (3 con giáp đồng điệu): Thân–Tý–Thìn, Dần–Ngọ–Tuất, Tỵ–Dậu–Sửu, Hợi–Mão–Mùi.\n• Lục hợp (6 cặp nhị hợp nâng đỡ): Tý–Sửu, Dần–Hợi, Mão–Tuất, Thìn–Dậu, Tỵ–Thân, Ngọ–Mùi.\n• Lục xung (6 cặp đối đầu 180°): Tý–Ngọ, Sửu–Mùi, Dần–Thân, Mão–Dậu, Thìn–Tuất, Tỵ–Hợi.",
+    viDu: "Trong Tử Vi chuyên sâu, kể cả hai tuổi Lục xung vẫn có thể sống hạnh phúc nếu Chính tinh và Ngũ hành Nạp âm tương sinh bù trừ cho nhau."
+  }
+];
+
+const CUNG_TO_TERM = {
+  "Mệnh": "cung_menh",
+  "Phụ Mẫu": "cung_phu_mau",
+  "Phúc Đức": "cung_phuc_duc",
+  "Điền Trạch": "cung_dien_trach",
+  "Quan Lộc": "cung_quan_loc",
+  "Nô Bộc": "cung_no_boc",
+  "Thiên Di": "cung_thien_di",
+  "Tật Ách": "cung_tat_ach",
+  "Tài Bạch": "cung_tai_bach",
+  "Tử Tức": "cung_tu_tuc",
+  "Phu Thê": "cung_phu_the",
+  "Huynh Đệ": "cung_huynh_de"
+};
+
+const CHINH_TO_TERM = {
+  "Tử Vi": "sao_tu_vi",
+  "Thiên Cơ": "sao_thien_co",
+  "Thái Dương": "sao_thai_duong",
+  "Vũ Khúc": "sao_vu_khuc",
+  "Thiên Đồng": "sao_thien_dong",
+  "Liêm Trinh": "sao_liem_trinh",
+  "Thiên Phủ": "sao_thien_phu",
+  "Thái Âm": "sao_thai_am",
+  "Tham Lang": "sao_tham_lang",
+  "Cự Môn": "sao_cu_mon",
+  "Thiên Tướng": "sao_thien_tuong",
+  "Thiên Lương": "sao_thien_luong",
+  "Thất Sát": "sao_that_sat",
+  "Phá Quân": "sao_pha_quan"
+};
+
+const SANG_GIAI_NGHIA = {
+  M: "Miếu địa (M): Sáng đẹp bậc nhất (100% lực tốt), phát huy tối đa ưu điểm của sao.",
+  V: "Vượng địa (V): Rất mạnh mẽ, thuận lợi (85–90% lực tốt).",
+  Đ: "Đắc địa (Đ): Đúng vị trí phù hợp, đủ sức vươn lên tốt đẹp.",
+  B: "Bình hòa (B): Mức năng lượng trung bình, ôn hòa ổn định.",
+  H: "Hãm địa (H): Sao lạc vị trí/bị tối — ưu điểm bị kìm hãm, dễ gặp trắc trở hơn, cần sao giải cứu hoặc nỗ lực rèn luyện."
+};
+
+/* Tìm thông tin giải thích cho bất kỳ mã thuật ngữ hoặc tên sao nào */
+function traCuuThuatNgu(key) {
+  if (!key) return null;
+  const direct = THUAT_NGU.find(t => t.id === key);
+  if (direct) return direct;
+
+  // Tra theo "sao:TênSao|ĐộSáng"
+  if (key.startsWith("sao:")) {
+    const raw = key.slice(4);
+    const [starName, bright] = raw.split("|");
+    const cleanName = starName.replace(/^Lưu\s+/, "").trim();
+    const isLuu = /^Lưu\s+/.test(starName);
+
+    if (CHINH_TO_TERM[cleanName]) {
+      const base = THUAT_NGU.find(t => t.id === CHINH_TO_TERM[cleanName]);
+      if (base) {
+        return {
+          id: base.id,
+          ten: starName + (bright ? ` — Độ sáng (${bright})` : ""),
+          nhom: "chinh_tinh",
+          tomTat: base.tomTat,
+          chiTiet: base.chiTiet + (bright && SANG_GIAI_NGHIA[bright] ? `\n\n• Trạng thái tại cung này — ${SANG_GIAI_NGHIA[bright]}` : ""),
+          viDu: base.viDu
+        };
+      }
+    }
+
+    const hoaMap = { "Hóa Lộc": "hoa_loc", "Hóa Quyền": "hoa_quyen", "Hóa Khoa": "hoa_khoa", "Hóa Kỵ": "hoa_ky" };
+    if (hoaMap[cleanName]) {
+      const base = THUAT_NGU.find(t => t.id === hoaMap[cleanName]);
+      if (base) {
+        return {
+          id: base.id,
+          ten: starName,
+          nhom: "tu_hoa",
+          tomTat: (isLuu ? "Sao biến hóa lưu động của năm đang xem: " : "") + base.tomTat,
+          chiTiet: base.chiTiet,
+          viDu: base.viDu
+        };
+      }
+    }
+
+    if (cleanName === "Triệt") return THUAT_NGU.find(t => t.id === "triet");
+    if (cleanName === "Tuần") return THUAT_NGU.find(t => t.id === "tuan");
+
+    const phuInfo = typeof PHU !== "undefined" ? PHU[cleanName] : null;
+    if (phuInfo) {
+      const isGood = phuInfo.w >= 0;
+      return {
+        id: "phu_" + cleanName,
+        ten: `${starName}${bright ? ` (${bright})` : ""} — ${isGood ? "Cát tinh (Sao trợ lực tốt)" : "Hung/Sát tinh (Sao thử thách)"}`,
+        nhom: "do_sang",
+        tomTat: phuInfo.t,
+        chiTiet: (isLuu
+          ? `Đây là sao Lưu động của năm đang xem (kích hoạt sự kiện thực tế trong năm): ${phuInfo.t}. `
+          : `Trong hệ thống hơn 95 Phụ tinh Tử Vi, ${cleanName} mang tính chất: ${phuInfo.t}. `)
+          + (isGood
+            ? "Khi hội hợp cùng Chính tinh sáng sủa, ngôi sao này tăng thêm may mắn, quý nhân và độ thuận lợi cho cung."
+            : "Khi đóng trong cung, ngôi sao này nhắc nhở bạn cần cẩn trọng, kiên nhẫn kiểm soát rủi ro; nếu đi cùng Chính tinh Miếu/Vượng hoặc Hóa Khoa, Tuần/Triệt thì hung tính được chế hóa thành động lực."),
+        viDu: bright && SANG_GIAI_NGHIA[bright]
+          ? SANG_GIAI_NGHIA[bright]
+          : (isGood ? "Mẹo đọc nhanh: Sao màu xanh lá trên lá số luôn là nhóm sao mang năng lượng tích cực, nâng đỡ." : "Mẹo đọc nhanh: Sao màu đỏ trên lá số là nhóm sao nhắc nhở cẩn trọng và rèn bản lĩnh.")
+      };
+    }
+  }
+
+  if (CUNG_TO_TERM[key]) return THUAT_NGU.find(t => t.id === CUNG_TO_TERM[key]);
+  if (CHINH_TO_TERM[key]) return THUAT_NGU.find(t => t.id === CHINH_TO_TERM[key]);
+  return null;
+}
+
+
+/* =====================================================================
+   UI v4 — NỀN TẢNG TRA CỨU & LUẬN GIẢI TỬ VI ĐẨU SỐ TOÀN THƯ
+   (Bổ sung: Giải thích thuật ngữ dễ hiểu · Splash Screen · Tùy chỉnh Logo, Splash, Slogan, Icon App)
    ===================================================================== */
 const STORAGE_KEY = "tuvi_profiles_v3";
 const CFG_KEY = "tuvi_school_cfg_v3";
+const BRAND_KEY = "tuvi_brand_cfg_v4";
 
 const DEFAULT_PROFILES = [
   { id: "bach1996", ten: "Lê Ngọc Bách", gioiTinh: "nam", d: 22, m: 2, y: 1996, gio: 11, am: false, nhuan: false }
+];
+
+const DEFAULT_BRAND = {
+  appTitle: "Tử Vi Đẩu Số & Tướng Pháp Toàn Thư",
+  slogan: "5 nguồn sách cổ · Phi Tinh Tứ Hóa · Vận hạn Âm lịch",
+  logoDataUrl: "",
+  useIconAsLogo: false,
+  splashDataUrl: "",
+  splashTheme: "gold",     // gold | night | crimson
+  showSplash: true,
+  iconPreset: "default",   // default | AppIconRed | AppIconJade | AppIconNight | AppIconLotus | custom
+  customIconDataUrl: "",
+  easyExplain: true
+};
+
+const APP_ICON_PRESETS = {
+  default:      { label: "Hoàng Kim", sub: "Mặc định",   bg1: "#2c180b", bg2: "#120904", ring: "#f59e0b", fg: "#fef3c7", dot: "#d97706" },
+  AppIconRed:   { label: "Chu Sa",    sub: "Đại cát",    bg1: "#991b1b", bg2: "#450a0a", ring: "#fde047", fg: "#fffbeb", dot: "#ef4444" },
+  AppIconJade:  { label: "Ngọc Bích", sub: "Thanh từ",   bg1: "#065f46", bg2: "#022c22", ring: "#6ee7b7", fg: "#ecfdf5", dot: "#10b981" },
+  AppIconNight: { label: "Tinh Hà",   sub: "Huyền thủy", bg1: "#1e1b4b", bg2: "#090d16", ring: "#818cf8", fg: "#e0e7ff", dot: "#6366f1" },
+  AppIconLotus: { label: "Đế Tinh",   sub: "Tử Vi",      bg1: "#581c87", bg2: "#22063b", ring: "#f0abfc", fg: "#fdf4ff", dot: "#c084fc" }
+};
+
+const SLOGAN_PRESETS = [
+  "5 nguồn sách cổ · Phi Tinh Tứ Hóa · Vận hạn Âm lịch",
+  "Luận giải dễ hiểu · Khai mở vận trình · Chọn ngày đại cát",
+  "Tinh hoa Tử Vi Đẩu Số & Ma Y Tướng Pháp truyền thống"
 ];
 
 const HANH_META = {
@@ -1836,39 +2808,282 @@ function loadCfg() {
 function saveCfg(c) {
   try { localStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (e) {}
 }
+function loadBrand() {
+  try {
+    const raw = localStorage.getItem(BRAND_KEY);
+    if (raw) return Object.assign({}, DEFAULT_BRAND, JSON.parse(raw));
+  } catch (e) {}
+  return Object.assign({}, DEFAULT_BRAND);
+}
+function saveBrand(b) {
+  try {
+    localStorage.setItem(BRAND_KEY, JSON.stringify(b));
+    return true;
+  } catch (e) {
+    alert("Dung lượng ảnh quá lớn so với bộ nhớ trình duyệt. Vui lòng chọn ảnh nhẹ hơn.");
+    return false;
+  }
+}
+
+/* ---------- NATIVE iOS BRIDGE HELPERS ---------- */
+function hasIosBridge() {
+  return !!(typeof window !== "undefined" && window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.tuviBridge);
+}
+function postIosBridge(payload) {
+  try {
+    if (hasIosBridge()) {
+      window.webkit.messageHandlers.tuviBridge.postMessage(payload);
+      return true;
+    }
+  } catch (e) {}
+  return false;
+}
+
+/* ---------- VECTOR ICON & BRANDING GENERATOR ---------- */
+function buildPresetIconSvg(presetKey, size = 120, rounded = true) {
+  const p = APP_ICON_PRESETS[presetKey] || APP_ICON_PRESETS.default;
+  const rx = rounded ? 26 : 0;
+  const gid = "g_" + presetKey;
+  let ticks = "";
+  for (let i = 0; i < 8; i++) {
+    const ang = (i * 45) * Math.PI / 180;
+    const x1 = (60 + 42 * Math.cos(ang)).toFixed(1), y1 = (60 + 42 * Math.sin(ang)).toFixed(1);
+    const x2 = (60 + 48 * Math.cos(ang)).toFixed(1), y2 = (60 + 48 * Math.sin(ang)).toFixed(1);
+    ticks += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${p.ring}" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>`;
+  }
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}" viewBox="0 0 120 120">
+    <defs>
+      <radialGradient id="${gid}" cx="38%" cy="28%" r="78%">
+        <stop offset="0%" stop-color="${p.bg1}"/>
+        <stop offset="100%" stop-color="${p.bg2}"/>
+      </radialGradient>
+    </defs>
+    <rect x="0" y="0" width="120" height="120" rx="${rx}" fill="url(#${gid})"/>
+    <rect x="5" y="5" width="110" height="110" rx="${Math.max(0, rx - 4)}" fill="none" stroke="${p.ring}" stroke-opacity="0.32" stroke-width="1.5"/>
+    <circle cx="60" cy="60" r="46" fill="none" stroke="${p.ring}" stroke-opacity="0.38" stroke-width="1.4" stroke-dasharray="3 3"/>
+    ${ticks}
+    <circle cx="60" cy="60" r="31" fill="none" stroke="${p.ring}" stroke-width="2.5"/>
+    <path d="M60 29 A15.5 15.5 0 0 1 60 60 A15.5 15.5 0 0 0 60 91 A31 31 0 0 1 60 29 Z" fill="${p.ring}" fill-opacity="0.92"/>
+    <circle cx="60" cy="44.5" r="4.6" fill="${p.bg2}"/>
+    <circle cx="60" cy="75.5" r="4.6" fill="${p.fg}"/>
+  </svg>`;
+}
+
+function svgToDataUrl(svg) {
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+function getActiveIconDataUrl(rounded = false) {
+  if (brandCfg.iconPreset === "custom" && brandCfg.customIconDataUrl) {
+    return brandCfg.customIconDataUrl;
+  }
+  return svgToDataUrl(buildPresetIconSvg(brandCfg.iconPreset, 180, rounded));
+}
+
+function renderBrandLogoHtml(sizePx = 40, extraClass = "") {
+  if (brandCfg.logoDataUrl) {
+    return `<img src="${esc(brandCfg.logoDataUrl)}" alt="Logo" class="logo-img-fit" style="width:${sizePx}px;height:${sizePx}px"/>`;
+  }
+  if (brandCfg.useIconAsLogo) {
+    if (brandCfg.iconPreset === "custom" && brandCfg.customIconDataUrl) {
+      return `<img src="${esc(brandCfg.customIconDataUrl)}" alt="Logo" class="logo-img-fit" style="width:${sizePx}px;height:${sizePx}px"/>`;
+    }
+    return buildPresetIconSvg(brandCfg.iconPreset, sizePx, false);
+  }
+  const svgSize = Math.round(sizePx * 0.62);
+  return `<svg width="${svgSize}" height="${svgSize}" viewBox="0 0 24 24" fill="none" class="${extraClass}">
+    <circle cx="12" cy="12" r="9.5" stroke="var(--primary)" stroke-width="1.7"/>
+    <path d="M12 2.5a4.75 4.75 0 0 1 0 9.5 4.75 4.75 0 0 0 0 9.5" stroke="var(--primary)" stroke-width="1.7"/>
+    <circle cx="12" cy="7.2" r="1.5" fill="var(--primary)"/>
+    <circle cx="12" cy="16.8" r="1.5" fill="var(--foreground)"/>
+  </svg>`;
+}
+
+function syncDocumentBranding() {
+  if (typeof document === "undefined") return;
+  document.title = `${brandCfg.appTitle} — ${brandCfg.slogan}`;
+  const iconHref = getActiveIconDataUrl(true);
+  const appleHref = getActiveIconDataUrl(false);
+  let fav = document.getElementById("dynFavicon");
+  if (!fav && document.head) {
+    fav = document.createElement("link");
+    fav.id = "dynFavicon";
+    fav.rel = "icon";
+    document.head.appendChild(fav);
+  }
+  if (fav) fav.href = iconHref;
+
+  let appIc = document.getElementById("dynAppleIcon");
+  if (!appIc && document.head) {
+    appIc = document.createElement("link");
+    appIc.id = "dynAppleIcon";
+    appIc.rel = "apple-touch-icon";
+    document.head.appendChild(appIc);
+  }
+  if (appIc) appIc.href = appleHref;
+}
+
+/* Nén ảnh tải lên bằng Canvas để lưu mượt vào localStorage */
+function compressImageFile(file, opts, cb) {
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      let w = img.width, h = img.height;
+      if (opts.square) {
+        const side = opts.maxDim || 256;
+        canvas.width = side;
+        canvas.height = side;
+        const ctx = canvas.getContext("2d");
+        const minSide = Math.min(w, h);
+        const sx = (w - minSide) / 2, sy = (h - minSide) / 2;
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, side, side);
+      } else {
+        const maxD = opts.maxDim || 960;
+        if (w > maxD || h > maxD) {
+          if (w >= h) { h = Math.round(h * maxD / w); w = maxD; }
+          else { w = Math.round(w * maxD / h); h = maxD; }
+        }
+        canvas.width = Math.max(1, w);
+        canvas.height = Math.max(1, h);
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+      let mime = opts.mime || "image/jpeg";
+      let dataUrl = canvas.toDataURL(mime, opts.quality || 0.82);
+      if (mime === "image/png" && dataUrl.length > 240000) {
+        dataUrl = canvas.toDataURL("image/jpeg", 0.85);
+      }
+      cb(dataUrl);
+    };
+    img.onerror = () => alert("Không thể đọc định dạng ảnh này.");
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+
+/* Xuất Icon 1024x1024 PNG chuẩn Apple AppIcon */
+function exportAppIcon1024() {
+  const src = getActiveIconDataUrl(false);
+  const img = new Image();
+  img.onload = () => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1024;
+    canvas.height = 1024;
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#120904";
+    ctx.fillRect(0, 0, 1024, 1024);
+    ctx.drawImage(img, 0, 0, 1024, 1024);
+    const pngUrl = canvas.toDataURL("image/png");
+    const b64 = pngUrl.split(",")[1] || "";
+    if (b64 && postIosBridge({ action: "shareBase64", base64: b64, filename: "AppIcon-1024.png", mime: "image/png" })) {
+      return;
+    }
+    const a = document.createElement("a");
+    a.href = pngUrl;
+    a.download = "AppIcon-1024.png";
+    a.click();
+  };
+  img.src = src;
+}
+
+/* ---------- SPLASH SCREEN ---------- */
+let splashTimer = null;
+function dismissSplash() {
+  if (splashTimer) { clearTimeout(splashTimer); splashTimer = null; }
+  const el = document.getElementById("splashOverlay");
+  if (!el) return;
+  el.classList.add("splash-hide");
+  setTimeout(() => {
+    const root = document.getElementById("splashRoot");
+    if (root) root.innerHTML = "";
+  }, 460);
+}
+
+function launchSplash(force = false) {
+  if (typeof document === "undefined") return;
+  if (!force && !brandCfg.showSplash) return;
+  const root = document.getElementById("splashRoot");
+  if (!root) return;
+  if (splashTimer) clearTimeout(splashTimer);
+
+  const themeCls = brandCfg.splashTheme === "night"
+    ? "splash-theme-night"
+    : brandCfg.splashTheme === "crimson"
+      ? "splash-theme-crimson"
+      : "splash-theme-gold";
+
+  const logoHtml = brandCfg.logoDataUrl
+    ? `<img src="${esc(brandCfg.logoDataUrl)}" alt="Logo" class="logo-img-fit"/>`
+    : (brandCfg.iconPreset === "custom" && brandCfg.customIconDataUrl)
+      ? `<img src="${esc(brandCfg.customIconDataUrl)}" alt="Logo" class="logo-img-fit"/>`
+      : buildPresetIconSvg(brandCfg.iconPreset === "custom" ? "default" : brandCfg.iconPreset, 96, false);
+
+  root.innerHTML = `
+    <div id="splashOverlay" class="splash-overlay ${themeCls}" role="dialog" aria-label="Màn hình chào">
+      ${brandCfg.splashDataUrl ? `<img src="${esc(brandCfg.splashDataUrl)}" alt="" class="splash-bg-img"/><div class="splash-scrim"></div>` : `<div class="splash-glow"></div>`}
+      <div class="splash-content">
+        <div class="splash-logo-ring">${logoHtml}</div>
+        <div class="space-y-1.5">
+          <div class="splash-kicker">Khâm Thiên · Toàn Thư · Nghiệm Lý</div>
+          <h1 class="splash-title">${esc(brandCfg.appTitle)}</h1>
+          <p class="splash-slogan">${esc(brandCfg.slogan)}</p>
+        </div>
+        <div class="splash-bar"><div class="splash-bar-fill"></div></div>
+        <div class="splash-skip">Chạm bất kỳ đâu để vào ngay</div>
+      </div>
+    </div>
+  `;
+  const ov = document.getElementById("splashOverlay");
+  if (ov) ov.onclick = dismissSplash;
+  splashTimer = setTimeout(dismissSplash, force ? 2200 : 1650);
+}
 
 const today = new Date();
 const todayLunar = solar2lunar(today.getDate(), today.getMonth() + 1, today.getFullYear());
 
 let profiles = loadProfiles();
 let schoolCfg = loadCfg();
+let brandCfg = loadBrand();
 
 let state = {
   profileId: profiles[0].id,
-  tab: "overview",
-  yearSubMode: "single",
-  toolSubMode: "lich",
+  tab: "overview",        // overview | chart | yearly | lifetime | tools | book
+  yearSubMode: "single",  // single | compare | decade
+  toolSubMode: "lich",    // lich | hop | gio | doi_ngay
   cung: -1,
   year: 2026,
   monthIdx: 0,
   showModal: false,
   showCfgModal: false,
+  cfgTab: "brand",        // brand | school
+  showGlossaryModal: false,
+  glossaryCat: "all",
+  glossaryQuery: "",
+  activeTermKey: "",      // popup giải thích nhanh 1 thuật ngữ / 1 sao
+  iconNotice: "",
   editId: null,
   showTamHop: true,
   showPhiTinh: true,
   qaQuery: "",
   qaResult: null,
+  // Lịch ngày tốt state
   calMonth: today.getMonth() + 1,
   calYear: today.getFullYear(),
   calPurpose: "all",
   calSelectedDay: today.getDate(),
+  // Tương hợp state
   partnerId: "",
   hopMode: "hon_nhan",
+  // Đổi ngày state
   convD: today.getDate(),
   convM: today.getMonth() + 1,
   convY: today.getFullYear(),
   convAm: false,
   convNhuan: false,
+  // Sách VIP active chapter
   bookFilter: "all"
 };
 
@@ -1900,6 +3115,12 @@ function isBadStar(s) {
   return /Kình|Đà|Không|Kiếp|Hỏa|Linh|Hình|Riêu|Hổ|Tang|Điếu|Phá|Hao|Binh|Phù|Sứ|Thương|Khốc|Hư|Cô|Quả|La|Võng|Sát|Toái|Bệnh|Tử|Tuyệt/.test(s.n);
 }
 
+/* Nút [?] giải thích thuật ngữ dễ hiểu */
+function termHelp(termId, label = "") {
+  if (!brandCfg.easyExplain) return "";
+  return `<button type="button" class="term-help no-print" data-term="${esc(termId)}" title="Bấm để xem giải thích dễ hiểu">${label ? `<span>${esc(label)}</span>` : ""}<span>?</span></button>`;
+}
+
 function buildActiveData() {
   const prof = profiles.find(p => p.id === state.profileId) || profiles[0];
   state.profileId = prof.id;
@@ -1926,6 +3147,7 @@ function selectYear(y, jumpCurrentMonth = true) {
   }
 }
 
+/* ---------- SVG VISUALS ---------- */
 function svgGauge(score, maxVal = 5, size = 62) {
   const r = (size - 8) / 2, c = 2 * Math.PI * r;
   const pct = Math.max(0, Math.min(1, score / maxVal));
@@ -1975,6 +3197,7 @@ function svgRadar(ls) {
   </svg>`;
 }
 
+/* ---------- HEADER ---------- */
 function renderHeader() {
   const { prof, ls } = CUR;
   const hm = HANH_META[ls.hanhMenh] || HANH_META.Thủy;
@@ -1985,24 +3208,22 @@ function renderHeader() {
   return `
   <div class="hero-card rounded-2xl p-4 sm:p-5 border border-[var(--border)] space-y-3.5 no-print">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-10 h-10 rounded-xl flex items-center justify-center border border-[var(--border)] ornament-badge shrink-0" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9.5" stroke="var(--primary)" stroke-width="1.6"/>
-            <path d="M12 2.5a4.75 4.75 0 0 1 0 9.5 4.75 4.75 0 0 0 0 9.5" stroke="var(--primary)" stroke-width="1.6"/>
-            <circle cx="12" cy="7.2" r="1.4" fill="var(--primary)"/>
-            <circle cx="12" cy="16.8" r="1.4" fill="var(--foreground)"/>
-          </svg>
-        </div>
-        <div>
-          <div class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] font-bold">Tử Vi Đẩu Số & Tướng Pháp Toàn Thư</div>
-          <div class="text-sm font-semibold">5 nguồn sách cổ · Phi Tinh Tứ Hóa · Vận hạn Âm lịch</div>
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="btnBrandQuick" class="w-10 h-10 rounded-xl flex items-center justify-center border border-[var(--border)] ornament-badge shrink-0 brand-logo-box cursor-pointer" title="Bấm để tùy chỉnh Logo, Splash, Slogan & Icon App">
+          ${renderBrandLogoHtml(40)}
+        </button>
+        <div class="min-w-0">
+          <div class="text-[11px] uppercase tracking-wider text-[var(--muted-foreground)] font-bold truncate">${esc(brandCfg.appTitle)}</div>
+          <div class="text-xs sm:text-sm font-semibold truncate">${esc(brandCfg.slogan)}</div>
         </div>
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
-        <button id="btnSchoolCfg" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:border-[var(--primary)]" title="Cài đặt trường phái an sao">
-          ⚙️ Trường phái
+        <button id="btnGlossary" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:border-[var(--primary)]" title="Từ điển giải thích thuật ngữ Tử Vi dễ hiểu">
+          📘 Thuật ngữ
+        </button>
+        <button id="btnSchoolCfg" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:border-[var(--primary)]" title="Cài đặt Logo, Splash, Slogan, Icon App & Trường phái">
+          ⚙️ Cài đặt
         </button>
         <button id="btnQuickPdf" class="px-2.5 py-1.5 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold hover:border-[var(--primary)]" title="Mở Sách Luận Giải & Xuất PDF">
           📖 Xuất PDF
@@ -2013,6 +3234,7 @@ function renderHeader() {
       </div>
     </div>
 
+    <!-- Saved profiles -->
     <div class="flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar">
       <span class="text-xs text-[var(--muted-foreground)] shrink-0 mr-1">Hồ sơ:</span>
       ${profiles.map(p => {
@@ -2025,19 +3247,20 @@ function renderHeader() {
       }).join("")}
     </div>
 
+    <!-- Active summary + 4 pillars -->
     <div class="grid sm:grid-cols-12 gap-3 pt-0.5 items-center">
       <div class="sm:col-span-7 space-y-1.5">
         <div class="flex flex-wrap items-center gap-1.5">
           <h1 class="text-xl sm:text-2xl font-bold tracking-tight mr-1">${esc(ls.ten)}</h1>
-          <span class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] font-medium">${amDuong}</span>
-          <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${hm.badge}">${hm.icon} ${ls.napAm}</span>
-          <span class="text-xs px-2.5 py-0.5 rounded-full font-semibold ${hc.badge}">${hc.icon} ${ls.cuc.ten}</span>
+          <button type="button" class="text-xs px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] font-medium cursor-pointer hover:border-[var(--primary)]" data-term="am_duong_thuan_nghich" title="Bấm để hiểu Âm Dương Nam/Nữ">${amDuong} ${brandCfg.easyExplain ? "ⓘ" : ""}</button>
+          <button type="button" class="text-xs px-2.5 py-0.5 rounded-full font-semibold cursor-pointer ${hm.badge}" data-term="ban_menh" title="Bấm để hiểu Bản mệnh Nạp âm">${hm.icon} ${ls.napAm} ${brandCfg.easyExplain ? "ⓘ" : ""}</button>
+          <button type="button" class="text-xs px-2.5 py-0.5 rounded-full font-semibold cursor-pointer ${hc.badge}" data-term="cuc" title="Bấm để hiểu Cục trong Tử Vi">${hc.icon} ${ls.cuc.ten} ${brandCfg.easyExplain ? "ⓘ" : ""}</button>
         </div>
-        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap gap-x-3 gap-y-1">
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap gap-x-3 gap-y-1 items-center">
           <span>📅 Dương: <b class="text-[var(--foreground)]">${fmtD(ls.solar)}</b></span>
           <span>🌙 Âm: <b class="text-[var(--foreground)]">${ls.lunar.d}/${ls.lunar.m}${ls.lunar.leap ? " nhuận" : ""}/${ls.lunar.y}</b></span>
           <span>🕘 Giờ: <b class="text-[var(--foreground)]">${gioLabel}</b></span>
-          <span>⚖️ Cân lượng: <b class="text-[var(--foreground)]">${ls.canXuong.label}</b></span>
+          <span class="cursor-pointer term-inline" data-term="can_xuong" title="Bấm xem giải thích Cân xương Viên Thiên Cương">⚖️ Cân lượng: <b class="text-[var(--foreground)]">${ls.canXuong.label}</b> ${brandCfg.easyExplain ? "ⓘ" : ""}</span>
         </div>
       </div>
 
@@ -2056,6 +3279,7 @@ function renderHeader() {
   </div>`;
 }
 
+/* ---------- TAB 1: TỔNG QUAN & TRỢ LÝ HỎI ĐÁP ---------- */
 function renderOverview() {
   const { ls, tq, v2026, v2027 } = CUR;
   const tuoiNow = todayLunar.y - ls.lunar.y + 1;
@@ -2076,11 +3300,12 @@ function renderOverview() {
   ];
 
   return `<div class="space-y-4">
+    <!-- 4 KPI cards -->
     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
       <div class="card-box rounded-xl p-3.5 flex items-center gap-3 cursor-pointer hover-lift" data-goto-tab="lifetime">
         ${svgGauge(dhScore, 5, 54)}
         <div class="min-w-0">
-          <div class="text-[11px] text-[var(--muted-foreground)]">Đại hạn (${dhNow.dhStart}–${dhNow.dhEnd}t)</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] flex items-center gap-1"><span>Đại hạn (${dhNow.dhStart}–${dhNow.dhEnd}t)</span>${termHelp("dai_han")}</div>
           <div class="font-bold text-sm truncate">${dhNow.ten} (${CHI[dhNow.chi]})</div>
           <div class="text-[11px] text-[var(--muted-foreground)]">${levelTxt(dhScore)} →</div>
         </div>
@@ -2089,7 +3314,7 @@ function renderOverview() {
       <div class="card-box rounded-xl p-3.5 flex items-center gap-3 cursor-pointer hover-lift" data-jump-year="2026">
         ${svgGauge(v2026.score, 5, 54)}
         <div class="min-w-0">
-          <div class="text-[11px] text-[var(--muted-foreground)]">Bính Ngọ 2026 (${v2026.tuoi}t)</div>
+          <div class="text-[11px] text-[var(--muted-foreground)] flex items-center gap-1"><span>Bính Ngọ 2026 (${v2026.tuoi}t)</span>${termHelp("tieu_han")}</div>
           <div class="font-bold text-sm truncate">TH: ${ls.cungs[v2026.tieuHan].ten}</div>
           <div class="text-[11px] text-[var(--muted-foreground)]">Tốt: T${v2026.best.map(x=>x.m).join(",T") || "—"} →</div>
         </div>
@@ -2105,7 +3330,7 @@ function renderOverview() {
       </div>
 
       <div class="card-box rounded-xl p-3.5 flex flex-col justify-center cursor-pointer hover-lift" data-open-cung="${laiNhanCung.chi}">
-        <div class="text-[11px] text-[var(--muted-foreground)]">Lai Nhân Cung · Nhị Chủ</div>
+        <div class="text-[11px] text-[var(--muted-foreground)] flex items-center gap-1"><span>Lai Nhân · Nhị Chủ</span>${termHelp("lai_nhan_cung")}</div>
         <div class="font-bold text-sm truncate">Gốc tại ${laiNhanCung.ten} (${CAN[laiNhanCung.can]} ${CHI[laiNhanCung.chi]})</div>
         <div class="text-[11px] text-[var(--muted-foreground)] truncate">MC: ${ls.menhChu} · TC: ${ls.thanChu}</div>
       </div>
@@ -2122,10 +3347,13 @@ function renderOverview() {
       </div>
     </div>` : ""}
 
+    <!-- TRỢ LÝ HỎI ĐÁP THÔNG MINH -->
     <div class="card-box rounded-xl p-4 space-y-3">
-      <div>
-        <h3 class="font-bold text-sm flex items-center gap-1.5"><span>🧠</span><span>Hỏi Đáp Thông Minh Trên Lá Số ${esc(ls.ten)}</span></h3>
-        <div class="text-xs text-[var(--muted-foreground)]">Quét tự động 10 năm (2026–2035), Phi Tinh Tứ Hóa & Cách cục sách cổ để trả lời câu hỏi của bạn</div>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-bold text-sm flex items-center gap-1.5"><span>🧠</span><span>Hỏi Đáp Thông Minh Trên Lá Số ${esc(ls.ten)}</span></h3>
+          <div class="text-xs text-[var(--muted-foreground)]">Quét tự động 10 năm (2026–2035), Phi Tinh Tứ Hóa & Cách cục sách cổ để trả lời câu hỏi của bạn</div>
+        </div>
       </div>
 
       <div class="flex flex-wrap gap-1.5">
@@ -2147,24 +3375,25 @@ function renderOverview() {
       </div>
     </div>
 
+    <!-- Radar + Cốt cách & Vòng Thái Tuế -->
     <div class="grid md:grid-cols-12 gap-3">
       <div class="md:col-span-5 card-box rounded-xl p-4 flex flex-col justify-between">
         <div>
-          <div class="font-bold text-sm">Bản đồ 6 trục vận mệnh</div>
+          <div class="font-bold text-sm flex items-center gap-1.5"><span>Bản đồ 6 trục vận mệnh</span>${termHelp("tam_phuong_tu_chinh")}</div>
           <div class="text-xs text-[var(--muted-foreground)]">Điểm tổng hợp tam phương tứ chính</div>
         </div>
         <div class="my-1">${svgRadar(ls)}</div>
         <div class="space-y-1.5 text-xs pt-2 border-t border-[var(--border)]">
-          <div><b>Tuổi Tam hợp:</b> <span style="color:var(--success)">${tq.tuoiHopKy.tamHop.join(", ")}</span> · <b>Lục hợp:</b> <span style="color:var(--success)">${tq.tuoiHopKy.lucHop}</span></div>
+          <div class="flex flex-wrap items-center gap-1"><b>Tuổi Tam hợp:</b> <span style="color:var(--success)">${tq.tuoiHopKy.tamHop.join(", ")}</span> · <b>Lục hợp:</b> <span style="color:var(--success)">${tq.tuoiHopKy.lucHop}</span> ${termHelp("tam_hop_luc_hop_xung")}</div>
           <div><b>Tuổi Xung kỵ:</b> <span style="color:var(--error)">${tq.tuoiHopKy.lucXung}</span></div>
         </div>
       </div>
 
       <div class="md:col-span-7 space-y-3">
         <div class="card-box rounded-xl p-4 space-y-2">
-          <div class="flex items-center justify-between">
-            <h3 class="font-bold text-sm">1. Cốt cách Bản Mệnh, Thân Cư & Lai Nhân Cung</h3>
-            <span class="text-xs text-[var(--muted-foreground)]">${ls.amDuongThuanLy ? "Âm dương Thuận lý" : "Âm dương Nghịch lý"}</span>
+          <div class="flex flex-wrap items-center justify-between gap-1">
+            <h3 class="font-bold text-sm flex items-center gap-1.5"><span>1. Cốt cách Bản Mệnh, Thân Cư & Lai Nhân</span>${termHelp("than_cu")}</h3>
+            <span class="text-xs text-[var(--muted-foreground)] cursor-pointer term-inline" data-term="am_duong_thuan_nghich">${ls.amDuongThuanLy ? "Âm dương Thuận lý" : "Âm dương Nghịch lý"}</span>
           </div>
           <p class="text-sm leading-relaxed">${esc(tq.menhTxt)}</p>
           <p class="text-sm leading-relaxed text-[var(--muted-foreground)]">${esc(tq.thanTxt)}</p>
@@ -2172,7 +3401,7 @@ function renderOverview() {
         </div>
 
         <div class="card-box rounded-xl p-4 space-y-1.5">
-          <h3 class="font-bold text-sm">2. Thế đứng Vòng Thái Tuế — Tử Vi Nghiệm Lý (Cụ Thiên Lương)</h3>
+          <h3 class="font-bold text-sm flex items-center gap-1.5"><span>2. Thế đứng Vòng Thái Tuế — Tử Vi Nghiệm Lý</span>${termHelp("vong_thai_tue")}</h3>
           <div class="text-xs font-semibold" style="color:var(--primary)">${esc(tq.vongThaiTue.nhom)}</div>
           <p class="text-sm leading-relaxed">${esc(tq.vongThaiTue.chiTiet)}</p>
           <p class="text-xs leading-relaxed p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">💡 <b>Đạo xử thế:</b> ${esc(tq.vongThaiTue.trietLy)}</p>
@@ -2180,9 +3409,10 @@ function renderOverview() {
       </div>
     </div>
 
+    <!-- Chế hóa Ngũ hành & Cân xương + Cách cục Phú cổ -->
     <div class="grid md:grid-cols-12 gap-3">
       <div class="md:col-span-5 card-box rounded-xl p-4 space-y-2">
-        <h3 class="font-bold text-sm">3. Chế hóa Ngũ hành & Cân lượng</h3>
+        <h3 class="font-bold text-sm flex items-center gap-1.5"><span>3. Chế hóa Ngũ hành & Cân lượng</span>${termHelp("can_xuong")}</h3>
         <p class="text-xs leading-relaxed text-[var(--muted-foreground)]">${esc(tq.cucRel)}</p>
         <ul class="text-xs space-y-1.5 list-disc pl-4 leading-relaxed">
           ${tq.cheHoa.map(c => `<li>${esc(c)}</li>`).join("")}
@@ -2216,6 +3446,7 @@ function renderOverview() {
   </div>`;
 }
 
+/* ---------- BÀN LÁ SỐ 12 CUNG (CÓ CẢ ĐƯỜNG TAM HỢP & TIA PHI TINH TỨ HÓA) ---------- */
 function renderBoard(opts = {}) {
   const { ls, vYear } = CUR;
   const sel = opts.highlightCung ?? state.cung;
@@ -2325,8 +3556,8 @@ function renderBoard(opts = {}) {
         <div class="text-xs space-y-1 my-1.5 py-2 border-y border-[var(--border)]">
           <div>Sinh: <b>${ls.lunar.d}/${ls.lunar.m}${ls.lunar.leap ? "n" : ""} âm</b> (${fmtD(ls.solar)}) · giờ <b>${CHI[ls.gio]}</b></div>
           <div>Mệnh: <b>${ls.napAm}</b> · Cục: <b>${ls.cuc.ten}</b></div>
-          <div>Mệnh chủ: <b>${ls.menhChu}</b> · Thân chủ: <b>${ls.thanChu}</b></div>
-          <div>Thân cư: <b>${ls.cungs[ls.than].ten}</b> · Lai Nhân: <b>${lnCung.ten} (${CAN[lnCung.can]} ${CHI[lnCung.chi]})</b></div>
+          <div><span class="cursor-pointer term-inline" data-term="menh_than_chu">Mệnh chủ: <b>${ls.menhChu}</b> · Thân chủ: <b>${ls.thanChu}</b></span></div>
+          <div><span class="cursor-pointer term-inline" data-term="than_cu">Thân cư: <b>${ls.cungs[ls.than].ten}</b></span> · <span class="cursor-pointer term-inline" data-term="lai_nhan_cung">Lai Nhân: <b>${lnCung.ten} (${CAN[lnCung.can]} ${CHI[lnCung.chi]})</b></span></div>
           <div>Cân lượng: <b>${ls.canXuong.label}</b> · Năm xem: <b>${state.year} (${CAN[yc.can]} ${CHI[yc.chi]}, ${th.tuoi}t)</b></div>
         </div>
         <div class="flex flex-wrap items-center justify-center gap-2 text-[11px] text-[var(--muted-foreground)]">
@@ -2353,10 +3584,11 @@ function renderChartTab() {
   const phu = cg.sao.filter(s => s.k !== "C");
   const luuHere = vYear.ln.luu[state.cung] || [];
   const tp = tamPhuong(state.cung);
+  const cungTermId = CUNG_TO_TERM[cg.ten] || "cung_menh";
 
   return `<div class="space-y-4">
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-      <div class="text-[var(--muted-foreground)]">Bấm vào từng cung để xem Tổ hợp sách cổ & tia bay Phi Tinh Tứ Hóa (mũi tên xanh = Hóa Lộc, mũi tên đỏ đứt = Hóa Kỵ).</div>
+      <div class="text-[var(--muted-foreground)]">Bấm vào từng ô cung để xem luận giải; chạm vào các nhãn bên dưới hoặc tên sao để hiểu ngay thuật ngữ chuyên ngành.</div>
       <div class="flex flex-wrap items-center gap-3">
         <label class="inline-flex items-center gap-1.5 cursor-pointer select-none">
           <input type="checkbox" id="chkTamHop" ${state.showTamHop ? "checked" : ""} class="accent-[var(--primary)]"/>
@@ -2369,49 +3601,78 @@ function renderChartTab() {
       </div>
     </div>
 
+    ${brandCfg.easyExplain ? `<div class="card-box rounded-xl p-2.5 flex flex-wrap items-center gap-1.5 text-xs no-print">
+      <span class="font-semibold text-[var(--muted-foreground)] mr-1">📘 Giải thích nhanh cho người mới:</span>
+      <button type="button" class="term-help" data-term="do_sang_sao">(M) Miếu · (V) Vượng · (Đ) Đắc · (B) Bình · (H) Hãm</button>
+      <button type="button" class="term-help" data-term="vo_chinh_dieu">Vô chính diệu</button>
+      <button type="button" class="term-help" data-term="triet">Triệt</button>
+      <button type="button" class="term-help" data-term="tuan">Tuần</button>
+      <button type="button" class="term-help" data-term="tam_phuong_tu_chinh">Tam phương tứ chính</button>
+      <button type="button" class="term-help" data-term="phi_tinh_tu_hoa">Mũi tên Phi Tinh Lộc / Kỵ</button>
+      <button type="button" class="term-help" data-term="phu_tinh">Sao xanh (Tốt) / Sao đỏ (Cẩn trọng)</button>
+    </div>` : ""}
+
     ${renderBoard()}
 
+    <!-- Chi tiết cung đang chọn -->
     <div id="cungDetailBox" class="card-box rounded-xl p-4 sm:p-5 space-y-3">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <div class="text-xs text-[var(--muted-foreground)]">${CAN[cg.can]} ${CHI[cg.chi]} (hành ${cg.hanhCung}) · Đại hạn ${cg.dhStart}–${cg.dhEnd} tuổi · Tràng Sinh: ${cg.trangSinh}</div>
-          <h3 class="text-lg font-bold">Cung ${cg.ten} ${cg.chi === ls.menh ? "· Bản Mệnh" : ""} ${cg.isThan ? "· An Thân" : ""} ${cg.isLaiNhan ? "· Lai Nhân Cung" : ""}</h3>
+          <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-1.5">
+            <span>${CAN[cg.can]} ${CHI[cg.chi]} (hành ${cg.hanhCung})</span>
+            <span>·</span>
+            <span class="cursor-pointer term-inline" data-term="dai_han">Đại hạn ${cg.dhStart}–${cg.dhEnd} tuổi</span>
+            <span>·</span>
+            <span class="cursor-pointer term-inline" data-term="vong_trang_sinh">Tràng Sinh: ${cg.trangSinh}</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 mt-0.5">
+            <h3 class="text-lg font-bold">Cung ${cg.ten} ${cg.chi === ls.menh ? "· Bản Mệnh" : ""} ${cg.isThan ? "· An Thân" : ""} ${cg.isLaiNhan ? "· Lai Nhân Cung" : ""}</h3>
+            ${termHelp(cungTermId, `Ý nghĩa cung ${cg.ten}`)}
+          </div>
         </div>
         <div class="text-sm font-bold" style="color:${scoreColor(luan.score)}">${starsStr(luan.score)} (${luan.score}/5)</div>
       </div>
 
-      <div class="text-xs text-[var(--muted-foreground)]">
-        Tam hợp: <b>${ls.cungs[tp[1]].ten} (${CHI[tp[1]]})</b>, <b>${ls.cungs[tp[2]].ten} (${CHI[tp[2]]})</b> · Xung chiếu: <b>${ls.cungs[tp[3]].ten} (${CHI[tp[3]]})</b>
+      <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-1.5">
+        <span>Tam hợp: <b>${ls.cungs[tp[1]].ten} (${CHI[tp[1]]})</b>, <b>${ls.cungs[tp[2]].ten} (${CHI[tp[2]]})</b> · Xung chiếu: <b>${ls.cungs[tp[3]].ten} (${CHI[tp[3]]})</b></span>
+        ${termHelp("xung_chieu")}
       </div>
 
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        ${cg.phiTinh.map((pt, i) => {
-          const col = i === 3 ? "var(--error)" : i === 0 ? "var(--success)" : "var(--primary)";
-          return `<div class="rounded-lg p-2 bg-[var(--background)] border border-[var(--border)] text-xs cursor-pointer hover:border-[var(--primary)]" data-open-cung="${pt.cung}">
-            <div class="font-bold" style="color:${col}">Phi ${pt.hoa}</div>
-            <div class="text-[var(--muted-foreground)] truncate">${pt.sao} → <b>${pt.cungTen}</b></div>
-          </div>`;
-        }).join("")}
+      <!-- Bảng 4 tia Phi Tinh từ Can cung này -->
+      <div class="space-y-1.5">
+        <div class="text-xs font-semibold text-[var(--muted-foreground)] flex items-center gap-1.5">
+          <span>4 Tia Phi Tinh Tứ Hóa phóng từ Thiên Can ${CAN[cg.can]} của cung ${cg.ten}</span>
+          ${termHelp("phi_tinh_tu_hoa")}
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          ${cg.phiTinh.map((pt, i) => {
+            const col = i === 3 ? "var(--error)" : i === 0 ? "var(--success)" : "var(--primary)";
+            return `<div class="rounded-lg p-2 bg-[var(--background)] border border-[var(--border)] text-xs cursor-pointer hover:border-[var(--primary)]" data-open-cung="${pt.cung}">
+              <div class="font-bold" style="color:${col}">Phi ${pt.hoa}</div>
+              <div class="text-[var(--muted-foreground)] truncate">${pt.sao} → <b>${pt.cungTen}</b></div>
+            </div>`;
+          }).join("")}
+        </div>
       </div>
 
       <div class="grid sm:grid-cols-2 gap-3">
         <div class="rounded-lg p-3 bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Chính tinh & Sao lưu năm ${state.year}</div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Chính tinh & Sao lưu năm ${state.year} (chạm vào sao để xem nghĩa)</div>
           <div class="flex flex-wrap gap-1.5">
-            ${chinh.length ? chinh.map(s => `<span class="chip font-semibold" style="border-color:var(--primary);color:var(--primary)">${s.n} (${s.b})</span>`).join("") : `<span class="text-xs italic text-[var(--muted-foreground)]">Vô chính diệu</span>`}
-            ${cg.triet ? `<span class="chip" style="border-color:var(--error);color:var(--error)">Triệt</span>` : ""}
-            ${cg.tuan ? `<span class="chip" style="border-color:var(--warning);color:var(--warning)">Tuần</span>` : ""}
-            ${luuHere.map(x => `<span class="chip" style="border-color:${x.loai==='cat'?'var(--success)':'var(--error)'};color:${x.loai==='cat'?'var(--success)':'var(--error)'}">${x.n}</span>`).join("")}
+            ${chinh.length ? chinh.map(s => `<button type="button" class="chip font-semibold cursor-pointer hover:border-[var(--primary)]" data-term="sao:${esc(s.n)}|${esc(s.b)}" style="border-color:var(--primary);color:var(--primary)">${s.n} (${s.b})</button>`).join("") : `<button type="button" class="chip italic cursor-pointer" data-term="vo_chinh_dieu">Vô chính diệu (?)</button>`}
+            ${cg.triet ? `<button type="button" class="chip cursor-pointer" data-term="triet" style="border-color:var(--error);color:var(--error)">Triệt (?)</button>` : ""}
+            ${cg.tuan ? `<button type="button" class="chip cursor-pointer" data-term="tuan" style="border-color:var(--warning);color:var(--warning)">Tuần (?)</button>` : ""}
+            ${luuHere.map(x => `<button type="button" class="chip cursor-pointer" data-term="sao:${esc(x.n)}|" style="border-color:${x.loai==='cat'?'var(--success)':'var(--error)'};color:${x.loai==='cat'?'var(--success)':'var(--error)'}">${x.n}</button>`).join("")}
           </div>
         </div>
 
         <div class="rounded-lg p-3 bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Phụ tinh hội tụ (${phu.length} sao — rê chuột xem nghĩa)</div>
+          <div class="text-xs font-semibold text-[var(--muted-foreground)]">Phụ tinh hội tụ (${phu.length} sao — chạm vào từng sao để xem giải thích)</div>
           <div class="flex flex-wrap gap-1">
             ${phu.map(s => {
               const bad = isBadStar(s);
               const tip = PHU[s.n]?.t || "";
-              return `<span class="chip" title="${esc(tip)}" style="color:${bad ? 'var(--error)' : 'var(--success)'};border-color:${bad ? 'color-mix(in srgb,var(--error) 45%,var(--border))' : 'color-mix(in srgb,var(--success) 45%,var(--border))'}">${s.n}${s.b ? ` (${s.b})` : ""}</span>`;
+              return `<button type="button" class="chip cursor-pointer" title="${esc(tip)}" data-term="sao:${esc(s.n)}|${esc(s.b || "")}" style="color:${bad ? 'var(--error)' : 'var(--success)'};border-color:${bad ? 'color-mix(in srgb,var(--error) 45%,var(--border))' : 'color-mix(in srgb,var(--success) 45%,var(--border))'}">${s.n}${s.b ? ` (${s.b})` : ""}</button>`;
             }).join("")}
           </div>
         </div>
@@ -2422,6 +3683,7 @@ function renderChartTab() {
       </div>
     </div>
 
+    <!-- Tướng pháp đối chiếu Ma Y Thần Tướng -->
     <div class="card-box rounded-xl p-4 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <h3 class="font-bold text-sm">🪞 Tướng Pháp Đối Chiếu (Ma Y Thần Tướng) — Kiểm chứng lá số</h3>
@@ -2440,6 +3702,7 @@ function renderChartTab() {
   </div>`;
 }
 
+/* ---------- TAB 3: VẬN HẠN NĂM & 12 THÁNG ÂM LỊCH (+ SO SÁNH 2026-2027 + TẦM NHÌN 10 NĂM) ---------- */
 function renderYearlyTab() {
   const { ls, vYear, v2026, v2027 } = CUR;
   const subBar = `<div class="flex flex-wrap items-center justify-between gap-2 card-box rounded-xl p-2.5">
@@ -2500,8 +3763,14 @@ function renderYearlyTab() {
         <div class="flex items-center gap-3">
           ${svgGauge(vYear.score, 5, 62)}
           <div>
-            <div class="text-xs text-[var(--muted-foreground)]">Vận niên ${vYear.y} · ${vYear.tuoi} tuổi mụ</div>
-            <h2 class="text-lg sm:text-xl font-bold">Năm ${CAN[vYear.can]} ${CHI[vYear.chi]} — Tiểu hạn ${ls.cungs[vYear.tieuHan].ten} (${CHI[vYear.tieuHan]})</h2>
+            <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-1.5">
+              <span>Vận niên ${vYear.y} · ${vYear.tuoi} tuổi mụ</span>
+              ${termHelp("tuoi_mu")}
+            </div>
+            <h2 class="text-lg sm:text-xl font-bold flex flex-wrap items-center gap-1.5">
+              <span>Năm ${CAN[vYear.can]} ${CHI[vYear.chi]} — Tiểu hạn ${ls.cungs[vYear.tieuHan].ten} (${CHI[vYear.tieuHan]})</span>
+              ${termHelp("tieu_han")}
+            </h2>
             <div class="text-xs font-semibold" style="color:${scoreColor(vYear.score)}">${starsStr(vYear.score)} · ${levelTxt(vYear.score)}</div>
           </div>
         </div>
@@ -2524,17 +3793,22 @@ function renderYearlyTab() {
       <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-2 pt-1">
         ${vYear.hoa.map(h => {
           const isKy = h.hoa === "Hóa Kỵ";
-          return `<div class="rounded-lg p-2.5 border border-[var(--border)] bg-[var(--background)] text-xs space-y-0.5">
-            <div class="font-bold" style="color:${isKy ? 'var(--error)' : 'var(--success)'}">Lưu ${h.hoa} · ${h.sao}</div>
+          const termKey = h.hoa === "Hóa Lộc" ? "hoa_loc" : h.hoa === "Hóa Quyền" ? "hoa_quyen" : h.hoa === "Hóa Khoa" ? "hoa_khoa" : "hoa_ky";
+          return `<div class="rounded-lg p-2.5 border border-[var(--border)] bg-[var(--background)] text-xs space-y-0.5 cursor-pointer hover:border-[var(--primary)]" data-term="${termKey}">
+            <div class="font-bold flex items-center justify-between" style="color:${isKy ? 'var(--error)' : 'var(--success)'}"><span>Lưu ${h.hoa} · ${h.sao}</span><span class="text-[10px] opacity-75">ⓘ</span></div>
             <div class="text-[var(--muted-foreground)] leading-snug">Tại ${ls.cungs[h.cung].ten} (${CHI[h.cung]}): ${esc(h.txt.split(": ")[1] || h.txt)}</div>
           </div>`;
         }).join("")}
       </div>
     </div>
 
+    <!-- Biểu đồ 12 tháng -->
     <div class="card-box rounded-xl p-4 space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="font-bold text-sm">Biểu đồ ${vYear.months.length} tháng Âm lịch năm ${vYear.y} (Nguyệt hạn + Lưu Nguyệt Phi Tinh)</div>
+        <div class="font-bold text-sm flex flex-wrap items-center gap-1.5">
+          <span>Biểu đồ ${vYear.months.length} tháng Âm lịch năm ${vYear.y} (Nguyệt hạn & Lưu Nguyệt Phi Tinh)</span>
+          ${termHelp("nguyet_han")}
+        </div>
         <div class="text-xs text-[var(--muted-foreground)]">Bấm vào từng cột để xem luận giải</div>
       </div>
       <div class="flex items-end gap-1.5 sm:gap-2 h-40 pt-4">
@@ -2550,6 +3824,7 @@ function renderYearlyTab() {
       </div>
     </div>
 
+    <!-- Chi tiết tháng + Mini board -->
     <div class="grid lg:grid-cols-12 gap-3">
       <div class="lg:col-span-7 card-box rounded-xl p-4 sm:p-5 space-y-3">
         <div class="flex items-center justify-between gap-2">
@@ -2563,14 +3838,15 @@ function renderYearlyTab() {
 
         <div class="flex flex-wrap items-center justify-between gap-2 text-xs pb-2 border-b border-[var(--border)]">
           <span>📅 Dương lịch: <b>${fmtD(mo.start)} – ${fmtD(mo.end)}</b></span>
-          <span>📍 Nguyệt hạn: <b>Cung ${mo.cungTen} (${CHI[mo.cung]})</b></span>
+          <span class="cursor-pointer term-inline" data-term="${CUNG_TO_TERM[mo.cungTen] || 'nguyet_han'}">📍 Nguyệt hạn: <b>Cung ${mo.cungTen} (${CHI[mo.cung]})</b></span>
           <span class="font-bold" style="color:${scoreColor(mo.score)}">${starsStr(mo.score)} (${mo.score}/5 · ${mo.label})</span>
         </div>
 
         <p class="text-sm leading-relaxed">${esc(mo.text)}</p>
 
+        <!-- Lưu Nguyệt Tứ Hóa -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
-          ${mo.nguyetPhi.map((np, i) => `<div class="rounded-lg p-2 bg-[var(--background)] border border-[var(--border)] text-[11px]">
+          ${mo.nguyetPhi.map((np, i) => `<div class="rounded-lg p-2 bg-[var(--background)] border border-[var(--border)] text-[11px] cursor-pointer hover:border-[var(--primary)]" data-term="phi_tinh_tu_hoa">
             <div class="font-bold" style="color:${i===3?'var(--error)':i===0?'var(--success)':'var(--primary)'}">Nguyệt ${np.hoa.replace("Hóa ","")}</div>
             <div class="truncate text-[var(--muted-foreground)]">${np.sao} → <b>${np.cungTen}</b></div>
           </div>`).join("")}
@@ -2589,9 +3865,9 @@ function renderYearlyTab() {
 
         <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
           <div class="flex flex-wrap gap-1">
-            ${mo.chinh.length ? mo.chinh.map(s => `<span class="chip font-semibold" style="border-color:var(--primary);color:var(--primary)">${s}</span>`).join("") : `<span class="chip">Vô chính diệu</span>`}
-            ${luuMo.map(x => `<span class="chip" style="color:${x.loai==='cat'?'var(--success)':'var(--error)'}">${x.n}</span>`).join("")}
-            ${cgMo.sao.filter(s => s.k !== "C").slice(0, 6).map(s => `<span class="chip">${s.n}</span>`).join("")}
+            ${mo.chinh.length ? mo.chinh.map(s => `<button type="button" class="chip font-semibold cursor-pointer" data-term="sao:${esc(s)}|" style="border-color:var(--primary);color:var(--primary)">${s}</button>`).join("") : `<button type="button" class="chip cursor-pointer" data-term="vo_chinh_dieu">Vô chính diệu</button>`}
+            ${luuMo.map(x => `<button type="button" class="chip cursor-pointer" data-term="sao:${esc(x.n)}|" style="color:${x.loai==='cat'?'var(--success)':'var(--error)'}">${x.n}</button>`).join("")}
+            ${cgMo.sao.filter(s => s.k !== "C").slice(0, 6).map(s => `<button type="button" class="chip cursor-pointer" data-term="sao:${esc(s.n)}|">${s.n}</button>`).join("")}
           </div>
           <button class="text-xs font-semibold underline shrink-0" style="color:var(--primary)" data-cal-jump="${mo.start.m}:${mo.start.y}">Xem ngày tốt trong tháng →</button>
         </div>
@@ -2603,6 +3879,7 @@ function renderYearlyTab() {
       </div>
     </div>
 
+    <!-- Toàn bộ 12 tháng -->
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
       ${vYear.months.map((x, idx) => `<div class="card-box rounded-xl p-3.5 space-y-1.5 cursor-pointer transition ${idx === state.monthIdx ? 'ring-2 ring-[var(--primary)]' : 'hover-lift'}" data-pick-mo="${idx}">
         <div class="flex items-center justify-between">
@@ -2646,13 +3923,14 @@ function renderCompare24Months(ls, v2026, v2027) {
   return `<div class="grid lg:grid-cols-2 gap-3">${block(v2026)}${block(v2027)}</div>`;
 }
 
+/* ---------- TAB 4: 12 ĐẠI HẠN ---------- */
 function renderLifetimeTab() {
   const { ls, daiHan } = CUR;
   const tuoiNow = todayLunar.y - ls.lunar.y + 1;
   return `<div class="space-y-4">
     <div class="card-box rounded-xl p-4 space-y-3">
       <div>
-        <h3 class="font-bold text-base">Biểu đồ 12 Đại hạn (mỗi chặng 10 năm)</h3>
+        <h3 class="font-bold text-base flex items-center gap-1.5"><span>Biểu đồ 12 Đại hạn (mỗi chặng 10 năm)</span>${termHelp("dai_han", "Đại hạn là gì")}</h3>
         <div class="text-xs text-[var(--muted-foreground)]">Khởi từ ${ls.cuc.n} tuổi theo ${ls.cuc.ten} · đi ${ls.thuan ? "thuận" : "nghịch"} chiều kim đồng hồ</div>
       </div>
       <div class="flex items-end gap-1.5 h-36 pt-3">
@@ -2683,6 +3961,7 @@ function renderLifetimeTab() {
   </div>`;
 }
 
+/* ---------- TAB 5: HỆ SINH THÁI CÔNG CỤ ---------- */
 function renderToolsTab() {
   const nav = `<div class="flex flex-wrap gap-1.5 card-box rounded-xl p-2.5">
     ${[
@@ -2727,7 +4006,12 @@ function renderToolAuspiciousCalendar() {
     <div class="card-box rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
       <div>
         <h3 class="font-bold text-base">Lịch Ngày Tốt Cá Nhân Hóa cho ${esc(ls.ten)} (${CAN[ls.canNam]} ${CHI[ls.chiNam]} · ${ls.napAm})</h3>
-        <div class="text-xs text-[var(--muted-foreground)]">Kết hợp Hoàng Đạo, Thập Nhị Kiến Trừ, Tam Nương/Nguyệt Kỵ và Ngũ hành – Tam hợp tuổi của riêng bạn</div>
+        <div class="text-xs text-[var(--muted-foreground)] flex flex-wrap items-center gap-1.5 mt-0.5">
+          <span>Kết hợp Hoàng Đạo, 12 Trực Kiến Trừ, Tam Nương/Nguyệt Kỵ và Tam hợp tuổi</span>
+          ${termHelp("hoang_dao_hac_dao", "Hoàng đạo")}
+          ${termHelp("thap_nhi_kien_tru", "12 Trực")}
+          ${termHelp("tam_nuong_nguyet_ky", "Tam nương")}
+        </div>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <select id="selCalPurpose" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
@@ -2771,7 +4055,7 @@ function renderToolAuspiciousCalendar() {
             </div>
             <div class="font-bold text-sm" style="color:${scoreColor(selDay.score)}">${starsStr(selDay.score)} (${selDay.score})</div>
           </div>
-          <div class="text-xs text-[var(--muted-foreground)]">Nạp âm ngày: <b>${selDay.napAm}</b> · Trực: <b>${selDay.truc.n}</b> · <b>${selDay.isHoangDao ? "Ngày Hoàng Đạo ✨" : "Ngày Hắc Đạo"}</b></div>
+          <div class="text-xs text-[var(--muted-foreground)]">Nạp âm ngày: <b>${selDay.napAm}</b> · <span class="cursor-pointer term-inline" data-term="thap_nhi_kien_tru">Trực: <b>${selDay.truc.n}</b></span> · <span class="cursor-pointer term-inline" data-term="hoang_dao_hac_dao"><b>${selDay.isHoangDao ? "Ngày Hoàng Đạo ✨" : "Ngày Hắc Đạo"}</b></span></div>
           <div class="flex flex-wrap gap-1">
             ${selDay.tags.map(t => `<span class="chip">${esc(t)}</span>`).join("")}
           </div>
@@ -2938,12 +4222,14 @@ function renderToolDateConverter() {
   </div>`;
 }
 
+/* ---------- TAB 6: SÁCH LUẬN GIẢI TOÀN THƯ VIP (24 MỤC) & XUẤT PDF / JSON ---------- */
 function renderBookTab() {
   const { ls } = CUR;
   const chapters = taoSachLuanGiai(ls, 2026, 2027);
   const shown = state.bookFilter === "all" ? chapters : chapters.filter(c => c.id === state.bookFilter);
 
   return `<div class="space-y-4">
+    <!-- Toolbar Sách & Xuất PDF / Sao lưu -->
     <div class="card-box rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 no-print">
       <div>
         <h2 class="font-bold text-base">📖 Sách Luận Giải Tử Vi Toàn Thư — ${esc(ls.ten)} (5 Chương · 24 Mục)</h2>
@@ -2954,7 +4240,7 @@ function renderBookTab() {
           <span>🖨️</span><span>In / Lưu Báo Cáo PDF</span>
         </button>
         <button id="btnExportJson" class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold">
-          💾 Sao lưu hồ sơ (.json)
+          💾 Tải file sao lưu (.json)
         </button>
         <label class="px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">
           📂 Nhập hồ sơ (.json)
@@ -2963,15 +4249,21 @@ function renderBookTab() {
       </div>
     </div>
 
+    <!-- Bộ lọc chương -->
     <div class="flex overflow-x-auto gap-1.5 pb-1 no-scrollbar no-print">
       <button class="px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 ${state.bookFilter === 'all' ? 'pill-active' : 'bg-[var(--card)] border-[var(--border)]'}" data-book-ch="all">Toàn bộ 5 Chương (Đầy đủ để in PDF)</button>
       ${chapters.map(ch => `<button class="px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 ${state.bookFilter === ch.id ? 'pill-active' : 'bg-[var(--card)] border-[var(--border)]'}" data-book-ch="${ch.id}">${ch.Roman}: ${esc(ch.title)}</button>`).join("")}
     </div>
 
+    <!-- Bìa in PDF (mang theo Logo & Slogan thương hiệu đã tùy chỉnh) -->
     <div class="card-box rounded-2xl p-5 sm:p-6 space-y-3 print-cover">
-      <div class="text-center space-y-1 pb-3 border-b border-[var(--border)]">
-        <div class="text-xs uppercase tracking-widest text-[var(--muted-foreground)] font-bold">Báo Cáo Luận Giải Tử Vi Đẩu Số Toàn Thư</div>
-        <h1 class="text-2xl font-bold">${esc(ls.ten)}</h1>
+      <div class="text-center space-y-1.5 pb-3 border-b border-[var(--border)]">
+        <div class="w-10 h-10 rounded-xl mx-auto flex items-center justify-center border border-[var(--border)] ornament-badge brand-logo-box">
+          ${renderBrandLogoHtml(40)}
+        </div>
+        <div class="text-xs uppercase tracking-widest text-[var(--muted-foreground)] font-bold">${esc(brandCfg.appTitle)}</div>
+        <div class="text-xs text-[var(--muted-foreground)] italic">${esc(brandCfg.slogan)}</div>
+        <h1 class="text-2xl font-bold pt-1">${esc(ls.ten)}</h1>
         <div class="text-xs text-[var(--muted-foreground)]">
           ${ls.duongNam ? "Dương" : "Âm"} ${ls.nam ? "Nam" : "Nữ"} · Sinh ${ls.lunar.d}/${ls.lunar.m}${ls.lunar.leap ? " nhuận" : ""} năm ${CAN[ls.canNam]} ${CHI[ls.chiNam]} (Dương lịch ${fmtD(ls.solar)}) · Giờ ${CAN[ls.canGio]} ${CHI[ls.gio]}
           · Bản mệnh ${ls.napAm} · ${ls.cuc.ten} · Cân lượng ${ls.canXuong.label}
@@ -2980,6 +4272,7 @@ function renderBookTab() {
       ${renderBoard({ highlightCung: ls.menh, compact: false })}
     </div>
 
+    <!-- Nội dung các chương -->
     <div class="space-y-4">
       ${shown.map(ch => `<article class="card-box rounded-2xl p-5 sm:p-6 space-y-4 print-chapter">
         <div class="pb-2 border-b border-[var(--border)]">
@@ -2999,13 +4292,14 @@ function renderBookTab() {
   </div>`;
 }
 
+/* ---------- MODALS: HỒ SƠ · GIẢI THÍCH THUẬT NGỮ · CÀI ĐẶT THƯƠNG HIỆU & TRƯỜNG PHÁI ---------- */
 function renderProfileModal() {
   if (!state.showModal) return "";
   const editing = state.editId ? profiles.find(p => p.id === state.editId) : null;
   const init = editing || { ten: "", gioiTinh: "nam", d: 15, m: 6, y: 1998, gio: 6, am: false, nhuan: false };
 
   return `<div class="fixed inset-0 z-50 flex items-center justify-center p-3 no-print" style="background:rgba(0,0,0,0.55)" id="modalBackdrop">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl modal-scroll" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
         <h3 class="font-bold text-lg">${editing ? "Sửa thông tin lá số" : "🔮 Lập lá số Tử Vi cho người mới"}</h3>
         <button id="btnCloseModal" class="text-lg px-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
@@ -3076,41 +4370,302 @@ function renderProfileModal() {
   </div>`;
 }
 
+/* Modal Giải thích nhanh 1 thuật ngữ hoặc 1 ngôi sao khi người dùng chạm */
+function renderQuickTermModal() {
+  if (!state.activeTermKey) return "";
+  const item = traCuuThuatNgu(state.activeTermKey);
+  if (!item) return "";
+  const nhomLbl = (THUAT_NGU_NHOM.find(n => n[0] === item.nhom) || ["", "Thuật ngữ Tử Vi"])[1];
+  const lines = String(item.chiTiet || "").split("\n").filter(Boolean);
+
+  return `<div class="fixed inset-0 z-50 flex items-center justify-center p-3 no-print" style="background:rgba(0,0,0,0.55)" id="termBackdrop">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md p-5 space-y-3.5 shadow-2xl modal-scroll" onclick="event.stopPropagation()">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ornament-badge" style="color:var(--primary)">📘 ${esc(nhomLbl)}</span>
+          <h3 class="font-bold text-base sm:text-lg mt-1.5">${esc(item.ten)}</h3>
+        </div>
+        <button id="btnCloseTerm" class="text-lg px-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
+      </div>
+
+      <div class="rounded-xl p-3 border text-xs sm:text-sm leading-relaxed" style="border-color:color-mix(in srgb,var(--primary) 40%,var(--border));background:color-mix(in srgb,var(--primary) 9%,var(--card))">
+        <b>💡 Hiểu đơn giản:</b> ${esc(item.tomTat)}
+      </div>
+
+      <div class="space-y-1.5 text-xs sm:text-sm leading-relaxed text-[var(--foreground)]">
+        ${lines.map(l => `<p>${esc(l)}</p>`).join("")}
+      </div>
+
+      ${item.viDu ? `<div class="rounded-xl p-3 bg-[var(--background)] border border-[var(--border)] text-xs leading-relaxed text-[var(--muted-foreground)]">
+        <b>✨ Ví dụ dễ nhớ:</b> ${esc(item.viDu)}
+      </div>` : ""}
+
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <button type="button" id="btnOpenFullGlossary" class="text-xs font-semibold underline" style="color:var(--primary)">Mở từ điển đầy đủ (${THUAT_NGU.length}+ mục) →</button>
+        <button type="button" id="btnOkTerm" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Đã hiểu</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* Modal Từ điển Thuật ngữ Tử Vi toàn diện */
+function filterGlossaryItems(query, cat) {
+  const q = (query || "").trim().toLowerCase();
+  return THUAT_NGU.filter(it => {
+    if (cat !== "all" && it.nhom !== cat) return false;
+    if (!q) return true;
+    return it.ten.toLowerCase().includes(q)
+      || it.tomTat.toLowerCase().includes(q)
+      || it.chiTiet.toLowerCase().includes(q)
+      || (it.viDu && it.viDu.toLowerCase().includes(q));
+  });
+}
+
+function renderGlossaryListHtml(items) {
+  if (!items.length) {
+    return `<div class="text-center py-6 text-xs text-[var(--muted-foreground)]">Không tìm thấy thuật ngữ phù hợp. Bạn hãy thử từ khóa khác (ví dụ: Miếu, Triệt, Hóa Lộc, Lai Nhân, Hoàng Đạo...).</div>`;
+  }
+  return items.map(it => {
+    const lines = String(it.chiTiet || "").split("\n").filter(Boolean);
+    return `<div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--border)] space-y-1.5">
+      <div class="font-bold text-sm" style="color:var(--primary)">${esc(it.ten)}</div>
+      <div class="text-xs sm:text-sm font-semibold leading-snug">💡 ${esc(it.tomTat)}</div>
+      <div class="text-xs leading-relaxed text-[var(--muted-foreground)] space-y-1">
+        ${lines.map(l => `<p>${esc(l)}</p>`).join("")}
+      </div>
+      ${it.viDu ? `<div class="text-xs pt-1 border-t border-dashed border-[var(--border)] text-[var(--foreground)]">✨ <i>${esc(it.viDu)}</i></div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+function renderGlossaryModal() {
+  if (!state.showGlossaryModal) return "";
+  const items = filterGlossaryItems(state.glossaryQuery, state.glossaryCat);
+
+  return `<div class="fixed inset-0 z-50 flex items-center justify-center p-3 no-print" style="background:rgba(0,0,0,0.55)" id="glossaryBackdrop">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl modal-wide p-4 sm:p-5 space-y-3.5 shadow-2xl modal-scroll" onclick="event.stopPropagation()">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg">📘 Cẩm Nang Giải Thích Thuật Ngữ Tử Vi Dễ Hiểu</h3>
+          <div class="text-xs text-[var(--muted-foreground)]">Diễn giải bình dân, trực quan giúp người mới đọc hiểu trọn vẹn lá số mà không bị rối từ Hán Việt</div>
+        </div>
+        <button id="btnCloseGlossary" class="text-lg px-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <input id="inpGlossarySearch" type="text" value="${esc(state.glossaryQuery)}" placeholder="🔍 Tìm nhanh: Miếu, Hãm, Vô chính diệu, Triệt, Hóa Kỵ, Lai Nhân, Cục..."
+          class="flex-1 min-w-0 px-3 py-2 rounded-xl border border-[var(--border)] bg-[var(--background)] text-xs sm:text-sm"/>
+        <label class="inline-flex items-center gap-1.5 text-xs cursor-pointer select-none px-2 py-1">
+          <input type="checkbox" id="chkEasyExplainModal" ${brandCfg.easyExplain ? "checked" : ""} class="accent-[var(--primary)]"/>
+          <span>Hiện nút [?] trên lá số</span>
+        </label>
+      </div>
+
+      <div class="flex overflow-x-auto gap-1.5 pb-0.5 no-scrollbar">
+        ${THUAT_NGU_NHOM.map(([id, lbl]) => `<button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border shrink-0 ${state.glossaryCat === id ? 'pill-active' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}" data-gl-cat="${id}">${lbl}</button>`).join("")}
+      </div>
+
+      <div id="glossaryListBox" class="space-y-2.5 glossary-list-scroll">
+        ${renderGlossaryListHtml(items)}
+      </div>
+    </div>
+  </div>`;
+}
+
+/* Modal Cài đặt: Tab 1 (Logo, Splash, Slogan, Icon App) + Tab 2 (Trường phái An Sao) */
 function renderCfgModal() {
   if (!state.showCfgModal) return "";
+
+  const splashThemeCls = brandCfg.splashTheme === "night"
+    ? "splash-theme-night"
+    : brandCfg.splashTheme === "crimson"
+      ? "splash-theme-crimson"
+      : "splash-theme-gold";
+
+  const miniLogoHtml = brandCfg.logoDataUrl
+    ? `<img src="${esc(brandCfg.logoDataUrl)}" alt="Logo" class="logo-img-fit"/>`
+    : (brandCfg.iconPreset === "custom" && brandCfg.customIconDataUrl)
+      ? `<img src="${esc(brandCfg.customIconDataUrl)}" alt="Logo" class="logo-img-fit"/>`
+      : buildPresetIconSvg(brandCfg.iconPreset === "custom" ? "default" : brandCfg.iconPreset, 44, false);
+
+  const brandBody = `<div class="space-y-4 text-xs sm:text-sm">
+    <!-- 1. Tên & Slogan -->
+    <div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+      <div class="font-bold text-sm">1. Sửa Tên hiển thị & Slogan</div>
+      <div>
+        <label class="block text-xs text-[var(--muted-foreground)] mb-1">Tên tiêu đề ứng dụng</label>
+        <input id="inpBrandTitle" type="text" value="${esc(brandCfg.appTitle)}" placeholder="Tử Vi Đẩu Số & Tướng Pháp Toàn Thư"
+          class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm"/>
+      </div>
+      <div>
+        <label class="block text-xs text-[var(--muted-foreground)] mb-1">Slogan (hiển thị ở Header, màn hình Splash & Bìa sách PDF)</label>
+        <input id="inpBrandSlogan" type="text" value="${esc(brandCfg.slogan)}" placeholder="Nhập slogan yêu thích của bạn..."
+          class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs sm:text-sm"/>
+        <div class="flex flex-wrap gap-1 mt-1.5">
+          ${SLOGAN_PRESETS.map(s => `<button type="button" class="text-[11px] px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)]" data-pick-slogan="${esc(s)}">${esc(s)}</button>`).join("")}
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <label class="inline-flex items-center gap-2 text-xs cursor-pointer select-none">
+          <input type="checkbox" id="chkBrandEasy" ${brandCfg.easyExplain ? "checked" : ""} class="accent-[var(--primary)]"/>
+          <span>Hiện gợi ý <b>[?]</b> giải thích từ ngữ chuyên ngành trên giao diện</span>
+        </label>
+        <button type="button" id="btnSaveTextBrand" class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold">Lưu Tên & Slogan</button>
+      </div>
+    </div>
+
+    <!-- 2. Ảnh Logo & 3. Ảnh Splash -->
+    <div class="grid sm:grid-cols-2 gap-3">
+      <!-- Ảnh Logo -->
+      <div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--border)] space-y-2.5 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="font-bold text-sm">2. Sửa Ảnh Logo</div>
+          <div class="flex items-center gap-3">
+            <div class="w-14 h-14 rounded-xl border border-[var(--border)] ornament-badge flex items-center justify-center shrink-0 brand-logo-box">
+              ${renderBrandLogoHtml(56)}
+            </div>
+            <div class="text-xs text-[var(--muted-foreground)] leading-snug">
+              Hiển thị ở góc trên ứng dụng, giữa màn hình Splash và trên trang bìa Báo cáo PDF.
+            </div>
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs cursor-pointer select-none pt-0.5">
+            <input type="checkbox" id="chkUseIconAsLogo" ${brandCfg.useIconAsLogo && !brandCfg.logoDataUrl ? "checked" : ""} class="accent-[var(--primary)]"/>
+            <span>Đồng bộ Logo theo mẫu Icon App bên dưới</span>
+          </label>
+        </div>
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <label class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            📷 Tải ảnh Logo
+            <input id="inpUploadLogo" type="file" accept="image/*" class="hidden"/>
+          </label>
+          ${brandCfg.logoDataUrl ? `<button type="button" id="btnResetLogo" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold">↺ Xóa ảnh Logo riêng</button>` : ""}
+        </div>
+      </div>
+
+      <!-- Ảnh Splash -->
+      <div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--border)] space-y-2.5 flex flex-col justify-between">
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-sm">3. Sửa Ảnh Splash (Màn hình chào)</div>
+            <label class="inline-flex items-center gap-1 text-xs cursor-pointer select-none">
+              <input type="checkbox" id="chkShowSplash" ${brandCfg.showSplash ? "checked" : ""} class="accent-[var(--primary)]"/>
+              <span>Bật khi mở app</span>
+            </label>
+          </div>
+
+          <div class="splash-mini-preview ${splashThemeCls}">
+            ${brandCfg.splashDataUrl ? `<img src="${esc(brandCfg.splashDataUrl)}" alt="" class="splash-bg-img"/><div class="splash-scrim"></div>` : ""}
+            <div class="splash-mini-inner">
+              <div class="splash-mini-logo">${miniLogoHtml}</div>
+              <div class="text-xs font-bold truncate" style="max-width:220px">${esc(brandCfg.appTitle)}</div>
+              <div class="text-[10px] opacity-80 truncate" style="max-width:220px">${esc(brandCfg.slogan)}</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1">
+            <span class="text-[11px] text-[var(--muted-foreground)] mr-0.5">Màu nền:</span>
+            ${[["gold", "Hoàng Kim"], ["night", "Tinh Hà"], ["crimson", "Chu Sa"]].map(([k, lbl]) =>
+              `<button type="button" class="px-2 py-0.5 rounded-full text-[11px] border ${brandCfg.splashTheme === k && !brandCfg.splashDataUrl ? 'pill-active font-semibold' : 'bg-[var(--card)] border-[var(--border)]'}" data-splash-theme="${k}">${lbl}</button>`
+            ).join("")}
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-1.5 pt-1">
+          <label class="btn-primary px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">
+            🖼️ Tải ảnh Splash
+            <input id="inpUploadSplash" type="file" accept="image/*" class="hidden"/>
+          </label>
+          <button type="button" id="btnPreviewSplash" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold">▶ Xem thử</button>
+          ${brandCfg.splashDataUrl ? `<button type="button" id="btnResetSplash" class="px-2 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs">↺ Mặc định</button>` : ""}
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Icon App -->
+    <div class="rounded-xl p-3.5 bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="font-bold text-sm">4. Sửa Icon App (Biểu tượng Màn hình chính iPhone & Web)</div>
+          <div class="text-xs text-[var(--muted-foreground)]">Chọn 1 trong 5 biểu tượng tích hợp để đổi trực tiếp Icon trên màn hình chính iPhone (IPA), hoặc tải ảnh Icon riêng</div>
+        </div>
+      </div>
+
+      <div class="icon-grid-6">
+        ${Object.entries(APP_ICON_PRESETS).map(([key, meta]) => `
+          <button type="button" class="icon-choice ${brandCfg.iconPreset === key ? 'icon-choice-active' : ''}" data-icon-preset="${key}">
+            <div class="icon-thumb mx-auto">${buildPresetIconSvg(key, 48, true)}</div>
+            <div class="text-xs font-bold mt-1">${meta.label}</div>
+            <div class="text-[10px] text-[var(--muted-foreground)]">${meta.sub}</div>
+          </button>
+        `).join("")}
+
+        <button type="button" class="icon-choice ${brandCfg.iconPreset === 'custom' ? 'icon-choice-active' : ''}" id="btnPickCustomIconSlot">
+          <div class="icon-thumb mx-auto flex items-center justify-center border border-dashed border-[var(--border)] rounded-xl overflow-hidden" style="width:48px;height:48px">
+            ${brandCfg.customIconDataUrl ? `<img src="${esc(brandCfg.customIconDataUrl)}" alt="Custom Icon" class="logo-img-fit"/>` : `<span class="text-lg">＋</span>`}
+          </div>
+          <div class="text-xs font-bold mt-1">Ảnh riêng</div>
+          <div class="text-[10px] text-[var(--muted-foreground)]">${brandCfg.customIconDataUrl ? "Đã tải lên" : "Tải ảnh"}</div>
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap gap-1.5">
+          <label class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold cursor-pointer hover:border-[var(--primary)]">
+            📤 Tải ảnh Icon riêng
+            <input id="inpUploadIcon" type="file" accept="image/*" class="hidden"/>
+          </label>
+          <button type="button" id="btnDownloadIcon1024" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-semibold hover:border-[var(--primary)]">
+            ⬇️ Xuất Icon 1024×1024 (.png)
+          </button>
+        </div>
+        <button type="button" id="btnResetAllBrand" class="text-xs text-[var(--muted-foreground)] underline">Khôi phục mặc định ban đầu</button>
+      </div>
+
+      ${state.iconNotice ? `<div class="rounded-lg p-2.5 text-xs border" style="border-color:color-mix(in srgb,var(--success) 45%,var(--border));background:color-mix(in srgb,var(--success) 10%,var(--card))">${esc(state.iconNotice)}</div>` : ""}
+    </div>
+  </div>`;
+
+  const schoolBody = `<div class="space-y-3.5 text-xs sm:text-sm">
+    <div>
+      <label class="block text-xs font-semibold mb-1">1. Bảng Tứ Hóa (Can Canh & Can Nhâm)</label>
+      <select id="cfgTuHoa" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <option value="namPhai" ${schoolCfg.tuHoaMode === "namPhai" ? "selected" : ""}>Nam phái — Thái Thứ Lang (Canh: Nhật Vũ Âm Đồng · Nhâm: Lương Tử Tả Vũ)</option>
+        <option value="bacPhai" ${schoolCfg.tuHoaMode === "bacPhai" ? "selected" : ""}>Toàn Thư / Trung Châu (Canh: Nhật Vũ Đồng Âm · Nhâm: Lương Tử Phủ Vũ)</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold mb-1">2. Quy tắc Giờ Tý sớm (23h00 – 23h59)</label>
+      <select id="cfgTy" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <option value="split" ${schoolCfg.tyMode === "split" ? "selected" : ""}>Giữ nguyên ngày hôm đó (Tý sớm / Tý muộn tách đôi)</option>
+        <option value="nextDay" ${schoolCfg.tyMode === "nextDay" ? "selected" : ""}>Từ 23h00 bước sang ngày hôm sau</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-xs font-semibold mb-1">3. Quy tắc sinh vào Tháng Nhuận Âm lịch</label>
+      <select id="cfgLeap" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+        <option value="current" ${schoolCfg.leapMode === "current" ? "selected" : ""}>An theo tháng chính (phổ biến nhất)</option>
+        <option value="split15" ${schoolCfg.leapMode === "split15" ? "selected" : ""}>Tân Biên: Mùng 1–15 theo tháng chính, 16–30 theo tháng sau</option>
+        <option value="next" ${schoolCfg.leapMode === "next" ? "selected" : ""}>Tính sang tháng tiếp theo</option>
+      </select>
+    </div>
+    <div class="flex justify-end gap-2 pt-2">
+      <button id="btnSaveCfg" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Áp dụng Trường phái An Sao</button>
+    </div>
+  </div>`;
+
   return `<div class="fixed inset-0 z-50 flex items-center justify-center p-3 no-print" style="background:rgba(0,0,0,0.55)" id="cfgBackdrop">
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl w-full max-w-md p-5 space-y-4 shadow-2xl" onclick="event.stopPropagation()">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-2xl modal-wide p-4 sm:p-5 space-y-3.5 shadow-2xl modal-scroll" onclick="event.stopPropagation()">
       <div class="flex items-center justify-between">
-        <h3 class="font-bold text-lg">⚙️ Tùy chỉnh Trường phái An Sao</h3>
-        <button id="btnCloseCfg" class="text-lg px-2 text-[var(--muted-foreground)]">✕</button>
+        <h3 class="font-bold text-base sm:text-lg">⚙️ Cài đặt Giao diện Thương hiệu & Trường phái</h3>
+        <button id="btnCloseCfg" class="text-lg px-2 text-[var(--muted-foreground)] hover:text-[var(--foreground)]">✕</button>
       </div>
-      <div class="space-y-3 text-xs sm:text-sm">
-        <div>
-          <label class="block text-xs font-semibold mb-1">1. Bảng Tứ Hóa (Can Canh & Can Nhâm)</label>
-          <select id="cfgTuHoa" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            <option value="namPhai" ${schoolCfg.tuHoaMode === "namPhai" ? "selected" : ""}>Nam phái — Thái Thứ Lang (Canh: Nhật Vũ Âm Đồng · Nhâm: Lương Tử Tả Vũ)</option>
-            <option value="bacPhai" ${schoolCfg.tuHoaMode === "bacPhai" ? "selected" : ""}>Toàn Thư / Trung Châu (Canh: Nhật Vũ Đồng Âm · Nhâm: Lương Tử Phủ Vũ)</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">2. Quy tắc Giờ Tý sớm (23h00 – 23h59)</label>
-          <select id="cfgTy" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            <option value="split" ${schoolCfg.tyMode === "split" ? "selected" : ""}>Giữ nguyên ngày hôm đó (Tý sớm / Tý muộn tách đôi)</option>
-            <option value="nextDay" ${schoolCfg.tyMode === "nextDay" ? "selected" : ""}>Từ 23h00 bước sang ngày hôm sau</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">3. Quy tắc sinh vào Tháng Nhuận Âm lịch</label>
-          <select id="cfgLeap" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            <option value="current" ${schoolCfg.leapMode === "current" ? "selected" : ""}>An theo tháng chính (phổ biến nhất)</option>
-            <option value="split15" ${schoolCfg.leapMode === "split15" ? "selected" : ""}>Tân Biên: Mùng 1–15 theo tháng chính, 16–30 theo tháng sau</option>
-            <option value="next" ${schoolCfg.leapMode === "next" ? "selected" : ""}>Tính sang tháng tiếp theo</option>
-          </select>
-        </div>
+
+      <div class="flex gap-1.5 border-b border-[var(--border)] pb-2">
+        <button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${state.cfgTab === 'brand' ? 'pill-active' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}" data-cfg-tab="brand">🎨 Logo · Splash · Slogan · Icon App</button>
+        <button type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold border ${state.cfgTab === 'school' ? 'pill-active' : 'bg-[var(--background)] border-[var(--border)] text-[var(--muted-foreground)]'}" data-cfg-tab="school">📐 Trường phái An Sao</button>
       </div>
-      <div class="flex justify-end gap-2 pt-2">
-        <button id="btnSaveCfg" class="btn-primary px-4 py-2 rounded-lg text-xs font-semibold">Áp dụng Trường phái</button>
-      </div>
+
+      ${state.cfgTab === "school" ? schoolBody : brandBody}
     </div>
   </div>`;
 }
@@ -3135,13 +4690,15 @@ function updateModalPreview() {
   }
 }
 
+/* ---------- MAIN RENDER & BIND ---------- */
 function renderApp() {
+  syncDocumentBranding();
   buildActiveData();
   const root = document.getElementById("app");
   const tabs = [
     ["overview", "Tổng quan & Hỏi đáp"],
     ["chart", "Lá số 12 cung"],
-    ["yearly", "Vận năm & 12 tháng"],
+    ["yearly", `Vận năm & 12 tháng`],
     ["lifetime", "12 Đại hạn"],
     ["tools", "Công cụ (Ngày tốt · Hợp tuổi)"],
     ["book", "📖 Sách Luận Giải PDF"]
@@ -3161,12 +4718,21 @@ function renderApp() {
     </nav>
     <section>${body}</section>
     <footer class="text-center text-xs text-[var(--muted-foreground)] py-3 border-t border-[var(--border)] no-print">
-      Chắt lọc từ Tử Vi Đẩu Số Toàn Thư, Tân Biên, Tử Vi Nghiệm Lý, Khâm Thiên Phi Tinh & Ma Y Thần Tướng · Dữ liệu lưu riêng tư trên trình duyệt của bạn.
+      Chắt lọc từ Tử Vi Đẩu Số Toàn Thư, Tân Biên, Tử Vi Nghiệm Lý, Khâm Thiên Phi Tinh & Ma Y Thần Tướng · Dữ liệu lưu riêng tư trên thiết bị của bạn.
     </footer>
     ${renderProfileModal()}
     ${renderCfgModal()}
+    ${renderGlossaryModal()}
+    ${renderQuickTermModal()}
   `;
   bindEvents();
+}
+
+function captureBrandInputsIfOpen() {
+  const tEl = document.getElementById("inpBrandTitle");
+  const sEl = document.getElementById("inpBrandSlogan");
+  if (tEl) brandCfg.appTitle = tEl.value.trim() || DEFAULT_BRAND.appTitle;
+  if (sEl) brandCfg.slogan = sEl.value.trim() || DEFAULT_BRAND.slogan;
 }
 
 function bindEvents() {
@@ -3178,6 +4744,51 @@ function bindEvents() {
   on("[data-year-sub]", function () { state.yearSubMode = this.dataset.yearSub; renderApp(); });
   on("[data-tool-sub]", function () { state.toolSubMode = this.dataset.toolSub; renderApp(); });
   on("[data-book-ch]", function () { state.bookFilter = this.dataset.bookCh; renderApp(); });
+
+  // Giải thích thuật ngữ (stopPropagation để không nhảy tab/cung khi bấm [?] trong thẻ cha)
+  on("[data-term]", function (e) {
+    e.stopPropagation();
+    const key = this.dataset.term;
+    if (key && traCuuThuatNgu(key)) {
+      state.activeTermKey = key;
+      renderApp();
+    }
+  });
+
+  const closeTerm = () => { state.activeTermKey = ""; renderApp(); };
+  const bCloseTerm = document.getElementById("btnCloseTerm"), bOkTerm = document.getElementById("btnOkTerm"), bgTerm = document.getElementById("termBackdrop");
+  if (bCloseTerm) bCloseTerm.onclick = closeTerm;
+  if (bOkTerm) bOkTerm.onclick = closeTerm;
+  if (bgTerm) bgTerm.onclick = closeTerm;
+  const bFullGl = document.getElementById("btnOpenFullGlossary");
+  if (bFullGl) bFullGl.onclick = () => { state.activeTermKey = ""; state.showGlossaryModal = true; renderApp(); };
+
+  // Từ điển thuật ngữ đầy đủ
+  const btnGl = document.getElementById("btnGlossary");
+  if (btnGl) btnGl.onclick = () => { state.showGlossaryModal = true; renderApp(); };
+  const closeGl = () => { state.showGlossaryModal = false; renderApp(); };
+  const bCloseGl = document.getElementById("btnCloseGlossary"), bgGl = document.getElementById("glossaryBackdrop");
+  if (bCloseGl) bCloseGl.onclick = closeGl;
+  if (bgGl) bgGl.onclick = closeGl;
+
+  on("[data-gl-cat]", function () {
+    state.glossaryCat = this.dataset.glCat;
+    renderApp();
+  });
+  const inpGl = document.getElementById("inpGlossarySearch");
+  if (inpGl) {
+    inpGl.oninput = () => {
+      state.glossaryQuery = inpGl.value;
+      const box = document.getElementById("glossaryListBox");
+      if (box) box.innerHTML = renderGlossaryListHtml(filterGlossaryItems(state.glossaryQuery, state.glossaryCat));
+    };
+  }
+  const chkEasyM = document.getElementById("chkEasyExplainModal");
+  if (chkEasyM) chkEasyM.onchange = () => {
+    brandCfg.easyExplain = chkEasyM.checked;
+    saveBrand(brandCfg);
+    renderApp();
+  };
 
   on("[data-pick-prof]", function () {
     state.profileId = this.dataset.pickProf;
@@ -3208,6 +4819,7 @@ function bindEvents() {
   const btnQuickPdf = document.getElementById("btnQuickPdf");
   if (btnQuickPdf) btnQuickPdf.onclick = () => { state.tab = "book"; state.bookFilter = "all"; renderApp(); };
 
+  // QA Assistant
   on("[data-qa-preset]", function () {
     state.qaQuery = this.dataset.qaPreset;
     state.qaResult = hoiDapLaSo(CUR.ls, state.qaQuery, state.year);
@@ -3221,6 +4833,7 @@ function bindEvents() {
     renderApp();
   };
 
+  // Board & Cung
   on("[data-cung]", function () {
     state.cung = +this.dataset.cung;
     if (state.tab !== "chart") state.tab = "chart";
@@ -3239,6 +4852,7 @@ function bindEvents() {
   const chkPT = document.getElementById("chkPhiTinh");
   if (chkPT) chkPT.onchange = () => { state.showPhiTinh = chkPT.checked; renderApp(); };
 
+  // Years & Months
   on("[data-jump-year]", function () {
     selectYear(+this.dataset.jumpYear, true);
     state.tab = "yearly";
@@ -3269,6 +4883,7 @@ function bindEvents() {
   if (pMo) pMo.onclick = () => { const len = CUR.vYear.months.length; state.monthIdx = (state.monthIdx - 1 + len) % len; renderApp(); };
   if (nMo) nMo.onclick = () => { const len = CUR.vYear.months.length; state.monthIdx = (state.monthIdx + 1) % len; renderApp(); };
 
+  // Tools: Calendar
   on("[data-cal-jump]", function () {
     const [mm, yy] = this.dataset.calJump.split(":").map(Number);
     state.calMonth = mm; state.calYear = yy; state.calSelectedDay = 1;
@@ -3282,6 +4897,7 @@ function bindEvents() {
   if (bCP) bCP.onclick = () => { state.calMonth--; if (state.calMonth < 1) { state.calMonth = 12; state.calYear--; } state.calSelectedDay = 1; renderApp(); };
   if (bCN) bCN.onclick = () => { state.calMonth++; if (state.calMonth > 12) { state.calMonth = 1; state.calYear++; } state.calSelectedDay = 1; renderApp(); };
 
+  // Tools: Compatibility & Birth Hour & Converter
   const selPart = document.getElementById("selPartner");
   if (selPart) selPart.onchange = () => { state.partnerId = selPart.value; renderApp(); };
   on("[data-hop-mode]", function () { state.hopMode = this.dataset.hopMode; renderApp(); });
@@ -3301,14 +4917,23 @@ function bindEvents() {
     };
   });
 
+  // Book: Print PDF & Export/Import JSON (hỗ trợ cả Web & Native iOS Bridge)
   const btnPrint = document.getElementById("btnPrintPdf");
   if (btnPrint) btnPrint.onclick = () => {
     if (state.bookFilter !== "all") { state.bookFilter = "all"; renderApp(); }
-    setTimeout(() => window.print(), 80);
+    setTimeout(() => {
+      if (!postIosBridge({ action: "printPDF" })) {
+        window.print();
+      }
+    }, 80);
   };
   const btnExp = document.getElementById("btnExportJson");
   if (btnExp) btnExp.onclick = () => {
-    const blob = new Blob([JSON.stringify({ profiles, schoolCfg }, null, 2)], { type: "application/json" });
+    const jsonStr = JSON.stringify({ profiles, schoolCfg, brandCfg }, null, 2);
+    if (postIosBridge({ action: "exportJSON", content: jsonStr, filename: "ho-so-tu-vi.json" })) {
+      return;
+    }
+    const blob = new Blob([jsonStr], { type: "application/json" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);
     a.download = "ho-so-tu-vi.json";
@@ -3328,19 +4953,186 @@ function bindEvents() {
           saveProfiles(profiles);
           state.profileId = profiles[0].id;
           state.cung = -1;
-          renderApp();
         }
+        if (data && data.schoolCfg) {
+          schoolCfg = Object.assign({}, DEFAULT_CFG, data.schoolCfg);
+          saveCfg(schoolCfg);
+        }
+        if (data && data.brandCfg) {
+          brandCfg = Object.assign({}, DEFAULT_BRAND, data.brandCfg);
+          saveBrand(brandCfg);
+        }
+        renderApp();
       } catch (err) { alert("File JSON không hợp lệ."); }
     };
     reader.readAsText(file);
   };
 
+  // Settings Modal (Thương hiệu + Trường phái)
+  const openBrandCfg = () => { state.showCfgModal = true; state.cfgTab = "brand"; state.iconNotice = ""; renderApp(); };
   const btnCfg = document.getElementById("btnSchoolCfg");
-  if (btnCfg) btnCfg.onclick = () => { state.showCfgModal = true; renderApp(); };
-  const closeCfg = () => { state.showCfgModal = false; renderApp(); };
+  if (btnCfg) btnCfg.onclick = openBrandCfg;
+  const btnBrandQuick = document.getElementById("btnBrandQuick");
+  if (btnBrandQuick) btnBrandQuick.onclick = openBrandCfg;
+
+  const closeCfg = () => { captureBrandInputsIfOpen(); saveBrand(brandCfg); state.showCfgModal = false; state.iconNotice = ""; renderApp(); };
   const bCloseCfg = document.getElementById("btnCloseCfg"), bgCfg = document.getElementById("cfgBackdrop");
   if (bCloseCfg) bCloseCfg.onclick = closeCfg;
   if (bgCfg) bgCfg.onclick = closeCfg;
+
+  on("[data-cfg-tab]", function () {
+    captureBrandInputsIfOpen();
+    saveBrand(brandCfg);
+    state.cfgTab = this.dataset.cfgTab;
+    renderApp();
+  });
+
+  // 1. Tên & Slogan
+  on("[data-pick-slogan]", function () {
+    captureBrandInputsIfOpen();
+    brandCfg.slogan = this.dataset.pickSlogan;
+    saveBrand(brandCfg);
+    state.iconNotice = "✓ Đã cập nhật Slogan mới trên Header, Splash và Bìa PDF.";
+    renderApp();
+  });
+  const chkBrandEasy = document.getElementById("chkBrandEasy");
+  if (chkBrandEasy) chkBrandEasy.onchange = () => {
+    captureBrandInputsIfOpen();
+    brandCfg.easyExplain = chkBrandEasy.checked;
+    saveBrand(brandCfg);
+    renderApp();
+  };
+  const bSaveText = document.getElementById("btnSaveTextBrand");
+  if (bSaveText) bSaveText.onclick = () => {
+    captureBrandInputsIfOpen();
+    saveBrand(brandCfg);
+    state.iconNotice = "✓ Đã lưu Tên hiển thị và Slogan thành công.";
+    renderApp();
+  };
+
+  // 2. Ảnh Logo
+  const inpLogo = document.getElementById("inpUploadLogo");
+  if (inpLogo) inpLogo.onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    captureBrandInputsIfOpen();
+    compressImageFile(file, { maxDim: 240, square: true, mime: "image/png" }, (dataUrl) => {
+      brandCfg.logoDataUrl = dataUrl;
+      saveBrand(brandCfg);
+      state.iconNotice = "✓ Đã cập nhật ảnh Logo mới.";
+      renderApp();
+    });
+  };
+  const bResetLogo = document.getElementById("btnResetLogo");
+  if (bResetLogo) bResetLogo.onclick = () => {
+    captureBrandInputsIfOpen();
+    brandCfg.logoDataUrl = "";
+    saveBrand(brandCfg);
+    renderApp();
+  };
+  const chkIconLogo = document.getElementById("chkUseIconAsLogo");
+  if (chkIconLogo) chkIconLogo.onchange = () => {
+    captureBrandInputsIfOpen();
+    brandCfg.useIconAsLogo = chkIconLogo.checked;
+    if (chkIconLogo.checked) brandCfg.logoDataUrl = "";
+    saveBrand(brandCfg);
+    renderApp();
+  };
+
+  // 3. Ảnh Splash
+  const chkSp = document.getElementById("chkShowSplash");
+  if (chkSp) chkSp.onchange = () => {
+    captureBrandInputsIfOpen();
+    brandCfg.showSplash = chkSp.checked;
+    saveBrand(brandCfg);
+    renderApp();
+  };
+  on("[data-splash-theme]", function () {
+    captureBrandInputsIfOpen();
+    brandCfg.splashTheme = this.dataset.splashTheme;
+    brandCfg.splashDataUrl = "";
+    saveBrand(brandCfg);
+    renderApp();
+  });
+  const inpSplash = document.getElementById("inpUploadSplash");
+  if (inpSplash) inpSplash.onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    captureBrandInputsIfOpen();
+    compressImageFile(file, { maxDim: 1080, square: false, mime: "image/jpeg", quality: 0.80 }, (dataUrl) => {
+      brandCfg.splashDataUrl = dataUrl;
+      saveBrand(brandCfg);
+      state.iconNotice = "✓ Đã cập nhật ảnh nền màn hình Splash.";
+      renderApp();
+    });
+  };
+  const bResetSplash = document.getElementById("btnResetSplash");
+  if (bResetSplash) bResetSplash.onclick = () => {
+    captureBrandInputsIfOpen();
+    brandCfg.splashDataUrl = "";
+    saveBrand(brandCfg);
+    renderApp();
+  };
+  const bPrevSplash = document.getElementById("btnPreviewSplash");
+  if (bPrevSplash) bPrevSplash.onclick = () => {
+    captureBrandInputsIfOpen();
+    saveBrand(brandCfg);
+    launchSplash(true);
+  };
+
+  // 4. Icon App
+  on("[data-icon-preset]", function () {
+    captureBrandInputsIfOpen();
+    const key = this.dataset.iconPreset;
+    brandCfg.iconPreset = key;
+    saveBrand(brandCfg);
+    const nativeSent = postIosBridge({ action: "setAppIcon", iconName: key === "default" ? "" : key });
+    const label = (APP_ICON_PRESETS[key] || APP_ICON_PRESETS.default).label;
+    state.iconNotice = nativeSent
+      ? `✓ Đã gửi lệnh đổi Icon màn hình chính iPhone sang mẫu "${label}".`
+      : `✓ Đã đổi Icon ứng dụng sang mẫu "${label}" (áp dụng cho Web/PWA & sẵn sàng đổi trực tiếp trên bản iPhone IPA).`;
+    renderApp();
+  });
+
+  const inpIcon = document.getElementById("inpUploadIcon");
+  const bCustomSlot = document.getElementById("btnPickCustomIconSlot");
+  if (bCustomSlot) bCustomSlot.onclick = () => {
+    captureBrandInputsIfOpen();
+    if (brandCfg.customIconDataUrl) {
+      brandCfg.iconPreset = "custom";
+      saveBrand(brandCfg);
+      state.iconNotice = "✓ Đang dùng ảnh Icon riêng của bạn cho biểu tượng Web/PWA (bấm 'Xuất Icon 1024×1024' nếu muốn đóng gói cố định vào IPA).";
+      renderApp();
+    } else if (inpIcon) {
+      inpIcon.click();
+    }
+  };
+  if (inpIcon) inpIcon.onchange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    captureBrandInputsIfOpen();
+    compressImageFile(file, { maxDim: 256, square: true, mime: "image/png" }, (dataUrl) => {
+      brandCfg.customIconDataUrl = dataUrl;
+      brandCfg.iconPreset = "custom";
+      saveBrand(brandCfg);
+      state.iconNotice = "✓ Đã tải ảnh Icon riêng! Trên iPhone đang cài sẵn IPA, iOS chỉ cho phép đổi nóng giữa 5 biểu tượng đóng gói sẵn; ảnh riêng đã cập nhật cho Web/PWA và có thể xuất PNG 1024×1024.";
+      renderApp();
+    });
+  };
+
+  const bDl1024 = document.getElementById("btnDownloadIcon1024");
+  if (bDl1024) bDl1024.onclick = exportAppIcon1024;
+
+  const bResetAllBrand = document.getElementById("btnResetAllBrand");
+  if (bResetAllBrand) bResetAllBrand.onclick = () => {
+    brandCfg = Object.assign({}, DEFAULT_BRAND);
+    saveBrand(brandCfg);
+    postIosBridge({ action: "setAppIcon", iconName: "" });
+    state.iconNotice = "✓ Đã khôi phục toàn bộ Logo, Splash, Slogan và Icon về mặc định.";
+    renderApp();
+  };
+
+  // Lưu Trường phái
   const bSaveCfg = document.getElementById("btnSaveCfg");
   if (bSaveCfg) bSaveCfg.onclick = () => {
     schoolCfg = {
@@ -3355,6 +5147,7 @@ function bindEvents() {
     renderApp();
   };
 
+  // Profile Modal
   const closeM = () => { state.showModal = false; state.editId = null; renderApp(); };
   const bClose = document.getElementById("btnCloseModal"), bCancel = document.getElementById("btnCancelModal"), bBg = document.getElementById("modalBackdrop");
   if (bClose) bClose.onclick = closeM;
@@ -3409,7 +5202,8 @@ function bindEvents() {
 
 selectYear(2026, true);
 renderApp();
+launchSplash(false);
+
 </script>
 </body>
 </html>
-

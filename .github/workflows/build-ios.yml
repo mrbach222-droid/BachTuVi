@@ -17,26 +17,16 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Restore original HTML source
+      - name: Optional custom primary AppIcon override
         run: |
-          python3 - <<'PY'
-          import base64
-          import bz2
-          from pathlib import Path
+          if [ -f "build_source/custom-app-icon.png" ]; then
+            echo "Applying custom-app-icon.png override..."
+            sips -s format png -z 120 120 "build_source/custom-app-icon.png" --out "App/Assets.xcassets/AppIcon.appiconset/AppIcon-120.png"
+            sips -s format png -z 180 180 "build_source/custom-app-icon.png" --out "App/Assets.xcassets/AppIcon.appiconset/AppIcon-180.png"
+            sips -s format png -z 1024 1024 "build_source/custom-app-icon.png" --out "App/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+          fi
 
-          chunks_dir = Path("build_source/chunks")
-          encoded = "".join(
-              p.read_text(encoding="ascii").strip()
-              for p in sorted(chunks_dir.glob("part*.b64"))
-          )
-          html = bz2.decompress(base64.b64decode(encoded, validate=True))
-          if len(html) < 200_000:
-              raise SystemExit(f"HTML source unexpectedly small: {len(html)} bytes")
-          Path("Web/tu_vi_app.html").write_bytes(html)
-          print(f"Restored original HTML ({len(html)} bytes)")
-          PY
-
-      - name: Embed the exact preview Tailwind CSS into HTML
+      - name: Embed offline Tailwind CSS and iOS theme tokens into HTML
         run: |
           python3 - <<'PY'
           import bz2
@@ -45,13 +35,18 @@ jobs:
           css = bz2.decompress(Path("build_source/tailwind-generated.css.bz2").read_bytes()).decode("utf-8")
           html_path = Path("Web/tu_vi_app.html")
           html = html_path.read_text(encoding="utf-8")
+          if len(html) < 280_000:
+              raise SystemExit(f"HTML source unexpectedly small: {len(html)} bytes")
+
           cdn = '<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>'
           if cdn not in html:
               raise SystemExit("Expected Tailwind CDN script was not found")
           html = html.replace(cdn, "", 1)
+
           marker = "</style>\n</head>"
           if marker not in html:
               raise SystemExit("Could not locate HTML head style boundary")
+
           theme_css = """
           :root {
             color-scheme: light dark;
@@ -93,6 +88,7 @@ jobs:
             padding-bottom: env(safe-area-inset-bottom, 0px);
           }
           """.strip()
+
           html = html.replace(
               marker,
               '</style>\n<style id="preview-tailwind">\n' + css + '\n</style>\n<style id="ios-theme-tokens">\n' + theme_css + '\n</style>\n</head>',
@@ -105,7 +101,8 @@ jobs:
           PY
           grep -q 'id="preview-tailwind"' Web/tu_vi_app.html
           grep -q 'id="ios-theme-tokens"' Web/tu_vi_app.html
-          grep -q -- '--background:' Web/tu_vi_app.html
+          grep -q 'splashOverlay' Web/tu_vi_app.html
+          grep -q 'THUAT_NGU' Web/tu_vi_app.html
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -125,15 +122,19 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Verify preview CSS is inside app bundle
+      - name: Verify bundled HTML, CSS tokens, and Alternate AppIcons
         run: |
           APP_PATH="build/Build/Products/Release-iphoneos/TuViDauSo.app"
           test -s "$APP_PATH/tu_vi_app.html"
+          test -s "$APP_PATH/Assets.car"
           grep -q 'id="preview-tailwind"' "$APP_PATH/tu_vi_app.html"
           grep -q 'id="ios-theme-tokens"' "$APP_PATH/tu_vi_app.html"
           grep -q -- '--background:' "$APP_PATH/tu_vi_app.html"
-          grep -q 'max-w-6xl' "$APP_PATH/tu_vi_app.html"
-          echo "Verified: exact preview Tailwind CSS and iOS theme tokens are embedded in bundled HTML"
+          grep -q 'splashOverlay' "$APP_PATH/tu_vi_app.html"
+          grep -q 'THUAT_NGU' "$APP_PATH/tu_vi_app.html"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIcons" "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleIcons:CFBundleAlternateIcons:AppIconRed" "$APP_PATH/Info.plist"
+          echo "Verified: preview CSS, iOS theme tokens, Splash, Glossary, and 5 AppIcons are bundled!"
 
       - name: Package unsigned IPA
         run: |
