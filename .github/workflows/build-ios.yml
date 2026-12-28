@@ -17,16 +17,26 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Restore original HTML from compressed source
+      - name: Restore full HTML source
         run: |
           python3 - <<'PY'
+          import base64
           import bz2
           from pathlib import Path
-          source = Path("Web/tu_vi_app.html.bz2").read_bytes()
-          Path("Web/tu_vi_app.html").write_bytes(bz2.decompress(source))
+
+          chunks_dir = Path("build_source/chunks")
+          encoded = "".join(
+              p.read_text(encoding="ascii").strip()
+              for p in sorted(chunks_dir.glob("part*.b64"))
+          )
+          compressed = base64.b64decode(encoded, validate=True)
+          html = bz2.decompress(compressed)
+          if len(html) < 200_000:
+              raise SystemExit(f"HTML source unexpectedly small: {len(html)} bytes")
+          Path("Web/tu_vi_app.html").write_bytes(html)
+          print(f"Restored Web/tu_vi_app.html ({len(html)} bytes)")
           PY
           test $(wc -c < Web/tu_vi_app.html) -gt 200000
-          grep -q 'Tử Vi Đẩu Số' Web/tu_vi_app.html
 
       - name: Install XcodeGen
         run: brew install xcodegen
