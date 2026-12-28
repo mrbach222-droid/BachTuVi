@@ -1,0 +1,52 @@
+name: Build Tử Vi Toàn Thư iOS IPA
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-ios:
+    name: Build unsigned iOS IPA
+    runs-on: macos-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: Build for iPhone (unsigned)
+        run: |
+          xcodebuild \
+            -project TuViDauSo.xcodeproj \
+            -scheme TuViDauSo \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package unsigned IPA
+        run: |
+          APP_PATH="build/Build/Products/Release-iphoneos/TuViDauSo.app"
+          test -d "$APP_PATH"
+          mkdir -p Payload
+          cp -R "$APP_PATH" Payload/TuViDauSo.app
+          /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload TuViDauSo-unsigned.ipa
+
+      - name: Upload IPA artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TuViDauSo-unsigned-IPA
+          path: TuViDauSo-unsigned.ipa
+          if-no-files-found: error
+          retention-days: 14
