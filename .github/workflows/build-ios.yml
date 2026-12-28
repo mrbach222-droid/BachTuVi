@@ -17,6 +17,12 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
+      - name: Restore original HTML from compressed source
+        run: |
+          gunzip -c Web/tu_vi_app.html.gz > Web/tu_vi_app.html
+          test $(wc -c < Web/tu_vi_app.html) -gt 200000
+          grep -q 'Tử Vi Đẩu Số' Web/tu_vi_app.html
+
       - name: Install XcodeGen
         run: brew install xcodegen
 
