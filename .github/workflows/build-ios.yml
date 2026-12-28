@@ -17,7 +17,7 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v4
 
-      - name: Restore full HTML source
+      - name: Restore original HTML source
         run: |
           python3 - <<'PY'
           import base64
@@ -29,14 +29,40 @@ jobs:
               p.read_text(encoding="ascii").strip()
               for p in sorted(chunks_dir.glob("part*.b64"))
           )
-          compressed = base64.b64decode(encoded, validate=True)
-          html = bz2.decompress(compressed)
+          html = bz2.decompress(base64.b64decode(encoded, validate=True))
           if len(html) < 200_000:
               raise SystemExit(f"HTML source unexpectedly small: {len(html)} bytes")
           Path("Web/tu_vi_app.html").write_bytes(html)
-          print(f"Restored Web/tu_vi_app.html ({len(html)} bytes)")
+          print(f"Restored original HTML ({len(html)} bytes)")
           PY
-          test $(wc -c < Web/tu_vi_app.html) -gt 200000
+
+      - name: Prepare offline Tailwind CSS for iOS
+        run: |
+          python3 - <<'PY'
+          import bz2
+          from pathlib import Path
+
+          css_archive = Path("build_source/tailwind-generated.css.bz2")
+          css = bz2.decompress(css_archive.read_bytes())
+          if len(css) < 20_000:
+              raise SystemExit(f"Tailwind CSS unexpectedly small: {len(css)} bytes")
+          Path("Web/tailwind-generated.css").write_bytes(css)
+
+          html_path = Path("Web/tu_vi_app.html")
+          html = html_path.read_text(encoding="utf-8")
+          cdn = '<script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>'
+          if cdn not in html:
+              raise SystemExit("Expected Tailwind CDN script was not found in source HTML")
+          html = html.replace(cdn, "", 1)
+          marker = "</style>\n</head>"
+          if marker not in html:
+              raise SystemExit("Could not locate HTML head style boundary")
+          html = html.replace(marker, '</style>\n<link rel="stylesheet" href="tailwind-generated.css">\n</head>', 1)
+          html_path.write_text(html, encoding="utf-8")
+          print(f"Prepared local CSS ({len(css)} bytes) and mobile-ready HTML")
+          PY
+          test -s Web/tailwind-generated.css
+          grep -q 'tailwind-generated.css' Web/tu_vi_app.html
 
       - name: Install XcodeGen
         run: brew install xcodegen
@@ -60,6 +86,8 @@ jobs:
         run: |
           APP_PATH="build/Build/Products/Release-iphoneos/TuViDauSo.app"
           test -d "$APP_PATH"
+          test -s "$APP_PATH/tu_vi_app.html"
+          test -s "$APP_PATH/tailwind-generated.css"
           mkdir -p Payload
           cp -R "$APP_PATH" Payload/TuViDauSo.app
           /usr/bin/ditto -c -k --sequesterRsrc --keepParent Payload TuViDauSo-unsigned.ipa
