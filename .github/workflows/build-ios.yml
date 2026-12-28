@@ -4,6 +4,11 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      runner:
+        description: "macOS runner pool"
+        required: false
+        default: "macos-26-intel"
 
 permissions:
   contents: read
@@ -11,7 +16,7 @@ permissions:
 jobs:
   build-ios:
     name: Build unsigned iOS IPA
-    runs-on: macos-latest
+    runs-on: ${{ inputs.runner || 'macos-26-intel' }}
     timeout-minutes: 35
     steps:
       - name: Checkout source
@@ -104,11 +109,14 @@ jobs:
           grep -q 'splashOverlay' Web/tu_vi_app.html
           grep -q 'THUAT_NGU' Web/tu_vi_app.html
 
-      - name: Install XcodeGen
-        run: brew install xcodegen
+      - name: Install XcodeGen (prebuilt universal binary)
+        run: |
+          curl -fsSL https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip -o /tmp/xcodegen.zip
+          unzip -q /tmp/xcodegen.zip -d /tmp/xg
+          chmod +x /tmp/xg/xcodegen/bin/xcodegen
 
       - name: Generate Xcode project
-        run: xcodegen generate --spec project.yml
+        run: /tmp/xg/xcodegen/bin/xcodegen generate --spec project.yml
 
       - name: Build for iPhone (unsigned)
         run: |
